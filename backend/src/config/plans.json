@@ -1,0 +1,17 @@
+{
+  "free": {
+    "name": "Free",
+    "maxCustomComponents": 500,
+    "storage": 52428800,
+    "textGeneration": {
+      "limit": 600,
+      "model": "deepseek-chat",
+      "apiUrl": "https://api.deepseek.com"
+    },
+    "imageGeneration": {
+      "limit": 10,
+      "model": "fal-ai/flux/schnell"
+    }
+  }
+}
+

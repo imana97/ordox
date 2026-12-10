@@ -1,0 +1,36 @@
+{
+  "name": "ordox",
+  "version": "4.3.2",
+  "description": "Visual drag-and-drop builder for React Native Paper components",
+  "private": true,
+  "scripts": {
+    "build": "cd backend && npm run build && cd ../frontend && npm run build && cd ..",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" --names \"backend,frontend\" --prefix-colors \"blue,magenta\"",
+    "start": "cd backend && npm start",
+    "clean": "rm -rf backend/dist frontend/dist backend/node_modules frontend/node_modules node_modules",
+    "lint:frontend": "npm run lint --prefix frontend",
+    "test:backend": "npm run test --prefix backend",
+    "typecheck:backend": "cd backend && npm exec -- tsc --noEmit",
+    "test:frontend": "npm run test:run --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": "^22.13.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imana97/ordox.git"
+  },
+  "keywords": [
+    "react-native",
+    "drag-and-drop",
+    "component-builder",
+    "visual-editor",
+    "react-native-paper"
+  ],
+  "author": "SilverGrid Technologies LLC",
+  "license": "MIT"
+}

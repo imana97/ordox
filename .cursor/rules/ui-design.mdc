@@ -1,0 +1,682 @@
+---
+alwaysApply: true
+---
+# UI Design Guidelines for Component Builder
+
+## Scope
+These guidelines apply **ONLY** to the Component Builder application UI (the editor interface), NOT to the React Native Paper preview components.
+
+## Technology Stack
+- **Framework**: React + TypeScript
+- **Styling**: daisyUI 5 + Tailwind CSS 4
+- **Icons**: `react-icons` (see icons.mdc for details)
+
+---
+
+## Core Styling Rules
+
+### 1. Class Names
+- Use daisyUI component class names for all UI elements
+- Customize with Tailwind CSS utility classes when needed
+- Use `!` suffix as last resort to override styles (e.g., `bg-base-100!`)
+- NO custom CSS unless absolutely necessary
+
+### 2. Color System
+**ALWAYS use daisyUI semantic colors** for theme compatibility:
+
+```tsx
+// ✅ GOOD - Uses semantic colors
+<div className="bg-base-100 text-base-content border-base-300">
+<button className="btn btn-primary">Save</button>
+<div className="text-error">Error message</div>
+
+// ❌ BAD - Hard-coded colors don't adapt to themes
+<div className="bg-white text-gray-900 border-gray-300">
+<button className="bg-blue-500">Save</button>
+<div className="text-red-600">Error message</div>
+```
+
+**Available Semantic Colors:**
+- `primary`, `secondary`, `accent` - Brand colors
+- `base-100`, `base-200`, `base-300` - Surface colors (light to dark)
+- `base-content` - Foreground text color
+- `info`, `success`, `warning`, `error` - Status colors
+- `neutral` - Neutral elements
+- `*-content` - Foreground color for each semantic color (e.g., `primary-content`)
+
+### 3. Layout
+- Use Tailwind CSS `flex` and `grid` utilities
+- Use responsive prefixes: `sm:`, `md:`, `lg:`, `xl:`
+- Use `gap-*` for spacing between flex/grid children
+- Use `space-y-*` for vertical spacing in stacks
+
+---
+
+## Reusable Property Components
+
+Ordox provides reusable components for building property editors. **ALWAYS use these** instead of creating custom form controls.
+
+### PropertyInput
+Text and number inputs with labels.
+
+```tsx
+import PropertyInput from '../PropertyInput';
+
+<PropertyInput
+  label="Label Text"
+  type="text"
+  value={props.children || ''}
+  onChange={(value) => onPropChange('children', value)}
+  placeholder="Button"
+/>
+
+<PropertyInput
+  label="Font Size"
+  type="number"
+  value={props.fontSize || ''}
+  onChange={(value) => onPropChange('fontSize', value)}
+  min="8"
+  max="72"
+  step="1"
+/>
+```
+
+### PropertySelect
+Dropdown selects with labels.
+
+```tsx
+import PropertySelect from '../PropertySelect';
+
+<PropertySelect
+  label="Mode"
+  value={props.mode || 'text'}
+  onChange={(value) => onPropChange('mode', value)}
+  options={[
+    { value: 'text', label: 'Text' },
+    { value: 'outlined', label: 'Outlined' },
+    { value: 'contained', label: 'Contained' },
+  ]}
+/>
+```
+
+### PropertyCheckbox
+Boolean toggles with labels.
+
+```tsx
+import PropertyCheckbox from '../PropertyCheckbox';
+
+<PropertyCheckbox
+  label="Disabled"
+  checked={props.disabled || false}
+  onChange={(checked) => onPropChange('disabled', checked)}
+/>
+```
+
+### PropertyColorPicker
+Color picker with theme color dropdown.
+
+```tsx
+import PropertyColorPicker from '../PropertyColorPicker';
+
+<PropertyColorPicker
+  label="Background Color"
+  value={props.backgroundColor || ''}
+  onChange={(value) => onPropChange('backgroundColor', value)}
+  placeholder="#2196f3, rgb(33, 150, 243), etc."
+/>
+```
+
+Features:
+- Native color picker
+- Text input for hex/rgb values
+- Dropdown with Material Design 3 theme colors
+- Auto-converts RGBA to HEX
+
+### PropertyIconPicker
+Icon picker with search.
+
+```tsx
+import PropertyIconPicker from '../PropertyIconPicker';
+
+<PropertyIconPicker
+  label="Icon"
+  value={props.icon || ''}
+  onChange={(value) => onPropChange('icon', value)}
+  placeholder="Search icons..."
+/>
+```
+
+Features:
+- Searchable dropdown with 1000+ Material Community Icons
+- Live preview
+- Auto-complete
+
+### PropertyInputGroup
+Four-sided input for padding/margin.
+
+```tsx
+import PropertyInputGroup from '../PropertyInputGroup';
+
+<PropertyInputGroup
+  label="Padding"
+  values={{
+    top: style.paddingTop || 0,
+    right: style.paddingRight || 0,
+    bottom: style.paddingBottom || 0,
+    left: style.paddingLeft || 0,
+  }}
+  onChange={(side, value) => {
+    const key = `padding${side.charAt(0).toUpperCase() + side.slice(1)}`;
+    onStyleChange(key, value);
+  }}
+  placeholder="0"
+/>
+```
+
+### PropertyGroup
+Container for grouping related properties.
+
+```tsx
+import PropertyGroup from '../PropertyGroup';
+
+<PropertyGroup title="Basic">
+  <PropertyInput ... />
+  <PropertySelect ... />
+  <PropertyCheckbox ... />
+</PropertyGroup>
+
+<PropertyGroup title="Colors">
+  <PropertyColorPicker ... />
+  <PropertyColorPicker ... />
+</PropertyGroup>
+```
+
+**Spacing:** `PropertyGroup` adds `mb-4` and `space-y-2` automatically.
+
+---
+
+## Form Best Practices
+
+### Fieldset Pattern
+All form controls in Ordox use the `fieldset` + `legend` pattern:
+
+```tsx
+<fieldset className="fieldset w-full">
+  <legend className="fieldset-legend text-xs font-medium">Label</legend>
+  <input className="input input-sm w-full" />
+</fieldset>
+```
+
+**Benefits:**
+- Consistent styling across all forms
+- Accessible labels with semantic HTML
+- Clean visual structure
+
+### Form Control Sizing
+Use consistent sizing for all inputs:
+
+```tsx
+// Small inputs (properties panel)
+<input className="input input-sm w-full" />
+<select className="select select-sm w-full" />
+<input type="checkbox" className="checkbox checkbox-sm" />
+
+// Regular inputs (settings pages)
+<input className="input w-full" />
+<select className="select w-full" />
+```
+
+### Label + Input Pattern
+For settings pages and forms:
+
+```tsx
+<div className="form-control w-full">
+  <label className="label">
+    <span className="label-text">Label</span>
+  </label>
+  <input type="text" className="input input-bordered" />
+  <label className="label">
+    <span className="label-text-alt">Helper text</span>
+  </label>
+</div>
+```
+
+### Checkbox Pattern
+```tsx
+<div className="form-control">
+  <label className="label cursor-pointer justify-start gap-2">
+    <input
+      type="checkbox"
+      className="checkbox checkbox-sm"
+      checked={checked}
+      onChange={(e) => onChange(e.target.checked)}
+    />
+    <span className="label-text text-xs font-medium">Label</span>
+  </label>
+</div>
+```
+
+---
+
+## Common UI Patterns
+
+### Modal Pattern
+```tsx
+import { observer } from 'mobx-react-lite';
+import { uiStore } from '../stores/UIStore';
+
+const MyModal = observer(() => {
+  if (!uiStore.myModal.isOpen) return null;
+
+  const handleOverlayClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      uiStore.closeMyModal();
+    }
+  };
+
+  return (
+    <dialog className="modal modal-open" onClick={handleOverlayClick}>
+      <div className="modal-box">
+        <h3 className="text-lg font-semibold">Title</h3>
+        <p className="py-4">Content goes here</p>
+        <div className="modal-action">
+          <button className="btn btn-ghost" onClick={() => uiStore.closeMyModal()}>
+            Cancel
+          </button>
+          <button className="btn btn-primary" onClick={handleConfirm}>
+            Confirm
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+});
+```
+
+**Key points:**
+- Use MobX observable for modal state
+- Add `modal-open` class to show modal
+- Click outside to close (handleOverlayClick)
+- Use `modal-action` for buttons
+
+### Context Menu Pattern
+```tsx
+// In your component
+const handleContextMenu = (e: React.MouseEvent, itemId: string) => {
+  e.preventDefault();
+  const target = e.currentTarget as HTMLElement;
+  const rect = target.getBoundingClientRect();
+  
+  uiStore.setContextMenu({ x: rect.left, y: rect.top, itemId });
+};
+
+// Context menu rendering
+{uiStore.contextMenu && (
+  <div
+    className="bg-base-100 border border-base-300 rounded shadow-lg min-w-32 py-1 z-[10000] fixed"
+    style={{
+      top: uiStore.contextMenu.y,
+      left: uiStore.contextMenu.x,
+    }}
+  >
+    <div
+      className="px-4 py-2 text-xs text-base-content cursor-pointer hover:bg-base-200 flex items-center gap-2"
+      onClick={handleAction}
+    >
+      <MdIcon size={14} />
+      Action
+    </div>
+  </div>
+)}
+```
+
+### Custom Dropdown Pattern
+```tsx
+import { useState, useRef, useEffect } from 'react';
+
+const CustomDropdown = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div ref={dropdownRef} className="relative">
+      <button className="btn" onClick={() => setIsOpen(!isOpen)}>
+        Toggle
+      </button>
+      
+      {isOpen && (
+        <div className="absolute z-50 w-full mt-1 bg-base-100 border border-base-300 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+          <ul className="menu menu-sm p-1">
+            <li><button onClick={() => setIsOpen(false)}>Option 1</button></li>
+            <li><button onClick={() => setIsOpen(false)}>Option 2</button></li>
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+```
+
+### Tab Pattern
+```tsx
+// Using inline tabs (Properties Panel style)
+<div className="flex border-t border-base-300">
+  <button
+    className={`flex-1 py-2 text-sm font-medium transition-colors ${
+      activeTab === 'style'
+        ? 'text-primary border-b-2 border-primary bg-base-100'
+        : 'text-base-content/70 hover:text-base-content hover:bg-base-100/50'
+    }`}
+    onClick={() => setActiveTab('style')}
+  >
+    Style
+  </button>
+  <button
+    className={`flex-1 py-2 text-sm font-medium transition-colors ${
+      activeTab === 'events'
+        ? 'text-primary border-b-2 border-primary bg-base-100'
+        : 'text-base-content/70 hover:text-base-content hover:bg-base-100/50'
+    }`}
+    onClick={() => setActiveTab('events')}
+  >
+    Events
+  </button>
+</div>
+```
+
+### Card Pattern (Settings)
+```tsx
+<div className="card bg-base-100 shadow-lg mb-6">
+  <div className="card-body">
+    <h2 className="card-title">Section Title</h2>
+    <p className="text-sm text-base-content/70 mb-4">
+      Description text
+    </p>
+    
+    {/* Form controls */}
+    <fieldset className="fieldset w-full max-w-md">
+      <legend className="fieldset-legend">Field Label</legend>
+      <input className="input w-full" />
+    </fieldset>
+  </div>
+</div>
+```
+
+### Alert Pattern
+```tsx
+// Info alert (view-only mode indicator)
+<div className="alert alert-info mx-3 mt-3 py-2">
+  <MdVisibility size={16} />
+  <span className="text-xs">View-only mode - Editing disabled</span>
+</div>
+
+// Success alert
+<div className="alert alert-success">
+  <MdCheck size={16} />
+  <span>Operation completed successfully</span>
+</div>
+
+// Error alert
+<div className="alert alert-error">
+  <MdError size={16} />
+  <span>Something went wrong</span>
+</div>
+```
+
+### Progress Bar Pattern
+```tsx
+// Basic progress
+<progress 
+  className="progress progress-primary w-full" 
+  value={percentage} 
+  max="100"
+></progress>
+
+// With label (usage stats)
+<div>
+  <div className="flex justify-between items-center mb-2">
+    <h3 className="font-semibold">Storage</h3>
+    <span className="text-sm text-base-content/70">
+      {formatBytes(used)} of {formatBytes(limit)}
+    </span>
+  </div>
+  <progress className="progress progress-primary w-full" value={percentage} max="100"></progress>
+  <p className="text-xs text-base-content/70 mt-1">
+    {formatBytes(remaining)} remaining
+  </p>
+</div>
+```
+
+### Button Patterns
+```tsx
+// Primary action
+<button className="btn btn-primary gap-2">
+  <MdSave size={18} />
+  Save
+</button>
+
+// Danger action
+<button className="btn btn-error gap-2">
+  <MdDelete size={18} />
+  Delete
+</button>
+
+// Ghost button (icon only)
+<button className="btn btn-ghost btn-square btn-sm">
+  <MdClose size={18} />
+</button>
+
+// Join button group
+<div className="join">
+  <button className="btn btn-sm join-item">Left</button>
+  <button className="btn btn-sm join-item btn-active">Center</button>
+  <button className="btn btn-sm join-item">Right</button>
+</div>
+
+// Disabled state (permission-aware)
+<button 
+  className="btn btn-primary" 
+  disabled={!appStore.canEdit}
+  title={!appStore.canEdit ? 'View-only mode' : undefined}
+>
+  Save
+</button>
+```
+
+---
+
+## Component-Specific Patterns
+
+### Property Editor Component Structure
+```tsx
+import PropertyInput from '../PropertyInput';
+import PropertySelect from '../PropertySelect';
+import PropertyCheckbox from '../PropertyCheckbox';
+import PropertyGroup from '../PropertyGroup';
+
+interface MyComponentPropertiesProps {
+  props: Record<string, any>;
+  onPropChange: (key: string, value: any) => void;
+}
+
+const MyComponentProperties = ({ props, onPropChange }: MyComponentPropertiesProps) => {
+  return (
+    <>
+      <PropertyGroup title="Basic">
+        <PropertyInput
+          label="Text"
+          type="text"
+          value={props.text || ''}
+          onChange={(value) => onPropChange('text', value)}
+        />
+        <PropertySelect
+          label="Size"
+          value={props.size || 'medium'}
+          onChange={(value) => onPropChange('size', value)}
+          options={[
+            { value: 'small', label: 'Small' },
+            { value: 'medium', label: 'Medium' },
+            { value: 'large', label: 'Large' },
+          ]}
+        />
+      </PropertyGroup>
+
+      <PropertyGroup title="State">
+        <PropertyCheckbox
+          label="Disabled"
+          checked={props.disabled || false}
+          onChange={(checked) => onPropChange('disabled', checked)}
+        />
+      </PropertyGroup>
+    </>
+  );
+};
+
+export default MyComponentProperties;
+```
+
+### Navbar Pattern
+```tsx
+<header className="navbar bg-base-100 border-b border-base-300 px-6">
+  <div className="navbar-start">
+    <button onClick={handleBack} className="btn btn-ghost gap-2">
+      <MdArrowBack size={20} />
+      Back
+    </button>
+  </div>
+  <div className="navbar-center">
+    <span className="text-xl font-bold">Page Title</span>
+  </div>
+  <div className="navbar-end">
+    <button className="btn btn-primary gap-2">
+      <MdSave size={18} />
+      Save
+    </button>
+  </div>
+</header>
+```
+
+### Resizable Panel Pattern
+```tsx
+const handleResizeStart = (e: React.MouseEvent) => {
+  isDraggingRef.current = true;
+  startXRef.current = e.clientX;
+  startWidthRef.current = uiStore.panelWidth;
+
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!isDraggingRef.current) return;
+    const deltaX = startXRef.current - e.clientX;
+    const newWidth = startWidthRef.current + deltaX;
+    uiStore.setPanelWidth(newWidth);
+  };
+
+  const handleMouseUp = () => {
+    isDraggingRef.current = false;
+    document.removeEventListener('mousemove', handleMouseMove);
+    document.removeEventListener('mouseup', handleMouseUp);
+    document.body.style.cursor = '';
+  };
+
+  document.addEventListener('mousemove', handleMouseMove);
+  document.addEventListener('mouseup', handleMouseUp);
+  document.body.style.cursor = 'ew-resize';
+};
+
+// In JSX
+<div className="relative">
+  {/* Resize Handle */}
+  <div
+    className="absolute left-0 top-0 bottom-0 w-1 cursor-ew-resize hover:bg-primary/50 active:bg-primary transition-colors"
+    onMouseDown={handleResizeStart}
+  />
+  {/* Panel content */}
+</div>
+```
+
+---
+
+## Best Practices
+
+### 1. State Management
+- Use MobX stores for all state (not React useState)
+- Use `observer()` wrapper for components that read MobX state
+- Store UI state in `UIStore`
+
+### 2. Permission-Aware UI
+- Check `appStore.canEdit` before enabling editing features
+- Disable buttons with `disabled={!appStore.canEdit}`
+- Add title tooltips: `title={!appStore.canEdit ? 'View-only mode' : undefined}`
+- Show view-only alerts in panels
+
+### 3. Consistent Sizing
+- Use `text-xs` for property labels
+- Use `text-sm` for secondary text
+- Use `input-sm`, `btn-sm`, `checkbox-sm` in properties panels
+- Use regular sizes in settings pages
+
+### 4. Spacing
+- Use `gap-*` for flex/grid spacing
+- Use `space-y-*` for vertical stacks
+- Use `mb-*` for bottom margins between sections
+- Use `p-3` or `p-4` for panel padding
+
+### 5. Icons
+- Use `react-icons` from appropriate libraries (MdIcon, HiIcon, FiIcon)
+- Use `size={16}` for small icons, `size={18-20}` for buttons
+- Always import specific icons, don't use dynamic names
+
+---
+
+## Quick Reference
+
+### Common Class Combinations
+
+```tsx
+// Panel header
+<div className="p-3 border-b border-base-300 bg-base-200 flex-shrink-0">
+
+// Scrollable content
+<div className="p-3 overflow-y-auto flex-1">
+
+// Hover effect
+<div className="hover:bg-base-200 cursor-pointer transition-colors">
+
+// Disabled state
+<button className="btn" disabled={!canEdit}>
+
+// Small icon button
+<button className="btn btn-xs btn-square btn-ghost">
+
+// Form input with label
+<fieldset className="fieldset w-full">
+  <legend className="fieldset-legend text-xs font-medium">Label</legend>
+  <input className="input input-sm w-full" />
+</fieldset>
+
+// Card section
+<div className="card bg-base-100 shadow-lg mb-6">
+  <div className="card-body">
+    <h2 className="card-title">Title</h2>
+  </div>
+</div>
+```
+
+---
+
+## Resources
+- [daisyUI 5 Documentation](https://daisyui.com)
+- [daisyUI Components](https://daisyui.com/components/)
+- [Tailwind CSS 4](https://tailwindcss.com)

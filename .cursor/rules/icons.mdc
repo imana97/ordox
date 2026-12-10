@@ -1,0 +1,43 @@
+---
+alwaysApply: true
+---
+# Icon Usage Guidelines
+
+## For the Component Builder Application (Editor UI)
+
+Use `react-icons` for all UI elements in the component builder application itself.
+
+### Preferred Icon Libraries:
+- **Material Design**: `react-icons/md` (MdIconName)
+- **Heroicons**: `react-icons/hi` or `react-icons/hi2`
+- **Feather**: `react-icons/fi`
+
+### Examples:
+```tsx
+import { MdLightMode, MdDarkMode, MdEdit, MdDelete } from 'react-icons/md';
+
+<button><MdEdit /></button>
+```
+
+### ❌ Don't Use:
+- Emojis (☀️, 🌙, ✏️, 🗑️, etc.)
+- Unicode symbols (⤢, ⤡, ×, ✓, etc.)
+
+## For React Native Paper Components (Preview/Canvas)
+
+The preview components use `MaterialCommunityIcons` from `@expo/vector-icons`:
+
+```tsx
+// In App.tsx - font is loaded for web
+import MaterialCommunityIconsFont from '@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf';
+```
+
+### Usage in Components:
+```tsx
+<Button icon="camera">Take Photo</Button>
+<Dialog.Icon icon="alert" />
+```
+
+## Summary
+- **Editor UI** → `react-icons`
+- **RN Paper Components** → `MaterialCommunityIcons` (built-in)

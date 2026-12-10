@@ -1,0 +1,958 @@
+{
+  "_nesting_rules": {
+    "description": "Component nesting constraints. Check these before building component trees.",
+    "requiredParent": "Array of parent types this component MUST be inside (empty = no requirement)",
+    "onlyRoot": "If true, component can ONLY be placed at root level of componentTree, not nested",
+    "acceptsChildren": "If true, component can have children; if false, it's a leaf component"
+  },
+  "ActivityIndicator": {
+    "description": "A loading indicator component",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "animating", "type": "boolean", "default": "true", "description": "Whether to show the indicator or hide it" },
+      { "name": "color", "type": "string", "default": "theme.colors.primary", "description": "The color of the spinner" },
+      { "name": "size", "type": "'small' | 'large' | number", "default": "'small'", "description": "Size of the indicator" },
+      { "name": "hidesWhenStopped", "type": "boolean", "default": "true", "description": "Whether the indicator should hide when not animating" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" }
+    ]
+  },
+  "Badge": {
+    "description": "A badge component to display a small status indicator",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "visible", "type": "boolean", "default": "true", "description": "Whether the badge is visible" },
+      { "name": "children", "type": "string | number", "description": "Content of the Badge" },
+      { "name": "size", "type": "number", "default": "20", "description": "Size of the Badge" },
+      { "name": "style", "type": "StyleProp<TextStyle>", "description": "Style for the badge" }
+    ]
+  },
+  "Banner": {
+    "description": "A banner displays a prominent message and related actions",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "visible", "type": "boolean", "required": true, "description": "Whether banner is currently visible" },
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text or Icon components to display in banner. Add a Text component as a child." },
+      { "name": "icon", "type": "IconSource", "description": "Icon to display for the Banner" },
+      { "name": "actions", "type": "Array<{label: string} & ButtonProps>", "default": "[]", "description": "Action items to shown in the banner" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style of banner's inner content" },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "1", "description": "Banner shadow and background" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the banner" },
+      { "name": "onShowAnimationFinished", "type": "() => void", "description": "Callback after opening animation" },
+      { "name": "onHideAnimationFinished", "type": "() => void", "description": "Callback after closing animation" }
+    ]
+  },
+  "Button": {
+    "description": "A button component with multiple visual modes",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "mode", "type": "'text' | 'outlined' | 'contained' | 'elevated' | 'contained-tonal'", "default": "'text'", "description": "Mode of the button" },
+      { "name": "dark", "type": "boolean", "description": "Whether the color is a dark color" },
+      { "name": "compact", "type": "boolean", "description": "Use a compact look" },
+      { "name": "buttonColor", "type": "string", "description": "Custom button's background color" },
+      { "name": "textColor", "type": "string", "description": "Custom button's text color" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "loading", "type": "boolean", "description": "Whether to show a loading indicator" },
+      { "name": "icon", "type": "string", "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the button is disabled" },
+      { "name": "children", "type": "string", "required": true, "description": "Label text of the button" },
+      { "name": "uppercase", "type": "boolean", "default": "false", "description": "Make the label text uppercased" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the button" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onPressIn", "type": "() => void", "description": "Function to execute on press in" },
+      { "name": "onPressOut", "type": "() => void", "description": "Function to execute on press out" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style of button's inner content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the button" },
+      { "name": "labelStyle", "type": "StyleProp<TextStyle>", "description": "Style for the button text" }
+    ]
+  },
+  "Card": {
+    "description": "A card is a sheet of material that serves as an entry point. Children should be Card.Title, Card.Content, Card.Cover, Card.Actions.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "mode", "type": "'elevated' | 'outlined' | 'contained'", "default": "'elevated'", "description": "Mode of the Card" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the Card" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "disabled", "type": "boolean", "description": "Disable all interactions" },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "1", "description": "Card shadow and background" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style of card's inner content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the card" }
+    ]
+  },
+  "Card.Content": {
+    "description": "A component to show content inside a Card",
+    "acceptsChildren": true,
+    "requiredParent": ["Card"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Items inside the Card.Content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the content container" }
+    ]
+  },
+  "Card.Actions": {
+    "description": "A component to show a list of actions inside a Card",
+    "acceptsChildren": true,
+    "requiredParent": ["Card"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Items inside the CardActions (typically Buttons)" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the actions container" }
+    ]
+  },
+  "Card.Cover": {
+    "description": "A component to show a cover image inside a Card",
+    "acceptsChildren": false,
+    "requiredParent": ["Card"],
+    "props": [
+      { "name": "source", "type": "ImageSourcePropType", "required": true, "description": "Image source (from React Native Image)" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the cover" }
+    ]
+  },
+  "Card.Title": {
+    "description": "A component to show a title, subtitle and an avatar inside a Card",
+    "acceptsChildren": false,
+    "requiredParent": ["Card"],
+    "props": [
+      { "name": "title", "type": "string", "required": true, "description": "Text for the title" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the title" },
+      { "name": "titleNumberOfLines", "type": "number", "default": "1", "description": "Number of lines for the title" },
+      { "name": "titleVariant", "type": "string", "default": "'bodyLarge'", "description": "Title text variant" },
+      { "name": "subtitle", "type": "string", "description": "Text for the subtitle" },
+      { "name": "subtitleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the subtitle" },
+      { "name": "subtitleNumberOfLines", "type": "number", "default": "1", "description": "Number of lines for the subtitle" },
+      { "name": "subtitleVariant", "type": "string", "default": "'bodyMedium'", "description": "Subtitle text variant" },
+      { "name": "left", "type": "(props: {size: number}) => React.ReactNode", "description": "Callback returning React element for left side" },
+      { "name": "leftStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the left element wrapper" },
+      { "name": "right", "type": "(props: {size: number}) => React.ReactNode", "description": "Callback returning React element for right side" },
+      { "name": "rightStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the right element wrapper" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" }
+    ]
+  },
+  "Checkbox": {
+    "description": "Checkboxes allow the selection of multiple options from a set",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "status", "type": "'checked' | 'unchecked' | 'indeterminate'", "required": true, "description": "Status of checkbox" },
+      { "name": "disabled", "type": "boolean", "description": "Whether checkbox is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "uncheckedColor", "type": "string", "description": "Custom color for unchecked checkbox" },
+      { "name": "color", "type": "string", "description": "Custom color for checkbox" }
+    ]
+  },
+  "Checkbox.Item": {
+    "description": "Checkbox.Item allows you to press the whole row instead of only the Checkbox",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "status", "type": "'checked' | 'unchecked' | 'indeterminate'", "required": true, "description": "Status of checkbox" },
+      { "name": "label", "type": "string", "required": true, "description": "Label to be displayed on the item" },
+      { "name": "disabled", "type": "boolean", "description": "Whether checkbox is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "labelStyle", "type": "StyleProp<TextStyle>", "description": "Style that is passed to Label element" },
+      { "name": "labelVariant", "type": "string", "default": "'bodyLarge'", "description": "Label text variant" },
+      { "name": "position", "type": "'leading' | 'trailing'", "default": "'trailing'", "description": "Checkbox control position" },
+      { "name": "mode", "type": "'android' | 'ios'", "description": "Platform mode to use" },
+      { "name": "color", "type": "string", "description": "Custom color for checkbox" },
+      { "name": "uncheckedColor", "type": "string", "description": "Custom color for unchecked checkbox" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Additional styles for container View" }
+    ]
+  },
+  "Chip": {
+    "description": "Chips are compact elements that represent an input, attribute, or action",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "mode", "type": "'flat' | 'outlined'", "default": "'flat'", "description": "Mode of the chip" },
+      { "name": "children", "type": "string", "required": true, "description": "Text content of the Chip" },
+      { "name": "icon", "type": "string", "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "avatar", "type": "React.ReactNode", "description": "Avatar to display for the Chip" },
+      { "name": "closeIcon", "type": "string", "description": "Icon to display as the close button" },
+      { "name": "selected", "type": "boolean", "default": "false", "description": "Whether chip is selected" },
+      { "name": "selectedColor", "type": "string", "description": "Color to style the chip when selected" },
+      { "name": "showSelectedOverlay", "type": "boolean", "default": "false", "description": "Whether to display overlay on selected chip" },
+      { "name": "showSelectedCheck", "type": "boolean", "default": "true", "description": "Whether to display default check icon on selected" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "disabled", "type": "boolean", "default": "false", "description": "Whether the chip is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "onClose", "type": "() => void", "description": "Function to execute on close button press" },
+      { "name": "compact", "type": "boolean", "description": "Sets smaller horizontal paddings" },
+      { "name": "elevated", "type": "boolean", "default": "false", "description": "Whether chip should have the elevation" },
+      { "name": "textStyle", "type": "StyleProp<TextStyle>", "description": "Style of chip's text" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the chip" },
+      { "name": "ellipsizeMode", "type": "'head' | 'middle' | 'tail' | 'clip'", "description": "Ellipsize Mode for the children text" }
+    ]
+  },
+  "Dialog": {
+    "description": "Dialogs inform users about a task and can contain critical information. Children should be Dialog.Title, Dialog.Content, Dialog.Actions, Dialog.Icon, Dialog.ScrollArea.",
+    "acceptsChildren": true,
+    "onlyRoot": true,
+    "props": [
+      { "name": "dismissable", "type": "boolean", "default": "true", "description": "Whether clicking outside the dialog dismisses it" },
+      { "name": "dismissableBackButton", "type": "boolean", "description": "Whether clicking Android hardware back button dismisses dialog" },
+      { "name": "onDismiss", "type": "() => void", "description": "Callback when user dismisses the dialog" },
+      { "name": "visible", "type": "boolean", "required": true, "description": "Whether the dialog is visible" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the Dialog" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the dialog" }
+    ]
+  },
+  "Dialog.Content": {
+    "description": "A component to show content in a Dialog",
+    "acceptsChildren": true,
+    "requiredParent": ["Dialog"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the DialogContent" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the content container" }
+    ]
+  },
+  "Dialog.Actions": {
+    "description": "A component to show a list of actions in a Dialog",
+    "acceptsChildren": true,
+    "requiredParent": ["Dialog"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Action items (typically Buttons)" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the actions container" }
+    ]
+  },
+  "Dialog.Title": {
+    "description": "A component to show a title in a Dialog",
+    "acceptsChildren": true,
+    "requiredParent": ["Dialog"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text component for dialog title. Add a Text component as a child." },
+      { "name": "style", "type": "StyleProp<TextStyle>", "description": "Style for the title" }
+    ]
+  },
+  "Dialog.ScrollArea": {
+    "description": "A component to show scrollable content in a Dialog",
+    "acceptsChildren": true,
+    "requiredParent": ["Dialog"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Scrollable content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the scroll area container" }
+    ]
+  },
+  "Dialog.Icon": {
+    "description": "A component to show an icon in a Dialog",
+    "acceptsChildren": false,
+    "requiredParent": ["Dialog"],
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Name of the icon to show (MaterialCommunityIcons)" },
+      { "name": "size", "type": "number", "default": "24", "description": "Optional icon size" },
+      { "name": "color", "type": "string", "description": "Custom color for action icon" }
+    ]
+  },
+  "Divider": {
+    "description": "A divider is a thin line that groups content in lists and layouts",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "leftInset", "type": "boolean", "description": "Whether divider has a left inset" },
+      { "name": "horizontalInset", "type": "boolean", "default": "false", "description": "Whether divider has a horizontal inset on both sides" },
+      { "name": "bold", "type": "boolean", "default": "false", "description": "Whether divider should be bolded" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the divider" }
+    ]
+  },
+  "Drawer.Section": {
+    "description": "A section within a navigation drawer that groups drawer items",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "title", "type": "string", "description": "Title for the section" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Drawer items to display in the section" },
+      { "name": "showDivider", "type": "boolean", "default": "true", "description": "Whether to show a divider below the section" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the section container" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the section title" }
+    ]
+  },
+  "Drawer.Item": {
+    "description": "A single item in a navigation drawer",
+    "acceptsChildren": false,
+    "requiredParent": ["Drawer.Section"],
+    "props": [
+      { "name": "label", "type": "string", "required": true, "description": "Label text for the drawer item" },
+      { "name": "icon", "type": "string", "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "active", "type": "boolean", "default": "false", "description": "Whether the item is currently active/selected" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the item is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the item" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the item container" },
+      { "name": "labelStyle", "type": "StyleProp<TextStyle>", "description": "Style for the label text" }
+    ]
+  },
+  "Drawer.CollapsedItem": {
+    "description": "A collapsed drawer item for rail navigation",
+    "acceptsChildren": false,
+    "requiredParent": ["Drawer.Section"],
+    "props": [
+      { "name": "label", "type": "string", "required": true, "description": "Label text shown on hover/focus" },
+      { "name": "focusedIcon", "type": "string", "description": "Icon when focused (MaterialCommunityIcons)" },
+      { "name": "unfocusedIcon", "type": "string", "description": "Icon when unfocused (MaterialCommunityIcons)" },
+      { "name": "active", "type": "boolean", "default": "false", "description": "Whether the item is currently active" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the item is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the item" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the item container" }
+    ]
+  },
+  "FAB": {
+    "description": "A floating action button represents the primary action in an application. Typically positioned absolutely at bottom-right of screen.",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "icon", "type": "string", "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "label", "type": "string", "description": "Optional label for extended FAB" },
+      { "name": "uppercase", "type": "boolean", "default": "false", "description": "Make the label text uppercased" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the FAB" },
+      { "name": "animated", "type": "boolean", "default": "true", "description": "Whether an icon change is animated" },
+      { "name": "color", "type": "string", "description": "Custom color for the icon and label" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "disabled", "type": "boolean", "description": "Whether FAB is disabled" },
+      { "name": "visible", "type": "boolean", "default": "true", "description": "Whether FAB is currently visible" },
+      { "name": "loading", "type": "boolean", "description": "Whether to show a loading indicator" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "size", "type": "'small' | 'medium' | 'large'", "default": "'medium'", "description": "Size of the FAB" },
+      { "name": "customSize", "type": "number", "description": "Custom size for the FAB" },
+      { "name": "mode", "type": "'flat' | 'elevated'", "default": "'elevated'", "description": "Mode of the FAB" },
+      { "name": "variant", "type": "'primary' | 'secondary' | 'tertiary' | 'surface'", "default": "'primary'", "description": "Color mappings variant" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the FAB" }
+    ]
+  },
+  "HelperText": {
+    "description": "Helper text is used in conjuction with input elements to provide additional hints",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "type", "type": "'error' | 'info'", "required": true, "description": "Type of the helper text" },
+      { "name": "children", "type": "string", "required": true, "description": "Text content of the HelperText" },
+      { "name": "visible", "type": "boolean", "default": "true", "description": "Whether to display the helper text" },
+      { "name": "padding", "type": "'none' | 'normal'", "default": "'normal'", "description": "Whether to apply padding to the helper text" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the text input tied with helper text is disabled" },
+      { "name": "style", "type": "StyleProp<TextStyle>", "description": "Style for the helper text" }
+    ]
+  },
+  "Icon": {
+    "description": "An icon component which renders icon from MaterialCommunityIcons",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "source", "type": "string", "required": true, "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "color", "type": "string", "description": "Color of the icon" },
+      { "name": "size", "type": "number", "required": true, "description": "Size of icon" },
+      { "name": "allowFontScaling", "type": "boolean", "description": "Whether font scaling is allowed" }
+    ]
+  },
+  "IconButton": {
+    "description": "An icon button is a button which displays only an icon without a label",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "mode", "type": "'outlined' | 'contained' | 'contained-tonal'", "description": "Mode of the icon button" },
+      { "name": "iconColor", "type": "string", "description": "Color of the icon" },
+      { "name": "containerColor", "type": "string", "description": "Background color of the icon container" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "selected", "type": "boolean", "default": "false", "description": "Whether icon button is selected" },
+      { "name": "size", "type": "number", "default": "24", "description": "Size of the icon" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the button is disabled" },
+      { "name": "animated", "type": "boolean", "default": "false", "description": "Whether an icon change is animated" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the button" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the button" },
+      { "name": "loading", "type": "boolean", "default": "false", "description": "Whether to show a loading indicator" }
+    ]
+  },
+  "Menu": {
+    "description": "Menus display a list of choices on temporary surfaces. Children should be Menu.Item components.",
+    "acceptsChildren": true,
+    "onlyRoot": true,
+    "props": [
+      { "name": "visible", "type": "boolean", "required": true, "description": "Whether the Menu is currently visible" },
+      { "name": "anchor", "type": "React.ReactNode | { x: number; y: number }", "required": true, "description": "The anchor to open the menu from" },
+      { "name": "anchorPosition", "type": "'top' | 'bottom'", "description": "Whether menu should open at top or bottom of anchor" },
+      { "name": "onDismiss", "type": "() => void", "description": "Callback when Menu is dismissed" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the Menu (Menu.Item components)" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style of menu's inner content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the menu" },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "2", "description": "Elevation level of menu's content" },
+      { "name": "mode", "type": "'flat' | 'elevated'", "default": "'elevated'", "description": "Mode of the menu's content" }
+    ]
+  },
+  "Menu.Item": {
+    "description": "A component to show a single list item inside a Menu",
+    "acceptsChildren": false,
+    "requiredParent": ["Menu"],
+    "props": [
+      { "name": "title", "type": "string", "required": true, "description": "Title text for the MenuItem" },
+      { "name": "leadingIcon", "type": "string", "description": "Leading icon name (MaterialCommunityIcons)" },
+      { "name": "trailingIcon", "type": "string", "description": "Trailing icon name (MaterialCommunityIcons)" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the item is disabled" },
+      { "name": "dense", "type": "boolean", "description": "Sets min height with densed layout" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the menu item" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style for content container" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for Title element" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" }
+    ]
+  },
+  "Modal": {
+    "description": "The Modal component is a simple way to present content above an enclosing view",
+    "acceptsChildren": true,
+    "onlyRoot": true,
+    "props": [
+      { "name": "dismissable", "type": "boolean", "default": "true", "description": "Whether clicking outside the modal dismisses it" },
+      { "name": "dismissableBackButton", "type": "boolean", "description": "Whether clicking Android hardware back button dismisses dialog" },
+      { "name": "onDismiss", "type": "() => void", "description": "Callback when user dismisses the modal" },
+      { "name": "visible", "type": "boolean", "required": true, "description": "Whether the modal is visible" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the Modal" },
+      { "name": "contentContainerStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the content of the modal" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the wrapper of the modal" }
+    ]
+  },
+  "ProgressBar": {
+    "description": "Progress bars express an unspecified wait time or display the length of a process",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "animatedValue", "type": "number", "description": "Animated value (between 0 and 1)" },
+      { "name": "progress", "type": "number", "default": "0", "description": "Progress value (between 0 and 1)" },
+      { "name": "color", "type": "string", "default": "theme.colors.primary", "description": "Color of the progress bar" },
+      { "name": "indeterminate", "type": "boolean", "description": "If the progress bar will show indeterminate progress" },
+      { "name": "visible", "type": "boolean", "default": "true", "description": "Whether to show the ProgressBar" },
+      { "name": "fillStyle", "type": "StyleProp<ViewStyle>", "description": "Style of filled part of the ProgressBar" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the progress bar" }
+    ]
+  },
+  "RadioButton": {
+    "description": "Radio buttons allow the selection of a single option from a set",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "value", "type": "string", "required": true, "description": "Value of the radio button" },
+      { "name": "status", "type": "'checked' | 'unchecked'", "description": "Status of radio button" },
+      { "name": "disabled", "type": "boolean", "description": "Whether radio is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "uncheckedColor", "type": "string", "description": "Custom color for unchecked radio" },
+      { "name": "color", "type": "string", "description": "Custom color for radio" }
+    ]
+  },
+  "RadioButton.Group": {
+    "description": "Radio button group allows control of a group of radio buttons. Children should be RadioButton.Item or RadioButton components.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "onValueChange", "type": "(value: string) => void", "required": true, "description": "Function to execute on selection change" },
+      { "name": "value", "type": "string", "required": true, "description": "Value of the currently selected radio button" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "React elements containing radio buttons" }
+    ]
+  },
+  "RadioButton.Item": {
+    "description": "RadioButton.Item allows you to press the whole row instead of only the RadioButton",
+    "acceptsChildren": false,
+    "requiredParent": ["RadioButton.Group"],
+    "props": [
+      { "name": "value", "type": "string", "required": true, "description": "Value of the radio button" },
+      { "name": "label", "type": "string", "required": true, "description": "Label to be displayed on the item" },
+      { "name": "disabled", "type": "boolean", "description": "Whether radio is disabled" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "labelStyle", "type": "StyleProp<TextStyle>", "description": "Style that is passed to Label element" },
+      { "name": "labelVariant", "type": "string", "default": "'bodyLarge'", "description": "Label text variant" },
+      { "name": "position", "type": "'leading' | 'trailing'", "default": "'trailing'", "description": "Radio button control position" },
+      { "name": "mode", "type": "'android' | 'ios'", "description": "Whether to use Android or iOS RadioButton" },
+      { "name": "status", "type": "'checked' | 'unchecked'", "description": "Status of radio button" },
+      { "name": "color", "type": "string", "description": "Custom color for radio" },
+      { "name": "uncheckedColor", "type": "string", "description": "Custom color for unchecked radio" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Additional styles for container View" }
+    ]
+  },
+  "Searchbar": {
+    "description": "Searchbar is a simple input box where users can type search queries",
+    "acceptsChildren": false,
+    "onlyRoot": true,
+    "props": [
+      { "name": "placeholder", "type": "string", "description": "Hint text shown when the input is empty" },
+      { "name": "value", "type": "string", "required": true, "description": "The value of the text input" },
+      { "name": "onChangeText", "type": "(query: string) => void", "description": "Callback when the text input's text changes" },
+      { "name": "mode", "type": "'bar' | 'view'", "default": "'bar'", "description": "Search layout mode" },
+      { "name": "icon", "type": "string", "description": "Icon name for the left icon button (MaterialCommunityIcons)" },
+      { "name": "iconColor", "type": "string", "description": "Custom color for icon" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "onIconPress", "type": "() => void", "description": "Callback if left icon acts as button" },
+      { "name": "onClearIconPress", "type": "() => void", "description": "Callback for close icon button" },
+      { "name": "clearIcon", "type": "string", "description": "Custom icon for clear button (MaterialCommunityIcons)" },
+      { "name": "traileringIcon", "type": "string", "description": "Icon name for the right trailering icon" },
+      { "name": "traileringIconColor", "type": "string", "description": "Custom color for the right trailering icon" },
+      { "name": "onTraileringIconPress", "type": "() => void", "description": "Callback on right trailering icon press" },
+      { "name": "showDivider", "type": "boolean", "default": "true", "description": "Whether to show Divider at bottom" },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "0", "description": "Searchbar shadow and background" },
+      { "name": "inputStyle", "type": "StyleProp<TextStyle>", "description": "Style of the TextInput component" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the searchbar" },
+      { "name": "loading", "type": "boolean", "default": "false", "description": "Custom flag for replacing clear button with activity indicator" }
+    ]
+  },
+  "Snackbar": {
+    "description": "Snackbars provide brief feedback about an operation through a message",
+    "acceptsChildren": true,
+    "onlyRoot": true,
+    "props": [
+      { "name": "visible", "type": "boolean", "required": true, "description": "Whether the Snackbar is currently visible" },
+      { "name": "action", "type": "{ label: string; onPress?: () => void }", "description": "Label and press callback for the action button" },
+      { "name": "icon", "type": "string", "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "onIconPress", "type": "() => void", "description": "Function to execute on icon button press" },
+      { "name": "duration", "type": "number", "default": "7000", "description": "Duration for which the Snackbar is shown" },
+      { "name": "onDismiss", "type": "() => void", "required": true, "description": "Callback when Snackbar is dismissed" },
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text component for snackbar message. Add a Text component as a child." },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "2", "description": "Snackbar shadow and background" },
+      { "name": "wrapperStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the wrapper of the snackbar" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the content of the snackbar" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the snackbar" }
+    ]
+  },
+  "Surface": {
+    "description": "Surface is a basic container that can give depth to an element with elevation shadow",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the Surface" },
+      { "name": "elevation", "type": "0 | 1 | 2 | 3 | 4 | 5", "default": "1", "description": "Changes shadows and background" },
+      { "name": "mode", "type": "'flat' | 'elevated'", "default": "'elevated'", "description": "Mode of the Surface" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the surface" }
+    ]
+  },
+  "Switch": {
+    "description": "Switch is a visual toggle between two mutually exclusive states",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "disabled", "type": "boolean", "description": "Disable toggling the switch" },
+      { "name": "value", "type": "boolean", "description": "Value of the switch, true means 'on', false means 'off'" },
+      { "name": "color", "type": "string", "description": "Custom color for switch" },
+      { "name": "onValueChange", "type": "(value: boolean) => void", "description": "Callback called with the new value when it changes" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the switch" }
+    ]
+  },
+  "TextInput": {
+    "description": "A component to allow users to input text",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "mode", "type": "'flat' | 'outlined'", "default": "'flat'", "description": "Mode of the TextInput" },
+      { "name": "left", "type": "React.ReactNode", "description": "Adornment placed on the left side (use TextInput.Icon or TextInput.Affix)" },
+      { "name": "right", "type": "React.ReactNode", "description": "Adornment placed on the right side (use TextInput.Icon or TextInput.Affix)" },
+      { "name": "disabled", "type": "boolean", "default": "false", "description": "If true, user won't be able to interact" },
+      { "name": "label", "type": "string", "description": "The text to use for the floating label" },
+      { "name": "placeholder", "type": "string", "description": "Placeholder for the input" },
+      { "name": "error", "type": "boolean", "default": "false", "description": "Whether to style the TextInput with error style" },
+      { "name": "onChangeText", "type": "(text: string) => void", "description": "Callback when text input's text changes" },
+      { "name": "selectionColor", "type": "string", "description": "Selection color of the input" },
+      { "name": "underlineColor", "type": "string", "description": "Inactive underline color of the input" },
+      { "name": "activeUnderlineColor", "type": "string", "description": "Active underline color of the input" },
+      { "name": "outlineColor", "type": "string", "description": "Inactive outline color of the input" },
+      { "name": "activeOutlineColor", "type": "string", "description": "Active outline color of the input" },
+      { "name": "textColor", "type": "string", "description": "Color of the text in the input" },
+      { "name": "dense", "type": "boolean", "default": "false", "description": "Sets min height with densed layout" },
+      { "name": "multiline", "type": "boolean", "default": "false", "description": "Whether the input can have multiple lines" },
+      { "name": "numberOfLines", "type": "number", "description": "Number of lines to show in the input (Android only)" },
+      { "name": "onFocus", "type": "() => void", "description": "Callback when the text input is focused" },
+      { "name": "onBlur", "type": "() => void", "description": "Callback when the text input is blurred" },
+      { "name": "value", "type": "string", "description": "Value of the text input" },
+      { "name": "style", "type": "StyleProp<TextStyle>", "description": "Style for the input" },
+      { "name": "contentStyle", "type": "StyleProp<TextStyle>", "description": "Pass custom style directly to the input" },
+      { "name": "outlineStyle", "type": "StyleProp<ViewStyle>", "description": "Style override for outlined wrapper" },
+      { "name": "underlineStyle", "type": "StyleProp<ViewStyle>", "description": "Style override for underlined wrapper" },
+      { "name": "editable", "type": "boolean", "default": "true", "description": "Whether the input is editable" },
+      { "name": "secureTextEntry", "type": "boolean", "description": "If true, text is obscured for passwords" },
+      { "name": "keyboardType", "type": "'default' | 'email-address' | 'numeric' | 'phone-pad' | 'decimal-pad'", "description": "Determines which keyboard to open" },
+      { "name": "autoCapitalize", "type": "'none' | 'sentences' | 'words' | 'characters'", "description": "Auto-capitalization behavior" },
+      { "name": "autoComplete", "type": "string", "description": "Specifies autocomplete hints for autofill" },
+      { "name": "autoFocus", "type": "boolean", "description": "If true, focuses the input on mount" },
+      { "name": "returnKeyType", "type": "'done' | 'go' | 'next' | 'search' | 'send'", "description": "Determines how the return key looks" },
+      { "name": "onSubmitEditing", "type": "() => void", "description": "Callback when submit button is pressed" }
+    ]
+  },
+  "TextInput.Icon": {
+    "description": "A component to render a leading / trailing icon in the TextInput",
+    "acceptsChildren": false,
+    "requiredParent": ["TextInput"],
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Icon name to show (MaterialCommunityIcons)" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "forceTextInputFocus", "type": "boolean", "default": "true", "description": "Whether the TextInput will focus after onPress" },
+      { "name": "color", "type": "string | ((isTextInputFocused: boolean) => string)", "description": "Color of the icon" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the icon button is disabled" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the icon container" }
+    ]
+  },
+  "TextInput.Affix": {
+    "description": "A component to render a leading / trailing text in the TextInput",
+    "acceptsChildren": false,
+    "requiredParent": ["TextInput"],
+    "props": [
+      { "name": "text", "type": "string", "required": true, "description": "Text to show" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "textStyle", "type": "StyleProp<TextStyle>", "description": "Style that is passed to the Text element" }
+    ]
+  },
+  "ToggleButton": {
+    "description": "Toggle buttons can be used to group related options",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "size", "type": "number", "description": "Size of the icon" },
+      { "name": "iconColor", "type": "string", "description": "Custom text color for button" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the button is disabled" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the ToggleButton" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "value", "type": "string", "description": "Value of button" },
+      { "name": "status", "type": "'checked' | 'unchecked'", "description": "Status of button" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the button" }
+    ]
+  },
+  "ToggleButton.Group": {
+    "description": "Group of toggle buttons with single or multiple selection",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "onValueChange", "type": "(value: string) => void", "required": true, "description": "Function to execute on selection change" },
+      { "name": "value", "type": "string", "required": true, "description": "Value of the currently selected toggle button" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "React elements containing toggle buttons" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the group container" }
+    ]
+  },
+  "ToggleButton.Row": {
+    "description": "Group of toggle buttons displayed in a row",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "React elements containing toggle buttons" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the row container" }
+    ]
+  },
+  "SegmentedButtons": {
+    "description": "Segmented buttons can be used to select options, switch views or sort elements",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "value", "type": "string | string[]", "required": true, "description": "Value of the currently selected segmented button(s)" },
+      { "name": "onValueChange", "type": "(value: string | string[]) => void", "required": true, "description": "Function to execute on selection change" },
+      { "name": "multiSelect", "type": "boolean", "default": "false", "description": "Support multiple selected options" },
+      { "name": "buttons", "type": "Array<{ value: string; label?: string; icon?: string; disabled?: boolean }>", "required": true, "description": "Buttons to display as options" },
+      { "name": "density", "type": "'regular' | 'small' | 'medium' | 'high'", "description": "Density applied to the height" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the segmented buttons" }
+    ]
+  },
+  "Text": {
+    "description": "Typography component for displaying text with Material Design variants. In React Native, ALL bare text MUST be inside Text components.",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "variant", "type": "'displayLarge' | 'displayMedium' | 'displaySmall' | 'headlineLarge' | 'headlineMedium' | 'headlineSmall' | 'titleLarge' | 'titleMedium' | 'titleSmall' | 'labelLarge' | 'labelMedium' | 'labelSmall' | 'bodyLarge' | 'bodyMedium' | 'bodySmall'", "description": "Variant defines appropriate text styles" },
+      { "name": "children", "type": "string", "required": true, "description": "Text content" },
+      { "name": "style", "type": "StyleProp<TextStyle>", "description": "Style for the text" },
+      { "name": "numberOfLines", "type": "number", "description": "Maximum number of lines" },
+      { "name": "ellipsizeMode", "type": "'head' | 'middle' | 'tail' | 'clip'", "description": "How to truncate text" },
+      { "name": "selectable", "type": "boolean", "description": "Whether text is selectable" }
+    ]
+  },
+  "Avatar.Icon": {
+    "description": "Avatars can be used to represent people or objects with an icon",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Icon name to display (MaterialCommunityIcons)" },
+      { "name": "size", "type": "number", "default": "64", "description": "Size of the avatar" },
+      { "name": "color", "type": "string", "description": "Custom color for the icon" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the avatar" }
+    ]
+  },
+  "Avatar.Image": {
+    "description": "Avatars can be used to represent people with an image",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "source", "type": "ImageSourcePropType | { uri: string }", "required": true, "description": "Image source for the Avatar" },
+      { "name": "size", "type": "number", "default": "64", "description": "Size of the avatar" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the avatar" },
+      { "name": "onError", "type": "(error) => void", "description": "Callback on image load error" },
+      { "name": "onLoad", "type": "() => void", "description": "Callback on image load success" }
+    ]
+  },
+  "Avatar.Text": {
+    "description": "Avatars can be used to represent people with initials",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "label", "type": "string", "required": true, "description": "Initials to display for the Avatar" },
+      { "name": "size", "type": "number", "default": "64", "description": "Size of the avatar" },
+      { "name": "color", "type": "string", "description": "Custom color for the text" },
+      { "name": "labelStyle", "type": "StyleProp<TextStyle>", "description": "Style for the label text" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the avatar" }
+    ]
+  },
+  "List.Section": {
+    "description": "A component to group related list items",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "title", "type": "string", "description": "Title text for the section" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the section (List.Item components)" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the title" }
+    ]
+  },
+  "List.Item": {
+    "description": "A component to show a single row item inside a List",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "title", "type": "string", "required": true, "description": "Title text for the list item" },
+      { "name": "description", "type": "string", "description": "Description text for the list item" },
+      { "name": "left", "type": "(props: { color: string; style: object }) => React.ReactNode", "description": "Callback returning React element for left side. Use Avatar.Icon, Avatar.Image, Avatar.Text, List.Icon, or List.Image" },
+      { "name": "right", "type": "(props: { color: string; style?: object }) => React.ReactNode", "description": "Callback returning React element for right side. Use Avatar.Icon, Avatar.Image, Avatar.Text, List.Icon, or List.Image" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the TouchableRipple container" },
+      { "name": "contentStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the content container" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for Title element" },
+      { "name": "descriptionStyle", "type": "StyleProp<TextStyle>", "description": "Style for Description element" },
+      { "name": "titleNumberOfLines", "type": "number", "default": "1", "description": "Max number of lines for Title" },
+      { "name": "descriptionNumberOfLines", "type": "number", "default": "2", "description": "Max number of lines for Description" },
+      { "name": "titleEllipsizeMode", "type": "'head' | 'middle' | 'tail' | 'clip'", "description": "Ellipsize mode for the Title" },
+      { "name": "descriptionEllipsizeMode", "type": "'head' | 'middle' | 'tail' | 'clip'", "description": "Ellipsize mode for the Description" }
+    ]
+  },
+  "List.Accordion": {
+    "description": "A component used to display an expandable list item",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "title", "type": "string", "required": true, "description": "Title text for the list accordion" },
+      { "name": "description", "type": "string", "description": "Description text for the list accordion" },
+      { "name": "left", "type": "(props) => React.ReactNode", "description": "Callback returning React element for left side" },
+      { "name": "right", "type": "(props) => React.ReactNode", "description": "Callback returning React element for right side" },
+      { "name": "expanded", "type": "boolean", "description": "Whether the accordion is expanded (controlled)" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the accordion" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for Title element" },
+      { "name": "descriptionStyle", "type": "StyleProp<TextStyle>", "description": "Style for Description element" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" }
+    ]
+  },
+  "List.Subheader": {
+    "description": "A component to show a subheader in a list",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text component for subheader. Add a Text component as a child." },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the subheader" }
+    ]
+  },
+  "DataTable": {
+    "description": "Data tables display information in a grid-like format of rows and columns. Children should be DataTable.Header, DataTable.Row, DataTable.Pagination.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the DataTable (Header, Rows)" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the data table" }
+    ]
+  },
+  "DataTable.Header": {
+    "description": "Header component for DataTable. Children should be DataTable.Title components.",
+    "acceptsChildren": true,
+    "requiredParent": ["DataTable"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "DataTable.Title components" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the header container" }
+    ]
+  },
+  "DataTable.Title": {
+    "description": "Title component for DataTable header",
+    "acceptsChildren": true,
+    "requiredParent": ["DataTable.Header"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text component for column header. Add a Text component as a child." },
+      { "name": "numeric", "type": "boolean", "default": "false", "description": "Whether content is numeric (right-aligned)" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "sortDirection", "type": "'ascending' | 'descending'", "description": "Sort direction indicator" },
+      { "name": "numberOfLines", "type": "number", "default": "1", "description": "Max number of lines for the title" },
+      { "name": "textStyle", "type": "StyleProp<TextStyle>", "description": "Style for the title text" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" }
+    ]
+  },
+  "DataTable.Row": {
+    "description": "Row component for DataTable. Children should be DataTable.Cell components.",
+    "acceptsChildren": true,
+    "requiredParent": ["DataTable"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "DataTable.Cell components" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the row container" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" }
+    ]
+  },
+  "DataTable.Cell": {
+    "description": "Cell component for DataTable",
+    "acceptsChildren": true,
+    "requiredParent": ["DataTable.Row"],
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "required": false, "description": "Text or other components for cell content. Add a Text component as a child." },
+      { "name": "numeric", "type": "boolean", "default": "false", "description": "Whether content is numeric (right-aligned)" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "onLongPress", "type": "() => void", "description": "Function to execute on long press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the cell container" },
+      { "name": "textStyle", "type": "StyleProp<TextStyle>", "description": "Style for the cell text" }
+    ]
+  },
+  "DataTable.Pagination": {
+    "description": "Pagination component for DataTable",
+    "acceptsChildren": false,
+    "requiredParent": ["DataTable"],
+    "props": [
+      { "name": "page", "type": "number", "required": true, "description": "Current page index" },
+      { "name": "numberOfPages", "type": "number", "required": true, "description": "Total number of pages" },
+      { "name": "onPageChange", "type": "(page: number) => void", "required": true, "description": "Function called when page changes" },
+      { "name": "label", "type": "string", "description": "Label text to display" },
+      { "name": "numberOfItemsPerPageList", "type": "number[]", "description": "Options for items per page" },
+      { "name": "numberOfItemsPerPage", "type": "number", "description": "Current items per page" },
+      { "name": "onItemsPerPageChange", "type": "(numberOfItemsPerPage: number) => void", "description": "Function called when items per page changes" },
+      { "name": "showFastPaginationControls", "type": "boolean", "default": "false", "description": "Whether to show first/last page buttons" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the pagination container" }
+    ]
+  },
+  "Appbar.Header": {
+    "description": "A component to use as a header at the top of the screen. MUST be at ROOT level (index 0) of componentTree, never nested. Children should be Appbar.BackAction, Appbar.Content, Appbar.Action.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "dark", "type": "boolean", "description": "Whether the background color is a dark color" },
+      { "name": "statusBarHeight", "type": "number", "description": "Extra padding for translucent status bar" },
+      { "name": "mode", "type": "'small' | 'medium' | 'large' | 'center-aligned'", "default": "'small'", "description": "Mode of the Appbar" },
+      { "name": "elevated", "type": "boolean", "default": "false", "description": "Whether Appbar background should have elevation" },
+      { "name": "children", "type": "React.ReactNode", "required": true, "description": "Content of the header" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the header" }
+    ]
+  },
+  "Appbar.Action": {
+    "description": "A component used to display an action item in the appbar",
+    "acceptsChildren": false,
+    "requiredParent": ["Appbar", "Appbar.Header"],
+    "props": [
+      { "name": "icon", "type": "string", "required": true, "description": "Icon name to show (MaterialCommunityIcons)" },
+      { "name": "color", "type": "string", "description": "Custom color for action icon" },
+      { "name": "size", "type": "number", "default": "24", "description": "Optional icon size" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the button is disabled" },
+      { "name": "accessibilityLabel", "type": "string", "description": "Accessibility label for the button" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "isLeading", "type": "boolean", "description": "Whether it's the leading button" },
+      { "name": "rippleColor", "type": "string", "description": "Color of the ripple effect" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the action button" }
+    ]
+  },
+  "Appbar.BackAction": {
+    "description": "A component used to display a back button in the appbar",
+    "acceptsChildren": false,
+    "requiredParent": ["Appbar", "Appbar.Header"],
+    "props": [
+      { "name": "color", "type": "string", "description": "Custom color for back icon" },
+      { "name": "size", "type": "number", "default": "24", "description": "Optional icon size" },
+      { "name": "disabled", "type": "boolean", "description": "Whether the button is disabled" },
+      { "name": "accessibilityLabel", "type": "string", "default": "'Back'", "description": "Accessibility label for the button" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the back button" }
+    ]
+  },
+  "Appbar.Content": {
+    "description": "A component used to display a title and optional subtitle in an appbar",
+    "acceptsChildren": false,
+    "requiredParent": ["Appbar", "Appbar.Header"],
+    "props": [
+      { "name": "title", "type": "string", "required": true, "description": "Text for the title" },
+      { "name": "titleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the title" },
+      { "name": "subtitle", "type": "string", "description": "Text for the subtitle (deprecated in v5.x)" },
+      { "name": "subtitleStyle", "type": "StyleProp<TextStyle>", "description": "Style for the subtitle" },
+      { "name": "onPress", "type": "() => void", "description": "Function to execute on press" },
+      { "name": "disabled", "type": "boolean", "description": "If true, disable all interactions" },
+      { "name": "color", "type": "string", "description": "Custom color for the text" },
+      { "name": "mode", "type": "'small' | 'medium' | 'large' | 'center-aligned'", "default": "'small'", "description": "Mode of the content" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" }
+    ]
+  },
+  "BottomNavigation": {
+    "description": "Bottom navigation provides quick navigation between top-level views of an app",
+    "acceptsChildren": false,
+    "props": [
+      { "name": "shifting", "type": "boolean", "default": "false", "description": "Whether the shifting style is used" },
+      { "name": "labeled", "type": "boolean", "default": "true", "description": "Whether to show labels in tabs" },
+      { "name": "compact", "type": "boolean", "description": "Whether tabs should be spread across entire width" },
+      { "name": "navigationState", "type": "{ index: number; routes: Array<{ key: string; title?: string; focusedIcon?: string; unfocusedIcon?: string; badge?: boolean | string | number }> }", "required": true, "description": "State for the bottom navigation" },
+      { "name": "onIndexChange", "type": "(index: number) => void", "required": true, "description": "Callback on tab change" },
+      { "name": "renderScene", "type": "(props) => React.ReactNode", "required": true, "description": "Callback which returns a react element to render as page" },
+      { "name": "renderIcon", "type": "(props) => React.ReactNode", "description": "Callback which returns a React Element for tab icon" },
+      { "name": "renderLabel", "type": "(props) => React.ReactNode", "description": "Callback which returns React Element for tab label" },
+      { "name": "activeColor", "type": "string", "description": "Custom color for icon and label in the active tab" },
+      { "name": "inactiveColor", "type": "string", "description": "Custom color for icon and label in the inactive tab" },
+      { "name": "sceneAnimationEnabled", "type": "boolean", "default": "false", "description": "Whether animation is enabled for scenes transitions" },
+      { "name": "sceneAnimationType", "type": "'opacity' | 'shifting'", "default": "'opacity'", "description": "The scene animation effect" },
+      { "name": "barStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the bottom navigation bar" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the container" },
+      { "name": "activeIndicatorStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the active indicator" }
+    ]
+  },
+  "Tooltip": {
+    "description": "Tooltips display informative text when users hover over or focus on an element",
+    "acceptsChildren": true,
+    "onlyRoot": true,
+    "props": [
+      { "name": "children", "type": "React.ReactElement", "required": true, "description": "Tooltip reference element" },
+      { "name": "enterTouchDelay", "type": "number", "default": "500", "description": "Milliseconds before showing the tooltip" },
+      { "name": "leaveTouchDelay", "type": "number", "default": "1500", "description": "Milliseconds after user stops touching before hiding" },
+      { "name": "title", "type": "string", "required": true, "description": "Tooltip title" }
+    ]
+  },
+  "View": {
+    "description": "A container component for laying out children. Bare text CANNOT be placed directly in View - wrap in Text component.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "description": "Child elements to render inside the View" },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the view" }
+    ]
+  },
+  "ScrollView": {
+    "description": "A scrollable container component. Can have multiple direct children (no wrapper View needed). WARNING: Never nest Repeat (FlatList) inside ScrollView with same orientation - causes VirtualizedList error. Set useVirtualization: false on Repeat to nest inside ScrollView.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "children", "type": "React.ReactNode", "description": "Child components array. Example: [{ type: 'Text', ... }, { type: 'Card', ... }, { type: 'Button', ... }]. Each child must be a component object, not bare text." },
+      { "name": "style", "type": "StyleProp<ViewStyle>", "description": "Style for the scroll view" },
+      { "name": "contentContainerStyle", "type": "StyleProp<ViewStyle>", "description": "Style for the content container" },
+      { "name": "horizontal", "type": "boolean", "default": "false", "description": "When true, scroll view's children are arranged horizontally" },
+      { "name": "showsVerticalScrollIndicator", "type": "boolean", "default": "true", "description": "When false, vertical scroll bar will not be visible" },
+      { "name": "showsHorizontalScrollIndicator", "type": "boolean", "default": "true", "description": "When false, horizontal scroll bar will not be visible" },
+      { "name": "refreshControl", "type": "React.ReactElement", "description": "RefreshControl component for pull-to-refresh" },
+      { "name": "keyboardShouldPersistTaps", "type": "'always' | 'never' | 'handled'", "description": "Determines when the keyboard should stay visible after a tap" }
+    ]
+  },
+  "Repeat": {
+    "description": "Renders a list of items from a data store array. VIRTUALIZATION GUIDE: Use FlatList (useVirtualization: true, default) for long/dynamic lists (100+ items, paginated data, infinite scroll). Use .map() (useVirtualization: false) for short static lists (<50 items), horizontal carousels, or when nested inside ScrollView.",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "data", "type": "string", "required": true, "description": "Binding to array in data store, e.g., '{TodoStore.todos}' or '{ProductStore.products}'" },
+      { "name": "itemName", "type": "string", "default": "item", "description": "Variable name for each item in the loop, used in child bindings (e.g., 'todo' allows '{todo.title}')" },
+      { "name": "keyPath", "type": "string", "description": "Path to unique key property, e.g., 'item.id' or 'item.objectId'. Required for FlatList mode." },
+      { "name": "useVirtualization", "type": "boolean", "default": "true", "description": "When true, renders using FlatList (virtualized, efficient for large lists). When false, uses .map() (simpler, can nest in ScrollView). SET TO FALSE when inside a ScrollView to avoid 'VirtualizedLists should never be nested' warning." },
+      { "name": "children", "type": "React.ReactNode", "description": "Template component(s) to render for each item. Use bindings like '{item.name}' where 'item' matches itemName prop." }
+    ],
+    "virtualizationGuidance": {
+      "useFlatList": [
+        "List has 100+ items or grows dynamically",
+        "Data is paginated or uses infinite scroll",
+        "Memory usage is a concern on mobile devices",
+        "List items have complex rendering"
+      ],
+      "useMap": [
+        "List has fewer than 50 items",
+        "List is inside a ScrollView (REQUIRED to avoid errors)",
+        "Rendering a horizontal carousel",
+        "List is static and won't change",
+        "Need simpler debugging (map is easier to trace)"
+      ],
+      "commonErrors": [
+        "VirtualizedLists should never be nested inside ScrollView - set useVirtualization: false",
+        "Missing keyPath causes React key warnings - always provide keyPath for FlatList mode"
+      ]
+    }
+  },
+  "Condition": {
+    "description": "Conditionally renders children based on a boolean binding. Supports negation with '!' prefix (e.g., '{!store.isLoggedIn}').",
+    "acceptsChildren": true,
+    "props": [
+      { "name": "condition", "type": "string | boolean", "description": "Binding to boolean value, e.g., '{AuthStore.isLoggedIn}' or '{!CartStore.isEmpty}'. Supports negation with '!' prefix." },
+      { "name": "showWhen", "type": "boolean", "default": "true", "description": "Fallback value when no condition binding is set. If true, shows children by default; if false, hides by default." },
+      { "name": "children", "type": "React.ReactNode", "description": "Components to render when condition is true" }
+    ],
+    "examples": [
+      { "condition": "{AuthStore.isLoggedIn}", "showWhen": true, "description": "Show only when user is logged in" },
+      { "condition": "{!CartStore.isEmpty}", "showWhen": true, "description": "Show only when cart is NOT empty (negation)" },
+      { "condition": "{ProductStore.hasProducts()}", "showWhen": true, "description": "Show only when hasProducts() method returns true" }
+    ]
+  }
+}
+

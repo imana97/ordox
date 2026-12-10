@@ -1,0 +1,662 @@
+---
+alwaysApply: true
+---
+# Ordox - Project Overview
+
+**Visual drag-and-drop builder for React Native Paper applications with cloud deployment**. Multi-tenant platform with Google OAuth, permission-based sharing, AI agent, and Dokku deployment.
+
+## Core Architecture
+
+- **Frontend**: React 19 + TypeScript + Vite + MobX + react-native-web + React Native Paper + DaisyUI 5 + Tailwind CSS 4
+- **Backend**: Parse Server + MongoDB + S3 Files Adapter + Google OAuth + LiveQuery
+- **Drag & Drop**: @dnd-kit for component manipulation
+- **Code Editing**: Monaco Editor + Blockly (visual code)
+- **State Management**: MobX stores (AuthStore, AppStore, ComponentStore, ThemeStore, PropertiesStore, UIStore, AgentStore, OrdoStore)
+- **Persistence**: Parse Server (MongoDB) + S3 (assets)
+- **Real-time**: Parse LiveQuery for live updates
+- **Deployment**: Dokku (Docker-based PaaS)
+
+## Key Features
+
+- **Multi-App Architecture**: Users can create apps, each with isolated screens, assets, themes, data stores, and custom components
+- **Permission System**: Share apps with view/edit permissions via email (role-based ACL)
+- **Cloud Storage**: S3 for assets with per-user quota (plan-based limits)
+- **Google OAuth**: Secure authentication + email/password registration
+- **Auto-Save**: Screens auto-save to Parse Server
+- **AI Agent**: Conversational AI with tool calling for app building assistance
+- **AI Generation**: Text generation (styles, code) and image generation (Fal.ai)
+- **Visual Canvas**: Device frames (iPhone, iPad) with real-time React Native Paper preview
+- **30+ Components**: React Native Paper component library
+- **Custom Components**: User-defined React Native components with code editor
+- **Data Stores**: MobX-like stores with TypeScript code or Blockly visual editor
+- **Code Export**: Production-ready React Native code generation
+- **Theme System**: Material Design 3 themes per app
+- **Dokku Deployment**: One-click deployment to cloud infrastructure
+- **GitHub Integration**: Push generated code to GitHub repositories
+- **Snapshots**: App versioning and restore functionality
+
+## Directory Structure
+
+```
+ordox/
+├── frontend/                       # React frontend application
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Canvas.tsx             # Main canvas rendering
+│   │   │   ├── CanvasComponent.tsx    # Component renderer with drag-drop
+│   │   │   ├── ComponentPalette.tsx   # Component library (permission-aware)
+│   │   │   ├── PropertiesPanel.tsx    # Properties editor (view-only mode)
+│   │   │   ├── StructurePanel.tsx     # Component tree (permission checks)
+│   │   │   ├── TopBar.tsx             # Header with app name, user menu
+│   │   │   ├── ScreenTabs.tsx         # Screen management
+│   │   │   ├── AgentChat.tsx          # AI agent conversation UI
+│   │   │   ├── ProtectedRoute.tsx     # Auth guard component
+│   │   │   ├── device/                # iOS device frames
+│   │   │   ├── paper-components/      # RN Paper wrappers for preview
+│   │   │   └── properties-components/ # Property editors
+│   │   ├── pages/
+│   │   │   ├── Landing.tsx            # Landing page with OAuth
+│   │   │   ├── AppsPage.tsx           # App listing and creation
+│   │   │   ├── Dashboard.tsx          # App-specific screen builder
+│   │   │   ├── GlobalSettingsPage.tsx # User settings, AI config
+│   │   │   ├── AppSettingsPage.tsx    # App settings, permissions, deployment
+│   │   │   └── ...                    # Other pages
+│   │   ├── stores/
+│   │   │   ├── AuthStore.ts           # User authentication, plan info
+│   │   │   ├── AppStore.ts            # Multi-app management, permissions
+│   │   │   ├── ComponentStore.ts      # Canvas state, screen tree
+│   │   │   ├── ThemeStore.ts          # Theme management
+│   │   │   ├── PropertiesStore.ts     # Property editing state
+│   │   │   ├── UIStore.ts             # UI-related state
+│   │   │   ├── AgentStore.ts          # AI agent conversation state
+│   │   │   └── OrdoStore.ts           # Ordo planner state
+│   │   ├── services/
+│   │   │   ├── ParseService.ts        # Parse SDK wrapper, all API calls
+│   │   │   └── EditorApiService.ts    # Editor-specific API calls
+│   │   ├── utils/
+│   │   │   ├── CodeGenerator.ts       # React Native code generation
+│   │   │   └── ...                    # Other utilities
+│   │   └── config/
+│   │       ├── devices.ts             # Device specifications
+│   │       └── componentEvents.ts     # Event definitions
+│   ├── docs/                       # Frontend documentation
+│   ├── public/                     # Static assets
+│   ├── dist/                       # Build output
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── tsconfig.json
+│
+├── backend/                        # Parse Server backend
+│   ├── src/
+│   │   ├── cloud/
+│   │   │   ├── main.ts               # Cloud code entry point
+│   │   │   ├── functions/            # Cloud Functions
+│   │   │   │   ├── agent.ts          # AI agent chat functions
+│   │   │   │   ├── ai.ts             # Text/image generation
+│   │   │   │   ├── coupon.ts         # Coupon redemption
+│   │   │   │   ├── dataStore.ts      # Data store operations
+│   │   │   │   ├── deployment.ts     # Dokku deployment
+│   │   │   │   ├── editor.ts         # Editor API functions
+│   │   │   │   ├── permissions.ts    # Permission management
+│   │   │   │   ├── snapshot.ts       # App snapshots
+│   │   │   │   └── ordo-planner.ts   # Ordo planning functions
+│   │   │   ├── hooks/                # Parse Hooks (beforeSave, afterSave, etc.)
+│   │   │   │   ├── app.ts            # App lifecycle hooks
+│   │   │   │   ├── asset.ts          # Asset hooks (storage tracking)
+│   │   │   │   ├── customComponent.ts # Custom component hooks
+│   │   │   │   ├── dataStore.ts      # Data store hooks
+│   │   │   │   └── user.ts           # User hooks (plan assignment)
+│   │   │   ├── jobs/                 # Background jobs
+│   │   │   │   ├── admin.ts          # Admin jobs
+│   │   │   │   └── deployment.ts     # Deployment jobs
+│   │   │   ├── services/             # Backend services
+│   │   │   │   ├── dokkuService.ts   # Dokku SSH operations
+│   │   │   │   ├── openrouterService.ts # AI API proxy
+│   │   │   │   ├── editorApiService.ts  # Editor template API
+│   │   │   │   ├── typeScriptService.ts # TypeScript validation
+│   │   │   │   └── blocklyCodeGeneratorService.ts # Blockly to code
+│   │   │   └── utils/                # Utility functions
+│   │   ├── config/
+│   │   │   ├── plans.json            # Subscription plans config
+│   │   │   ├── coupons.json          # Coupon codes
+│   │   │   ├── models.json           # AI models config
+│   │   │   ├── componentReference.json # Component documentation
+│   │   │   └── parseServerSchema.json  # Parse schema definitions
+│   │   ├── templates/
+│   │   │   └── emails/               # Email templates (verify, reset, etc.)
+│   │   └── server.ts                 # Express + Parse Server setup
+│   ├── dist/                      # Build output
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── scripts/                       # Utility scripts
+├── docs/                          # Project documentation
+├── README.md                      # Root documentation
+└── USAGE.md                       # Usage guide
+```
+
+## State Management Architecture
+
+### MobX-First Approach
+
+This application uses **MobX as the primary state management solution**. All state should live in MobX stores, with minimal use of React hooks.
+
+### Store Structure
+
+#### 1. **AuthStore** (Authentication)
+User authentication and profile.
+- User profile with plan info
+- Session management via Parse SDK
+- Storage usage tracking
+- Email verification status
+
+#### 2. **AppStore** (Multi-App Management)
+Manages user's apps and permissions.
+- List of owned and shared apps
+- Current app context
+- Permission levels (owner/edit/view)
+- App CRUD operations
+- Deployment status
+
+#### 3. **ComponentStore** (Business Logic)
+Manages the canvas, component tree, and screens.
+- Component structure and relationships
+- Screen management (create, delete, rename, duplicate)
+- Component operations (add, remove, update, reorder)
+- Platform and zoom settings
+- Auto-save to Parse Server
+
+#### 4. **ThemeStore** (Business Logic)
+Manages Material Design 3 themes.
+- Theme selection and customization
+- Light/dark mode switching
+- Theme persistence per app
+
+#### 5. **PropertiesStore** (Business Logic)
+Manages property editing state.
+- Current style being edited
+- Style validation and application
+- Component type context for AI generation
+
+#### 6. **UIStore** (UI State)
+Centralized store for ALL UI-related state:
+- Modal visibility states
+- Tab states and active panels
+- Temporary UI states (loading, fetching)
+- Edit states (screen editing, component renaming)
+- Menu states (context menu)
+- Filter states (component palette)
+
+#### 7. **AgentStore** (AI Agent)
+Manages AI agent conversation.
+- Chat history
+- Tool call queue
+- Agent session state
+- Pending confirmations
+
+#### 8. **OrdoStore** (Ordo Planner)
+Manages Ordo planning sessions.
+- Planning conversation
+- App plan data
+- Session management
+
+### When to Use React Hooks
+
+React hooks should be **minimized** and only used when necessary:
+
+**Acceptable Use Cases**:
+- `useRef` for DOM element references
+- `useEffect` for DOM operations
+- `useEffect` with MobX `reaction()` or `autorun()` for side effects
+- Third-party library hooks (e.g., `useDraggable`, `useDroppable` from @dnd-kit)
+- `useParams`, `useNavigate` for routing
+
+**Avoid**:
+- `useState` for any state (use MobX stores instead)
+- `useCallback` / `useMemo` for optimization (MobX handles this)
+- `useContext` for state sharing (use MobX stores)
+- `useReducer` (use MobX stores)
+
+## Data Models (Parse Classes)
+
+### Core Classes
+
+**User** (Parse.User): User profile with plan pointer, usage tracking, preferences
+
+**Plan**: Subscription plan with limits (apps, storage, AI generations)
+
+**UserUsage**: Per-user usage tracking (storage, AI generations)
+
+**Coupon**: Coupon codes for plan upgrades
+
+### App-Related Classes
+
+**App**: User-owned app with name, subdomain, deployment status, GitHub config
+
+**AppScreen**: Component tree for each screen (relation to App)
+
+**AppAsset**: S3 file references with metadata (relation to App)
+
+**AppTheme**: Material Design 3 theme (relation to App)
+
+**AppDataStore**: MobX-like data store with TypeScript/Blockly code (relation to App)
+
+**AppCustomComponent**: User-defined React Native components (relation to App)
+
+**AppPermission**: Email-based sharing with view/edit levels
+
+**AppSnapshot**: App version snapshots for restore
+
+**AppLog**: Runtime logs from deployed apps
+
+**ChatMessage**: AI agent conversation history (relation to App)
+
+## Authentication & Authorization
+
+### Google OAuth Flow
+1. User clicks "Sign in with Google"
+2. Google Identity Services popup
+3. Parse Server validates id_token
+4. User created/updated with Google profile
+5. Parse session established
+6. Frontend stores session token
+
+### Email/Password Flow
+1. User registers with email/password
+2. Verification email sent via SMTP
+3. User verifies email
+4. Login with email/password
+
+### Permission Levels
+- **Owner**: Full control, delete app, manage permissions, deploy
+- **Edit**: Modify screens, assets, themes, data stores
+- **View**: Read-only access
+
+### Role-Based ACL
+Apps use Parse Roles for permission management:
+- `r-app-{appId}`: Read access role
+- `w-app-{appId}`: Write access role
+- Users added to roles based on AppPermission
+
+**ACL Pattern for App-Related Objects:**
+All app-related objects (ChatMessage, AppScreenshot, AgentUsage, etc.) use `setAppACL()`:
+```typescript
+setAppACL(object, appId, ownerId);
+// Sets: owner (read+write), w-app-{appId} (write), r-app-{appId} (read)
+```
+
+**Benefits:**
+- Automatic permission enforcement by Parse
+- Frontend can query directly using Parse SDK
+- ACL respects role membership - no server-side filtering needed
+- Shared users see data based on their role
+
+## API Architecture
+
+### Parse SDK (Frontend)
+Frontend uses Parse JavaScript SDK directly for most operations:
+- Authentication (login, signup, OAuth)
+- CRUD operations (App, AppScreen, AppAsset, etc.)
+- File uploads (Parse.File with S3 adapter)
+- Real-time subscriptions (LiveQuery)
+- **Direct queries with ACL**: Query app-related objects directly - ACL handles filtering
+
+### Cloud Functions (Backend)
+**Use cloud functions ONLY when necessary**. Prefer Parse SDK with ACL for simple CRUD operations.
+
+**When to use Cloud Functions:**
+- Complex business logic with multiple steps
+- External API calls (AI, Dokku, GitHub)
+- Server-side validation requiring master key
+- Background jobs (deployment, deletion)
+- Operations requiring atomic transactions
+
+**When NOT to use Cloud Functions:**
+- ❌ Simple queries filtered by user/app (use ACL instead)
+- ❌ Aggregations that can be computed client-side
+- ❌ Data retrieval when ACL already handles access control
+
+**AI Functions**:
+- `generateStyle` - AI style generation
+- `refinePrompt` - Image prompt refinement
+- `generateImage` - Fal.ai image generation
+- `generateDataStore` - AI data store generation
+- `dataStoreChatResponse` - AI chat for data stores
+
+**Agent Functions**:
+- `agentChat` - AI agent conversation
+- `agentContinue` - Continue with tool results
+- `agentGetSession` - Get agent session
+- `agentClearSession` - Clear agent session
+- `agentGetAppLogs` - Get app runtime logs
+- `agentGetDokkuLogs` - Get deployment logs
+
+**Deployment Functions**:
+- `triggerDeployment` - Start Dokku deployment
+- `getDeploymentStatus` - Check deployment status
+- `pushToGitHub` - Push code to GitHub
+
+**Permission Functions**:
+- `grantPermission` - Grant app access
+- `updatePermission` - Update permission level
+- `revokePermission` - Remove access
+- `getAppPermissions` - List permissions
+- `acceptPermissionInvitation` - Accept pending invites
+
+**Snapshot Functions**:
+- `createSnapshot` - Create app snapshot
+- `listSnapshots` - List app snapshots
+- `restoreSnapshot` - Restore from snapshot
+
+**Data Store Functions**:
+- `publishDataStore` - Validate and publish TypeScript code
+
+**Other Functions**:
+- `redeemCoupon` - Redeem coupon code
+- `getComponentReference` - Get component documentation
+- `getAvailableModels` - List AI models
+- `setPreferredModel` - Set user AI preferences
+
+### Parse Hooks (Backend)
+Lifecycle hooks for data validation and side effects:
+
+**beforeSave**:
+- App: Generate subdomain, set owner
+- AppAsset: Track storage usage
+- User: Assign default plan
+
+**afterSave**:
+- App: Create permission roles
+- AppAsset: Update user storage
+
+**beforeDelete**:
+- App: Clean up related objects, Dokku app
+- AppAsset: Update storage tracking
+
+## Component Structure Rules
+
+- **Layout components** (View, ScrollView): Accept any children
+- **Container components** (Card, Dialog, Modal): Accept children, some require specific sub-components
+- **Sub-components** (Card.Title, Dialog.Actions): Require specific parent types (enforced via `requiredParent`)
+- **Root-only components** (Modal, Searchbar): Cannot be nested (enforced via `onlyRoot`)
+
+## Key Workflows
+
+### User Authentication
+1. Click "Sign in with Google" → Google OAuth → Parse creates user → Session established
+
+### App Management
+1. Create app → Generate subdomain → App created in Parse → Navigate to dashboard
+
+### Screen Building
+1. Select app → Load screens from Parse → Auto-save on changes → Permission-aware editing
+
+### Asset Upload
+1. Select image → Parse.File saves to S3 → AppAsset created → Storage quota updated
+
+### AI Agent Chat
+1. User sends message → agentChat Cloud Function → AI processes → Tool calls returned → Frontend executes tools → agentContinue with results
+
+### Deployment
+1. Click deploy → triggerDeployment → Background job → Dokku builds Docker image → App live at subdomain
+
+### App Sharing
+1. Owner grants permission → AppPermission created → User added to roles → Access granted on next login
+
+### Code Export
+1. Click export → CodeGenerator traverses tree → Generates React Native JSX + StyleSheet
+
+## Permission-Aware UI
+
+Components adapt based on user's permission level:
+- **ComponentPalette**: Drag disabled if view-only
+- **PropertiesPanel**: Shows "View-only mode" alert
+- **StructurePanel**: Delete/duplicate disabled
+- **ScreenTabs**: Create/rename/delete disabled
+- **StyleEditor**: Code editor read-only
+- **AssetsTab**: Upload/delete disabled
+- **TopBar**: Clear button disabled
+
+## Auto-Save System
+
+Screens auto-save to Parse Server:
+- Debounced saves on component changes
+- Only when user has edit permission
+- Silent background saves
+- Conflict resolution via Parse
+
+## Storage Quota
+
+Per-user storage management:
+- Plan-based limits (e.g., 100MB for free plan)
+- Enforced on asset upload via hooks
+- Displayed in settings and assets panel
+- Tracked in UserUsage class
+
+## Code Generation
+
+Traverses component tree recursively and generates:
+- Imports from react-native and react-native-paper
+- Functional component with JSX structure
+- StyleSheet definitions extracted from inline styles
+- Event handler placeholders
+- Data store imports and usage
+- Navigation integration
+
+## AI Features
+
+### Text Generation
+- Style generation for components (OpenRouter API)
+- Code generation for data stores
+- Prompt refinement for images
+- Uses plan-configured models
+
+### Image Generation
+- Fal.ai integration
+- Automatic S3 upload
+- Storage quota enforcement
+- Returns asset URL
+
+### AI Agent
+- Conversational interface for app building
+- Tool calling for component manipulation
+- Context-aware assistance
+- Plan-limited iterations
+
+## Backend Services
+
+### DokkuService
+- SSH connection to Dokku server
+- App creation/deletion
+- Git push deployment
+- Log retrieval
+- Environment configuration
+
+### OpenRouterService
+- AI text generation proxy
+- Model selection based on user plan
+- Rate limiting and usage tracking
+
+### TypeScriptService
+- TypeScript code validation
+- Type extraction for data stores
+- Error reporting
+
+### BlocklyCodeGeneratorService
+- Convert Blockly workspace to TypeScript
+- MobX store code generation
+
+## Security
+
+- **Google OAuth**: Secure third-party authentication
+- **Parse Sessions**: Token-based session management
+- **Role-Based ACL**: Fine-grained permission control
+- **Cloud Functions**: Server-side validation
+- **API Key Security**: AI keys never exposed to frontend
+- **Storage Quota**: Enforced server-side via hooks
+
+## Routing
+
+```
+/ - Landing (public)
+/apps - Apps list (protected)
+/apps/:appId - Screen builder dashboard (protected)
+/apps/:appId/settings - App settings, permissions, deployment (owner only)
+/settings - User settings (protected)
+/about, /privacy, /terms - Public pages
+/forgot-password - Password reset request
+/reset-password - Password reset form
+/coupon - Coupon redemption
+```
+
+## Environment Variables
+
+### Backend (.env)
+```
+# Parse Server
+PARSE_APP_ID - Application ID
+PARSE_MASTER_KEY - Master key (change in production!)
+PARSE_JAVASCRIPT_KEY - JavaScript key
+PARSE_SERVER_URL - Internal server URL
+PARSE_PUBLIC_SERVER_URL - Public server URL
+PARSE_LOG_LEVEL - Log verbosity (error/warn/info)
+
+# Database
+MONGODB_URI - MongoDB connection string
+
+# Storage (S3)
+AWS_ACCESS_KEY_ID - AWS credentials
+AWS_SECRET_ACCESS_KEY - AWS credentials
+AWS_S3_BUCKET - S3 bucket name
+AWS_REGION - S3 region
+
+# Authentication
+GOOGLE_CLIENT_ID - Google OAuth client ID
+GOOGLE_CLIENT_SECRET - Google OAuth secret
+
+# Email (SMTP)
+SMTP_HOST - SMTP server host
+SMTP_PORT - SMTP port (587)
+SMTP_USER - SMTP username
+SMTP_PASS - SMTP password
+SMTP_FROM - From address
+SMTP_SECURE - Use TLS (true/false)
+
+# AI
+OPENROUTER_API_KEY - OpenRouter API key
+FAL_AI_API_KEY - Fal.ai API key
+
+# Deployment (Dokku)
+DOKKU_HOST - Dokku server hostname
+DOKKU_SSH_KEY - SSH private key (base64)
+DOKKU_BASE_DOMAIN - Base domain for apps
+
+# Dashboard
+PARSE_DASHBOARD_USER - Dashboard username
+PARSE_DASHBOARD_PASS - Dashboard password
+
+# Server
+PORT - Server port (default 3001)
+NODE_ENV - Environment (development/production)
+```
+
+### Frontend (.env)
+```
+VITE_API_URL - Backend URL (default: http://localhost:3001)
+VITE_PARSE_APP_ID - Parse App ID
+VITE_PARSE_JS_KEY - Parse JavaScript Key
+VITE_GOOGLE_CLIENT_ID - Google OAuth Client ID
+```
+
+## Data Flow
+
+### Screen Editing
+1. User selects app → Load screens from Parse
+2. User modifies component → ComponentStore updates
+3. Auto-save triggers → Parse Server save
+4. LiveQuery notifies other clients
+
+### Asset Upload
+1. User selects file → Extract dimensions
+2. Parse.File saves to S3
+3. AppAsset created with file pointer
+4. beforeSave hook checks quota
+5. afterSave hook updates UserUsage
+
+### Deployment
+1. User triggers deployment
+2. Cloud Function creates background job
+3. Job generates code via CodeGenerator
+4. Pushes to Dokku via git
+5. Dokku builds Docker image
+6. App available at subdomain
+7. Status updated via LiveQuery
+
+## AI Behavior Guidelines
+
+- **Do NOT run the application** (`npm run dev`) unless explicitly requested
+- **Build only when necessary** to verify the app compiles (`npm run build`)
+- **No post-implementation documentation** - do not generate markdown files, README updates, or other docs after implementation
+- **Keep responses concise** - provide brief confirmation of changes without lengthy explanations
+
+## Development Setup
+
+### Backend
+```bash
+cd backend
+npm install
+cp env.example .env  # Configure with your credentials
+npm run dev           # Starts on port 3001
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+# Create .env with Parse and Google config
+npm run dev           # Starts on port 5173
+```
+
+## Monorepo Structure
+
+This is a monorepo with two independent applications:
+- **`frontend/`**: React application with its own package.json, dependencies, and build process
+- **`backend/`**: Parse Server with its own package.json, dependencies, and build process
+- Each folder has its own configuration files
+- Root folder contains shared documentation
+
+## Terminology
+
+**Important**: The app uses "Screens" not "Sheets"
+- User interface: "Screen"
+- Code: `Screen` interface, `screens` array, `activeScreenId`
+- Database: `AppScreen` class
+- API: Via Parse SDK queries
+
+## Testing
+
+Both builds must pass:
+- `cd frontend && npm run build` - Frontend build
+- `cd backend && npm run build` - Backend TypeScript compilation
+
+Manual testing required for:
+- Google OAuth flow
+- Permission system
+- S3 uploads
+- AI generation
+- Deployment to Dokku
+- LiveQuery subscriptions
+
+## File Path References
+
+When working with this project:
+- Frontend code: `frontend/src/`
+- Frontend components: `frontend/src/components/`
+- Frontend stores: `frontend/src/stores/`
+- Frontend services: `frontend/src/services/`
+- Frontend docs: `frontend/docs/`
+- Backend code: `backend/src/`
+- Backend cloud functions: `backend/src/cloud/functions/`
+- Backend hooks: `backend/src/cloud/hooks/`
+- Backend services: `backend/src/cloud/services/`
+- Backend config: `backend/src/config/`

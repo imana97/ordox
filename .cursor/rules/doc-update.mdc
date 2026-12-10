@@ -1,0 +1,54 @@
+---
+alwaysApply: false
+---
+# Documentation Update Rule
+
+When implementing, modifying, or removing features in Ordox, **always update the relevant documentation** in `/docs`:
+
+## Documentation Files to Update
+
+- **`getting-started.md`** - If onboarding flow, quick start, or first-time experience changes
+- **`components-overview.md`** - When adding/removing components or changing their usage
+- **`components-reference.md`** - When component props, types, or APIs change
+- **`themes.md`** - If theme system, colors, or styling features change
+- **`export-code.md`** - When code export format or dependencies change
+- **`permissions.md`** - If permission system, sharing, or access control changes
+- **`assets.md`** - When asset upload, storage, or quota features change
+- **`ai-features.md`** - If AI configuration, models, or generation features change
+- **`keyboard-shortcuts.md`** - When adding/changing/removing keyboard shortcuts
+- **`architecture.md`** - If system architecture, data flow, or tech stack changes
+- **`api-reference.md`** - When API endpoints, request/response formats, or authentication changes
+- **`troubleshooting.md`** - When fixing bugs or adding solutions to common issues
+
+## When to Update
+
+✅ **Always update** when:
+- Adding new features or components
+- Changing existing behavior or APIs
+- Modifying permissions or security
+- Updating dependencies or requirements
+- Changing environment variables or configuration
+- Fixing bugs that users might encounter
+
+❌ **Don't update** for:
+- Internal refactoring with no user-facing changes
+- Code style or formatting changes
+- Performance optimizations that don't change behavior
+
+## How to Update
+
+1. Identify affected documentation files from list above
+2. Update relevant sections with accurate information
+3. Keep language clear, concise, and user-friendly
+4. Include code examples where helpful
+5. Update version numbers or dates if referenced
+6. Test that internal links still work (e.g., `[Getting Started](getting-started)`)
+
+## Example
+
+If you add a new component type "Timeline":
+- Update `components-overview.md` with Timeline description and use cases
+- Update `components-reference.md` with Timeline props and API
+- Update `getting-started.md` if it's a good beginner component
+
+Remember: **Documentation is a user-facing feature, not an afterthought.**

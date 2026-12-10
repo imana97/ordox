@@ -1,0 +1,88 @@
+{
+  "name": "ordox",
+  "private": true,
+  "version": "2.0.6",
+  "description": "Build React Native apps with drag and drop",
+  "type": "module",
+  "engines": {
+    "node": "22.x",
+    "npm": "10.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "start": "vite preview",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.8",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@monaco-editor/react": "^4.7.0",
+    "@react-native-vector-icons/material-design-icons": "^12.3.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/diff": "^7.0.2",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@uiw/react-textarea-code-editor": "^3.1.1",
+    "@xyflow/react": "^12.10.0",
+    "axios": "^1.12.2",
+    "diff": "^8.0.2",
+    "events": "^3.3.0",
+    "jszip": "^3.10.1",
+    "mobx": "^6.15.0",
+    "mobx-react-lite": "^4.1.1",
+    "monaco-editor-auto-typings": "^0.4.6",
+    "parse": "^8.7.1",
+    "prettier": "^3.6.2",
+    "react": "^19.1.1",
+    "react-art": "^19.2.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dom": "^19.1.1",
+    "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
+    "react-native": "^0.82.0",
+    "react-native-paper": "^5.14.5",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-vector-icons": "^10.3.0",
+    "react-native-web": "^0.21.1",
+    "react-qr-code": "^2.0.18",
+    "react-router-dom": "^7.9.4",
+    "react-syntax-highlighter": "^16.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^24.6.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.4.21",
+    "daisyui": "^5.3.7",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.22",
+    "globals": "^16.4.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.45.0",
+    "vite": "^7.1.7",
+    "vitest": "^2.1.9"
+  },
+  "license": "MIT",
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.1"
+    },
+    "@tailwindcss/oxide": {
+      "tar": "8.1.7"
+    }
+  }
+}

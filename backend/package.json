@@ -1,0 +1,65 @@
+{
+  "name": "ordox-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Ordox component builder",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "build": "tsc && cp src/config/componentReference.json src/config/expoPluginReference.json src/config/materialCommunityIcons.json dist/config/ && mkdir -p dist/templates/emails && cp -r src/templates/emails/* dist/templates/emails/",
+    "start": "NODE_ENV=production node dist/server.js",
+    "bootstrap:local": "node scripts/bootstrap-local.cjs",
+    "test": "jest --passWithNoTests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@anthropic-ai/tokenizer": "^0.0.4",
+    "@fal-ai/client": "^1.8.1",
+    "@parse/s3-files-adapter": "^5.3.1",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.22.3",
+    "jimp": "^1.6.0",
+    "node-ssh": "^13.2.1",
+    "nodemailer": "^10.6.6",
+    "openai": "^6.9.1",
+    "parse": "^8.7.1",
+    "parse-dashboard": "^10.0.0",
+    "parse-server": "^9.12.0",
+    "parse-server-api-mail-adapter": "^5.0.2",
+    "typescript": "^5.7.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^7.0.4",
+    "@types/supertest": "^6.0.3",
+    "jest": "^30.2.0",
+    "mongodb-memory-server": "^10.2.3",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2"
+  },
+  "overrides": {
+    "parse-server": {
+      "mongodb": "7.10.0",
+      "@graphql-tools/utils": "12.0.3"
+    },
+    "parse-dashboard": {
+      "parse": "8.7.1",
+      "react-router": "7.18.5",
+      "ws": "8.23.2"
+    },
+    "firebase-admin": {
+      "@firebase/database-types": "1.0.22"
+    },
+    "ws@8": "8.23.2",
+    "router@2": "2.2.0"
+  }
+}

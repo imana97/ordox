@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "Ordox - AI That Codes Within Boundaries",
+  "short_name": "Ordox",
+  "description": "AI that builds React Native apps within structure, not chaos. Predefined components, validated data stores, real backend. Full stack included.",
+  "lang": "en",
+  "theme_color": "#06b6d4",
+  "background_color": "#0a0a0a",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "categories": ["development", "productivity", "business"],
+  "icons": [
+    {
+      "src": "/brand/ordox-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/ordox-logo-sm.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/ordox-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My Apps",
+      "short_name": "Apps",
+      "url": "/apps",
+      "icons": [{ "src": "/brand/ordox-logo-sm.png", "sizes": "192x192" }]
+    }
+  ]
+}

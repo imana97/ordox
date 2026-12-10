@@ -1,0 +1,2343 @@
+[
+    {
+      "className": "_User",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "username": {
+          "type": "String"
+        },
+        "password": {
+          "type": "String"
+        },
+        "email": {
+          "type": "String"
+        },
+        "emailVerified": {
+          "type": "Boolean"
+        },
+        "authData": {
+          "type": "Object"
+        },
+        "avatar": {
+          "type": "String",
+          "required": false
+        },
+        "displayName": {
+          "type": "String",
+          "required": false
+        },
+        "userPlan": {
+          "type": "Pointer",
+          "targetClass": "Plan",
+          "required": false
+        },
+        "userUsage": {
+          "type": "Pointer",
+          "targetClass": "UserUsage",
+          "required": false
+        },
+        "userPreference": {
+          "type": "Pointer",
+          "targetClass": "UserPreference",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {
+          "*": true
+        },
+        "update": {
+          "*": true
+        },
+        "delete": {
+          "*": true
+        },
+        "addField": {
+          "*": true
+        },
+        "protectedFields": {
+          "*": [
+            "userPlan"
+          ]
+        },
+        "ACL": {
+          "*": {
+            "read": true,
+            "write": true
+          }
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "username_1": {
+          "username": 1
+        },
+        "case_insensitive_username": {
+          "username": 1
+        },
+        "case_insensitive_email": {
+          "email": 1
+        },
+        "email_1": {
+          "email": 1
+        },
+        "_email_verify_token": {
+          "_email_verify_token": 1
+        },
+        "_perishable_token": {
+          "_perishable_token": 1
+        }
+      }
+    },
+    {
+      "className": "_Role",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String"
+        },
+        "users": {
+          "type": "Relation",
+          "targetClass": "_User"
+        },
+        "roles": {
+          "type": "Relation",
+          "targetClass": "_Role"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {},
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "name_1": {
+          "name": 1
+        }
+      }
+    },
+    {
+      "className": "App",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "description": {
+          "type": "String",
+          "required": false
+        },
+        "icon": {
+          "type": "File",
+          "required": false
+        },
+        "themeId": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "default"
+        },
+        "themeMode": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "light"
+        },
+        "subdomain": {
+          "type": "String",
+          "required": true
+        },
+        "baseDomain": {
+          "type": "String",
+          "required": false
+        },
+        "parseAppId": {
+          "type": "String",
+          "required": true
+        },
+        "parseMasterKey": {
+          "type": "String",
+          "required": true,
+          "defaultValue": ""
+        },
+        "parseJsKey": {
+          "type": "String",
+          "required": false,
+          "defaultValue": ""
+        },
+        "parseServerUrl": {
+          "type": "String",
+          "required": false
+        },
+        "parseDashboardAppName": {
+          "type": "String",
+          "required": true
+        },
+        "parseDashboardUser": {
+          "type": "String",
+          "required": true
+        },
+        "parseDashboardPass": {
+          "type": "String",
+          "required": true
+        },
+        "cookieSessionSecret": {
+          "type": "String",
+          "required": true
+        },
+        "editorApiKey": {
+          "type": "String",
+          "required": true
+        },
+        "githubRepoUrl": {
+          "type": "String",
+          "required": false
+        },
+        "githubToken": {
+          "type": "String",
+          "required": false
+        },
+        "deploymentStatus": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "pending"
+        },
+        "deploymentError": {
+          "type": "String",
+          "required": false
+        },
+        "dockerImageVersion": {
+          "type": "String",
+          "required": false
+        },
+        "plan": {
+          "type": "Pointer",
+          "targetClass": "OrdoPlan",
+          "required": false
+        },
+        "owner": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "screens": {
+          "type": "Relation",
+          "targetClass": "AppScreen",
+          "required": false
+        },
+        "dataStores": {
+          "type": "Relation",
+          "targetClass": "AppDataStore",
+          "required": false
+        },
+        "themes": {
+          "type": "Relation",
+          "targetClass": "AppTheme",
+          "required": false
+        },
+        "histories": {
+          "type": "Relation",
+          "targetClass": "AppHistory",
+          "required": false
+        },
+        "logs": {
+          "type": "Relation",
+          "targetClass": "AppLog",
+          "required": false
+        },
+        "customComponents": {
+          "type": "Relation",
+          "targetClass": "AppCustomComponent",
+          "required": false
+        },
+        "permissions": {
+          "type": "Relation",
+          "targetClass": "AppPermission",
+          "required": false
+        },
+        "screenshots": {
+          "type": "Relation",
+          "targetClass": "AppScreenshot",
+          "required": false
+        },
+        "sourceTemplate": {
+          "type": "Pointer",
+          "targetClass": "AppTemplate",
+          "required": false
+        },
+        "containerStatus": {
+          "type": "String",
+          "required": false,
+          "defaultValue": "running"
+        },
+        "containerRunning": {
+          "type": "Boolean",
+          "required": false,
+          "defaultValue": true
+        },
+        "containerStartedAt": {
+          "type": "Date",
+          "required": false
+        },
+        "containerStoppedAt": {
+          "type": "Date",
+          "required": false
+        },
+        "wireframe": {
+          "type": "Object",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": [
+            "cookieSessionSecret",
+            "parseMasterKey",
+            "parseJsKey",
+            "parseDashboardPass",
+            "editorApiKey",
+            "githubToken"
+          ],
+          "userField:owner": [
+            "cookieSessionSecret",
+            "parseMasterKey",
+            "parseJsKey",
+            "editorApiKey",
+            "githubToken"
+          ]
+        }
+      }
+    },
+    {
+      "className": "AppHistory",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "commitHash": {
+          "type": "String",
+          "required": true
+        },
+        "message": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "generic commit"
+        },
+        "author": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "screens": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "dataStores": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "themes": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "components": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppLog",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "level": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "log"
+        },
+        "args": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "timestamp": {
+          "type": "Date",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppScreen",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "route": {
+          "type": "String",
+          "required": true
+        },
+        "components": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "rootViewStyle": {
+          "type": "Object",
+          "required": true,
+          "defaultValue": {}
+        },
+        "lifecycleEvents": {
+          "type": "Object",
+          "required": true,
+          "defaultValue": {}
+        },
+        "storeNames": {
+          "type": "Array",
+          "required": false,
+          "defaultValue": []
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppDataStore",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "description": {
+          "type": "String",
+          "required": false
+        },
+        "draftCode": {
+          "type": "String",
+          "required": false
+        },
+        "publishedCode": {
+          "type": "String",
+          "required": false
+        },
+        "typeMap": {
+          "type": "Object",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "Plan",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "maxCustomComponents": {
+          "type": "Number",
+          "required": true
+        },
+        "storage": {
+          "type": "Number",
+          "required": true
+        },
+        "textGenerationLimit": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 300
+        },
+        "textGenerationModel": {
+          "type": "String",
+          "required": true
+        },
+        "textGenerationApiUrl": {
+          "type": "String",
+          "required": true
+        },
+        "imageGenerationModel": {
+          "type": "String",
+          "required": true
+        },
+        "imageGenerationLimit": {
+          "type": "Number",
+          "required": true
+        },
+        "publicModel": {
+          "type": "Boolean",
+          "required": true,
+          "defaultValue": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "UserPreference",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "textApiUrl": {
+          "type": "String",
+          "required": false
+        },
+        "textApiKey": {
+          "type": "String",
+          "required": false
+        },
+        "textModel": {
+          "type": "String",
+          "required": false
+        },
+        "imageApiKey": {
+          "type": "String",
+          "required": false
+        },
+        "imageModel": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "UserUsage",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "storageUsed": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "textGenerationsUsed": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "imageGenerationsUsed": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "usageResetDate": {
+          "type": "Date",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppTheme",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "theme": {
+          "type": "Object",
+          "required": true,
+          "defaultValue": {}
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "ChatMessage",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "role": {
+          "type": "String",
+          "required": true
+        },
+        "content": {
+          "type": "String",
+          "required": true,
+          "defaultValue": " "
+        },
+        "toolCalls": {
+          "type": "Array",
+          "required": false
+        },
+        "plan": {
+          "type": "Object",
+          "required": false
+        },
+        "actions": {
+          "type": "Array",
+          "required": false
+        },
+        "type": {
+          "type": "String",
+          "required": false,
+          "defaultValue": "text"
+        },
+        "tool": {
+          "type": "Object",
+          "required": false
+        },
+        "images": {
+          "type": "Array",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppCustomComponent",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "draftCode": {
+          "type": "String",
+          "required": false
+        },
+        "publishedCode": {
+          "type": "String",
+          "required": false
+        },
+        "packages": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "properties": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "acceptsChildren": {
+          "type": "Boolean",
+          "required": true,
+          "defaultValue": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AppPermission",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "userEmail": {
+          "type": "String",
+          "required": true
+        },
+        "permission": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "view"
+        },
+        "grantedBy": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "status": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "invited"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "Coupon",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "code": {
+          "type": "String",
+          "required": true
+        },
+        "issuedTo": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": false
+        },
+        "usedBy": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": false
+        },
+        "usedAt": {
+          "type": "Date",
+          "required": false
+        },
+        "usedForApp": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {},
+        "count": {},
+        "get": {},
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "code_1": {
+          "code": 1
+        }
+      }
+    },
+    {
+      "className": "CouponRequest",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "email": {
+          "type": "String",
+          "required": true
+        },
+        "intendedUse": {
+          "type": "String",
+          "required": true
+        },
+        "occupation": {
+          "type": "String",
+          "required": true
+        },
+        "status": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "pending"
+        },
+        "reviewedAt": {
+          "type": "Date",
+          "required": false
+        },
+        "assignedCoupon": {
+          "type": "Pointer",
+          "targetClass": "Coupon",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {},
+        "count": {},
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AgentSession",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "contextState": {
+          "type": "Object",
+          "required": false,
+          "defaultValue": {}
+        },
+        "lastMessageId": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "OrdoPlan",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "sessionId": {
+          "type": "String",
+          "required": true
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": false
+        },
+        "status": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "draft"
+        },
+        "customerType": {
+          "type": "String",
+          "required": false
+        },
+        "appIdea": {
+          "type": "String",
+          "required": false
+        },
+        "appName": {
+          "type": "String",
+          "required": false
+        },
+        "appDescription": {
+          "type": "String",
+          "required": false
+        },
+        "audience": {
+          "type": "String",
+          "required": false
+        },
+        "scale": {
+          "type": "String",
+          "required": false
+        },
+        "coreFlow": {
+          "type": "String",
+          "required": false
+        },
+        "keyFeatures": {
+          "type": "Array",
+          "required": false,
+          "defaultValue": []
+        },
+        "screens": {
+          "type": "Array",
+          "required": false,
+          "defaultValue": []
+        },
+        "features": {
+          "type": "Array",
+          "required": false,
+          "defaultValue": []
+        },
+        "theme": {
+          "type": "Object",
+          "required": false
+        },
+        "userFlow": {
+          "type": "Object",
+          "required": false
+        },
+        "creatorName": {
+          "type": "String",
+          "required": false
+        },
+        "creatorEmail": {
+          "type": "String",
+          "required": false
+        },
+        "occupation": {
+          "type": "String",
+          "required": false
+        },
+        "industry": {
+          "type": "String",
+          "required": false
+        },
+        "codingExperience": {
+          "type": "String",
+          "required": false
+        },
+        "appIcon": {
+          "type": "File",
+          "required": false
+        },
+        "messages": {
+          "type": "Relation",
+          "targetClass": "OrdoPlanMessage",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {
+          "*": true
+        },
+        "update": {
+          "*": true
+        },
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "sessionId_1": {
+          "sessionId": 1
+        }
+      }
+    },
+    {
+      "className": "AppScreenshot",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "screenName": {
+          "type": "String",
+          "required": true
+        },
+        "width": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "height": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "file": {
+          "type": "File",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "OrdoPlanMessage",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "plan": {
+          "type": "Pointer",
+          "targetClass": "OrdoPlan",
+          "required": true
+        },
+        "role": {
+          "type": "String",
+          "required": true
+        },
+        "content": {
+          "type": "String",
+          "required": false,
+          "defaultValue": ""
+        },
+        "cards": {
+          "type": "Array",
+          "required": false
+        },
+        "cardResponse": {
+          "type": "Object",
+          "required": false
+        },
+        "toolContext": {
+          "type": "String",
+          "required": false
+        },
+        "toolResult": {
+          "type": "Object",
+          "required": false
+        },
+        "reasoning": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {
+          "*": true
+        },
+        "update": {
+          "*": true
+        },
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      }
+    },
+    {
+      "className": "AgentUsage",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "function": {
+          "type": "String",
+          "required": true
+        },
+        "model": {
+          "type": "String",
+          "required": true
+        },
+        "systemPromptChars": {
+          "type": "Number",
+          "required": false
+        },
+        "systemPromptTokensEst": {
+          "type": "Number",
+          "required": false
+        },
+        "conversationMessages": {
+          "type": "Number",
+          "required": false
+        },
+        "conversationChars": {
+          "type": "Number",
+          "required": false
+        },
+        "conversationTokensEst": {
+          "type": "Number",
+          "required": false
+        },
+        "imageCount": {
+          "type": "Number",
+          "required": false
+        },
+        "imageTokensEst": {
+          "type": "Number",
+          "required": false
+        },
+        "toolCount": {
+          "type": "Number",
+          "required": false
+        },
+        "toolDefinitionsChars": {
+          "type": "Number",
+          "required": false
+        },
+        "toolDefinitionsTokensEst": {
+          "type": "Number",
+          "required": false
+        },
+        "toolResultsCount": {
+          "type": "Number",
+          "required": false
+        },
+        "toolResultsChars": {
+          "type": "Number",
+          "required": false
+        },
+        "toolResultsTokensEst": {
+          "type": "Number",
+          "required": false
+        },
+        "promptTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "completionTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "totalTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "cacheReadTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "cacheWriteTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "imageTokensActual": {
+          "type": "Number",
+          "required": false
+        },
+        "cost": {
+          "type": "Number",
+          "required": false
+        },
+        "costPrompt": {
+          "type": "Number",
+          "required": false
+        },
+        "costCompletion": {
+          "type": "Number",
+          "required": false
+        },
+        "responseToolCalls": {
+          "type": "Number",
+          "required": false
+        },
+        "responseHasText": {
+          "type": "Boolean",
+          "required": false
+        },
+        "durationMs": {
+          "type": "Number",
+          "required": false
+        },
+        "finishReason": {
+          "type": "String",
+          "required": false
+        },
+        "serviceTier": {
+          "type": "String",
+          "required": false
+        },
+        "cacheHitRate": {
+          "type": "Number",
+          "required": false
+        },
+        "cacheSavings": {
+          "type": "Number",
+          "required": false
+        },
+        "cacheWrite5mTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "cacheWrite1hTokens": {
+          "type": "Number",
+          "required": false
+        },
+        "webSearchRequests": {
+          "type": "Number",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "app_1": {
+          "app": 1
+        },
+        "user_1": {
+          "user": 1
+        },
+        "createdAt_1": {
+          "createdAt": 1
+        }
+      }
+    },
+    {
+      "className": "AgentUsageAggregate",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": false
+        },
+        "scope": {
+          "type": "String",
+          "required": true
+        },
+        "totalRequests": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "chatRequests": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "continueRequests": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalCost": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalTokens": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalPromptTokens": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalCompletionTokens": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalCacheRead": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalCacheWrite": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalDurationMs": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalToolCalls": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalSystemPromptTokensEst": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalConversationTokensEst": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalImageTokensEst": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalToolDefinitionsTokensEst": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalToolResultsTokensEst": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "totalCacheWrite5m": {
+          "type": "Number",
+          "required": false,
+          "defaultValue": 0
+        },
+        "totalCacheWrite1h": {
+          "type": "Number",
+          "required": false,
+          "defaultValue": 0
+        },
+        "totalWebSearchRequests": {
+          "type": "Number",
+          "required": false,
+          "defaultValue": 0
+        },
+        "totalCacheSavings": {
+          "type": "Number",
+          "required": false,
+          "defaultValue": 0
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "user_1": {
+          "user": 1
+        },
+        "app_1": {
+          "app": 1
+        },
+        "scope_1": {
+          "scope": 1
+        },
+        "user_app_scope_unique": {
+          "user": 1,
+          "app": 1,
+          "scope": 1
+        }
+      }
+    },
+    {
+      "className": "AgentWishList",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "category": {
+          "type": "String",
+          "required": true
+        },
+        "description": {
+          "type": "String",
+          "required": true
+        },
+        "context": {
+          "type": "String",
+          "required": true
+        },
+        "relatedTool": {
+          "type": "String",
+          "required": false
+        },
+        "priority": {
+          "type": "String",
+          "required": true
+        },
+        "model": {
+          "type": "String",
+          "required": true
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "status": {
+          "type": "String",
+          "required": true,
+          "defaultValue": "open"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "app_1": {
+          "app": 1
+        },
+        "user_1": {
+          "user": 1
+        },
+        "category_1": {
+          "category": 1
+        },
+        "status_1": {
+          "status": 1
+        },
+        "priority_1": {
+          "priority": 1
+        },
+        "createdAt_1": {
+          "createdAt": 1
+        }
+      }
+    },
+    {
+      "className": "AppTemplate",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "sourceApp": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "author": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "title": {
+          "type": "String",
+          "required": true
+        },
+        "description": {
+          "type": "String",
+          "required": false
+        },
+        "keywords": {
+          "type": "Array",
+          "required": false,
+          "defaultValue": []
+        },
+        "category": {
+          "type": "String",
+          "required": true
+        },
+        "displayImage": {
+          "type": "File",
+          "required": false
+        },
+        "version": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 1
+        },
+        "mixCount": {
+          "type": "Number",
+          "required": true,
+          "defaultValue": 0
+        },
+        "screens": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "themes": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "dataStores": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "customComponents": {
+          "type": "Array",
+          "required": true,
+          "defaultValue": []
+        },
+        "selectedThemeId": {
+          "type": "String",
+          "required": false
+        },
+        "selectedThemeMode": {
+          "type": "String",
+          "required": false,
+          "defaultValue": "light"
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "sourceApp_1": {
+          "sourceApp": 1
+        },
+        "author_1": {
+          "author": 1
+        },
+        "category_1": {
+          "category": 1
+        }
+      }
+    },
+    {
+      "className": "TemplateStar",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "template": {
+          "type": "Pointer",
+          "targetClass": "AppTemplate",
+          "required": true
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {},
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "template_1": {
+          "template": 1
+        },
+        "user_1": {
+          "user": 1
+        },
+        "template_user_unique": {
+          "template": 1,
+          "user": 1
+        }
+      }
+    },
+    {
+      "className": "TemplateComment",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "template": {
+          "type": "Pointer",
+          "targetClass": "AppTemplate",
+          "required": true
+        },
+        "user": {
+          "type": "Pointer",
+          "targetClass": "_User",
+          "required": true
+        },
+        "text": {
+          "type": "String",
+          "required": true
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "*": true
+        },
+        "count": {
+          "*": true
+        },
+        "get": {
+          "*": true
+        },
+        "create": {
+          "requiresAuthentication": true
+        },
+        "update": {
+          "requiresAuthentication": true
+        },
+        "delete": {
+          "requiresAuthentication": true
+        },
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "template_1": {
+          "template": 1
+        },
+        "user_1": {
+          "user": 1
+        }
+      }
+    },
+    {
+      "className": "AgentMemory",
+      "fields": {
+        "objectId": {
+          "type": "String"
+        },
+        "createdAt": {
+          "type": "Date"
+        },
+        "updatedAt": {
+          "type": "Date"
+        },
+        "ACL": {
+          "type": "ACL"
+        },
+        "app": {
+          "type": "Pointer",
+          "targetClass": "App",
+          "required": true
+        },
+        "filename": {
+          "type": "String",
+          "required": true
+        },
+        "content": {
+          "type": "String",
+          "required": true
+        },
+        "description": {
+          "type": "String",
+          "required": false
+        }
+      },
+      "classLevelPermissions": {
+        "find": {
+          "requiresAuthentication": true
+        },
+        "count": {
+          "requiresAuthentication": true
+        },
+        "get": {
+          "requiresAuthentication": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {},
+        "addField": {},
+        "protectedFields": {
+          "*": []
+        }
+      },
+      "indexes": {
+        "_id_": {
+          "_id": 1
+        },
+        "app_1": {
+          "app": 1
+        },
+        "app_filename_1": {
+          "app": 1,
+          "filename": 1
+        }
+      }
+    }
+  ]
+  

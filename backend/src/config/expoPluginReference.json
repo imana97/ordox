@@ -1,0 +1,1972 @@
+{
+  "expo-sensors": {
+    "packageName": "expo-sensors",
+    "title": "Sensors",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-sensors",
+    "importStatement": "import * as Sensors from 'expo-sensors';",
+    "usage": null,
+    "permissions": {
+      "android": [
+        "HIGH_SAMPLING_RATE_SENSORS"
+      ],
+      "ios": [
+        "NSMotionUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-sensors",
+              {
+                "motionPermission": "Allow $(PRODUCT_NAME) to access your device motion"
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "motionPermission",
+          "description": "A string to set the [`NSMotionUsageDescription`](#permission-nsmotionusagedescription) permission message or `false` to disable motion permissions."
+        }
+      ]
+    }
+  },
+  "@expo/app-integrity": {
+    "packageName": "@expo/app-integrity",
+    "title": "AppIntegrity",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/main/packages/expo-app-integrity",
+    "importStatement": "import * as AppIntegrity from '@expo/app-integrity';",
+    "usage": "import * as AppIntegrity from '@expo/app-integrity';\n\nconst cloudProjectNumber = 'your-cloud-project-number';\nawait AppIntegrity.prepareIntegrityTokenProviderAsync(cloudProjectNumber);"
+  },
+  "expo-apple-authentication": {
+    "packageName": "expo-apple-authentication",
+    "title": "AppleAuthentication",
+    "description": "A library that provides Sign-in with Apple capability for iOS.",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-apple-authentication",
+    "importStatement": "import * as AppleAuthentication from 'expo-apple-authentication';",
+    "usage": "import * as AppleAuthentication from 'expo-apple-authentication';\nimport { View, StyleSheet } from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <AppleAuthentication.AppleAuthenticationButton\n        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}\n        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}\n        cornerRadius={5}\n        style={styles.button}\n        onPress={async () => {\n          try {\n            const credential = await AppleAuthentication.signInAsync({\n              requestedScopes: [\n                AppleAuthentication.AppleAuthenticationScope.FULL_NAME,\n                AppleAuthentication.AppleAuthenticationScope.EMAIL,\n              ],\n            });\n            // signed in\n          } catch (e) {\n            if (e.code === 'ERR_REQUEST_CANCELED') {\n              // handle that the user canceled the sign-in flow\n            } else {\n              // handle other errors\n            }\n          }\n        }}\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  button: {\n    width: 200,\n    height: 44,\n  },\n});",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            "expo-apple-authentication"
+          ]
+        }
+      }
+    }
+  },
+  "expo-application": {
+    "packageName": "expo-application",
+    "title": "Application",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-application",
+    "importStatement": "import * as Application from 'expo-application';",
+    "usage": null
+  },
+  "expo-asset": {
+    "packageName": "expo-asset",
+    "title": "Asset",
+    "description": "A universal library that allows downloading assets and using them with other libraries.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-asset",
+    "importStatement": "import { Asset } from 'expo-asset';",
+    "usage": "import { Asset } from 'expo-asset';",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-asset",
+              {
+                "assets": [
+                  "path/to/file.png",
+                  "path/to/directory"
+                ]
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "@react-native-async-storage/async-storage": {
+    "packageName": "@react-native-async-storage/async-storage",
+    "title": "@react-native-async-storage/async-storage",
+    "description": "A library that provides an asynchronous, unencrypted, persistent, key-value storage API.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "macos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-async-storage/async-storage",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-av": {
+    "packageName": "expo-av",
+    "title": "Video (expo-av)",
+    "description": "A library that provides an API to implement video playback and recording in apps.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-av",
+    "importStatement": "import { Video } from 'expo-av';",
+    "usage": "import { useState, useRef } from 'react';\nimport { View, StyleSheet, Button } from 'react-native';\nimport { Video, ResizeMode } from 'expo-av';\n\nexport default function App() {\n  const video = useRef(null);\n  const [status, setStatus] = useState({});\n  return (\n    <View style={styles.container}>\n      <Video\n        ref={video}\n        style={styles.video}\n        source={{\n          uri: 'https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4',\n        }}\n        useNativeControls\n        resizeMode={ResizeMode.CONTAIN}\n        isLooping\n        onPlaybackStatusUpdate={status => setStatus(() => status)}\n      />\n      <View style={styles.buttons}>\n        <Button\n          title={status.isPlaying ? 'Pause' : 'Play'}\n          onPress={() =>\n            status.isPlaying ? video.current.pauseAsync() : video.current.playAsync()\n          }\n        />\n      </View>\n    </View>\n  );\n}\n\n/* @hide const styles = StyleSheet.create({ ... }); */\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    backgroundColor: '#ecf0f1',\n  },\n  video: {\n    alignSelf: 'center',\n    width: 320,\n    height: 200,\n  },\n  buttons: {\n    flexDirection: 'row',\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n});\n/* @end */"
+  },
+  "expo-audio": {
+    "packageName": "expo-audio",
+    "title": "Audio (expo-audio)",
+    "description": "A library that provides an API to implement audio playback and recording in apps.",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-audio",
+    "importStatement": "import { useAudioPlayer, useAudioRecorder } from 'expo-audio';",
+    "usage": "import { View, StyleSheet, Button } from 'react-native';\nimport { useAudioPlayer } from 'expo-audio';\n\nconst audioSource = require('./assets/Hello.mp3');\n\nexport default function App() {\n  const player = useAudioPlayer(audioSource);\n\n  return (\n    <View style={styles.container}>\n      <Button title=\"Play Sound\" onPress={() => player.play()} />\n      <Button\n        title=\"Replay Sound\"\n        onPress={() => {\n          player.seekTo(0);\n          player.play();\n        }}\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    backgroundColor: '#ecf0f1',\n    padding: 10,\n  },\n});",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-audio",
+              {
+                "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "microphonePermission",
+          "description": "A string to set the `NSMicrophoneUsageDescription` permission message. Setting it to `false` will disable the permission."
+        },
+        {
+          "name": "recordAudioAndroid",
+          "description": "A boolean that determines whether to enable the `RECORD_AUDIO` permission on Android."
+        }
+      ]
+    }
+  },
+  "expo-auth-session": {
+    "packageName": "expo-auth-session",
+    "title": "AuthSession",
+    "description": "A universal library that provides an API to handle browser-based authentication.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-auth-session",
+    "importStatement": "import * as AuthSession from 'expo-auth-session';",
+    "usage": "import * as AuthSession from 'expo-auth-session';"
+  },
+  "expo-background-fetch": {
+    "packageName": "expo-background-fetch",
+    "title": "BackgroundFetch",
+    "description": "A library that provides API for performing background fetch tasks.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-background-fetch",
+    "importStatement": "import * as BackgroundFetch from 'expo-background-fetch';",
+    "usage": "import { useState, useEffect } from 'react';\nimport { StyleSheet, Text, View, Button } from 'react-native';\nimport * as BackgroundFetch from 'expo-background-fetch';\nimport * as TaskManager from 'expo-task-manager';\n\nconst BACKGROUND_FETCH_TASK = 'background-fetch';\n\n// 1. Define the task by providing a name and the function that should be executed\n// Note: This needs to be called in the global scope (e.g outside of your React components)\nTaskManager.defineTask(BACKGROUND_FETCH_TASK, async () => {\n  const now = Date.now();\n\n  console.log(`Got background fetch call at date: ${new Date(now).toISOString()}`);\n\n  // Be sure to return the successful result type!\n  return BackgroundFetch.BackgroundFetchResult.NewData;\n});\n\n// 2. Register the task at some point in your app by providing the same name,\n// and some configuration options for how the background fetch should behave\n// Note: This does NOT need to be in the global scope and CAN be used in your React components!\nasync function registerBackgroundFetchAsync() {\n  return BackgroundFetch.registerTaskAsync(BACKGROUND_FETCH_TASK, {\n    minimumInterval: 60 * 15, // 15 minutes\n    stopOnTerminate: false, // android only,\n    startOnBoot: true, // android only\n  });\n}\n\n// 3. (Optional) Unregister tasks by specifying the task name\n// This will cancel any future background fetch calls that match the given name\n// Note: This does NOT need to be in the global scope and CAN be used in your React components!\nasync function unregisterBackgroundFetchAsync() {\n  return BackgroundFetch.unregisterTaskAsync(BACKGROUND_FETCH_TASK);\n}\n\nexport default function BackgroundFetchScreen() {\n  const [isRegistered, setIsRegistered] = useState(false);\n  const [status, setStatus] = useState<BackgroundFetch.BackgroundFetchStatus | null>(null);\n\n  useEffect(() => {\n    checkStatusAsync();\n  }, []);\n\n  const checkStatusAsync = async () => {\n    const status = await BackgroundFetch.getStatusAsync();\n    const isRegistered = await TaskManager.isTaskRegisteredAsync(BACKGROUND_FETCH_TASK);\n    setStatus(status);\n    setIsRegistered(isRegistered);\n  };\n\n  const toggleFetchTask = async () => {\n    if (isRegistered) {\n      await unregisterBackgroundFetchAsync();\n    } else {\n      await registerBackgroundFetchAsync();\n    }\n\n    checkStatusAsync();\n  };\n\n  return (\n    <View style={styles.screen}>\n      <View style={styles.textContainer}>\n        <Text>\n          Background fetch status:{' '}\n          <Text style={styles.boldText}>\n            {status && BackgroundFetch.BackgroundFetchStatus[status]}\n          </Text>\n        </Text>\n        <Text>\n          Background fetch task name:{' '}\n          <Text style={styles.boldText}>\n            {isRegistered ? BACKGROUND_FETCH_TASK : 'Not registered yet!'}\n          </Text>\n        </Text>\n      </View>\n      <View style={styles.textContainer}></View>\n      <Button\n        title={isRegistered ? 'Unregister BackgroundFetch task' : 'Register BackgroundFetch task'}\n        onPress={toggleFetchTask}\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  screen: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n  textContainer: {\n    margin: 10,\n  },\n  boldText: {\n    fontWeight: 'bold',\n  },\n});",
+    "permissions": {
+      "android": [
+        "RECEIVE_BOOT_COMPLETED",
+        "WAKE_LOCK"
+      ]
+    }
+  },
+  "expo-background-task": {
+    "packageName": "expo-background-task",
+    "title": "BackgroundTask",
+    "description": "A library that provides an API for running background tasks.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-background-task",
+    "importStatement": "import * as BackgroundTask from 'expo-background-task';",
+    "usage": "import * as BackgroundTask from 'expo-background-task';\nimport { Button } from 'react-native';\n\nfunction App() {\n  const triggerTask = async () => {\n    await BackgroundTask.triggerTaskWorkerForTestingAsync();\n  };\n\n  return <Button title=\"Trigger Background Task\" onPress={triggerTask} />;\n}"
+  },
+  "expo-battery": {
+    "packageName": "expo-battery",
+    "title": "Battery",
+    "description": "A library that provides battery information for the physical device, as well as corresponding event listeners.",
+    "platforms": [
+      "android",
+      "ios*",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-battery",
+    "importStatement": "import * as Battery from 'expo-battery';",
+    "usage": "import { useBatteryLevel } from 'expo-battery';\nimport { StyleSheet, Text, View } from 'react-native';\n\nexport default function App() {\n  const batteryLevel = useBatteryLevel();\n\n  return (\n    <View style={styles.container}>\n      <Text>Current Battery Level: {batteryLevel}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    marginTop: 15,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n});"
+  },
+  "expo-blob": {
+    "packageName": "expo-blob",
+    "title": "Blob",
+    "description": "A web standards-compliant Blob implementation for React Native.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-blob",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": null
+  },
+  "expo-blur": {
+    "packageName": "expo-blur",
+    "title": "BlurView",
+    "description": "A React component that blurs everything underneath the view.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-blur",
+    "importStatement": "import { BlurView } from 'expo-blur';",
+    "usage": "import { Text, StyleSheet, View } from 'react-native';\nimport { BlurView } from 'expo-blur';\n\nexport default function App() {\n  const text = 'Hello, my container is blurring contents underneath!';\n  return (\n    <View style={styles.container}>\n      <View style={styles.background}>\n        {[...Array(20).keys()].map(i => (\n          <View\n            key={`box-${i}`}\n            style={[styles.box, i % 2 === 1 ? styles.boxOdd : styles.boxEven]}\n          />\n        ))}\n      </View>\n      <BlurView intensity={100} style={styles.blurContainer}>\n        <Text style={styles.text}>{text}</Text>\n      </BlurView>\n      <BlurView intensity={80} tint=\"light\" style={styles.blurContainer}>\n        <Text style={styles.text}>{text}</Text>\n      </BlurView>\n      <BlurView intensity={90} tint=\"dark\" style={styles.blurContainer}>\n        <Text style={[styles.text, { color: '#fff' }]}>{text}</Text>\n      </BlurView>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n  },\n  blurContainer: {\n    flex: 1,\n    padding: 20,\n    margin: 16,\n    textAlign: 'center',\n    justifyContent: 'center',\n    overflow: 'hidden',\n    borderRadius: 20,\n  },\n  background: {\n    flex: 1,\n    flexWrap: 'wrap',\n    ...StyleSheet.absoluteFill,\n  },\n  box: {\n    width: '25%',\n    height: '20%',\n  },\n  boxEven: {\n    backgroundColor: 'orangered',\n  },\n  boxOdd: {\n    backgroundColor: 'gold',\n  },\n  text: {\n    fontSize: 24,\n    fontWeight: '600',\n  },\n});"
+  },
+  "expo-brightness": {
+    "packageName": "expo-brightness",
+    "title": "Brightness",
+    "description": "A library that provides access to an API for getting and setting the screen brightness.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-brightness",
+    "importStatement": "import * as Brightness from 'expo-brightness';",
+    "usage": "import { useEffect } from 'react';\nimport { StyleSheet, View, Text } from 'react-native';\nimport * as Brightness from 'expo-brightness';\n\nexport default function App() {\n  useEffect(() => {\n    (async () => {\n      const { status } = await Brightness.requestPermissionsAsync();\n      if (status === 'granted') {\n        Brightness.setSystemBrightnessAsync(1);\n      }\n    })();\n  }, []);\n\n  return (\n    <View style={styles.container}>\n      <Text>Brightness Module Example</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#fff',\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n});",
+    "permissions": {
+      "android": [
+        "WRITE_SETTINGS"
+      ]
+    }
+  },
+  "expo-build-properties": {
+    "packageName": "expo-build-properties",
+    "title": "BuildProperties",
+    "description": "A config plugin that allows customizing native build properties during prebuild.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-build-properties",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": null,
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-build-properties",
+              {
+                "android": {
+                  "compileSdkVersion": 35,
+                  "targetSdkVersion": 35,
+                  "buildToolsVersion": "35.0.0"
+                },
+                "ios": {
+                  "deploymentTarget": "15.1"
+                }
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "expo-calendar": {
+    "packageName": "expo-calendar",
+    "title": "Calendar",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-calendar",
+    "importStatement": "import * as Calendar from 'expo-calendar';",
+    "usage": "import { useEffect } from 'react';\nimport { StyleSheet, View, Text, Button, Platform } from 'react-native';\nimport * as Calendar from 'expo-calendar';\n\nexport default function App() {\n  useEffect(() => {\n    (async () => {\n      const { status } = await Calendar.requestCalendarPermissionsAsync();\n      if (status === 'granted') {\n        const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);\n        console.log('Here are all your calendars:');\n        console.log({ calendars });\n      }\n    })();\n  }, []);\n\n  return (\n    <View style={styles.container}>\n      <Text>Calendar Module Example</Text>\n      <Button title=\"Create a new calendar\" onPress={createCalendar} />\n    </View>\n  );\n}\n\nasync function getDefaultCalendarSource() {\n  const defaultCalendar = await Calendar.getDefaultCalendarAsync();\n  return defaultCalendar.source;\n}\n\nasync function createCalendar() {\n  const defaultCalendarSource =\n    Platform.OS === 'ios'\n      ? await getDefaultCalendarSource()\n      : { isLocalAccount: true, name: 'Expo Calendar' };\n  const newCalendarID = await Calendar.createCalendarAsync({\n    title: 'Expo Calendar',\n    color: 'blue',\n    entityType: Calendar.EntityTypes.EVENT,\n    sourceId: defaultCalendarSource.id,\n    source: defaultCalendarSource,\n    name: 'internalCalendarName',\n    ownerAccount: 'personal',\n    accessLevel: Calendar.CalendarAccessLevel.OWNER,\n  });\n  console.log(`Your new calendar ID is: ${newCalendarID}`);\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#fff',\n    alignItems: 'center',\n    justifyContent: 'space-around',\n  },\n});",
+    "permissions": {
+      "android": [
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ],
+      "ios": [
+        "NSCalendarsUsageDescription",
+        "NSRemindersUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-calendar",
+              {
+                "calendarPermission": "The app needs to access your calendar."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "calendarPermission",
+          "description": "A string to set the [`NSCalendarsUsageDescription`](#ios) permission message."
+        },
+        {
+          "name": "remindersPermission",
+          "description": "A string to set the [`NSRemindersUsageDescription`](#ios) permission message."
+        }
+      ]
+    }
+  },
+  "expo-camera": {
+    "packageName": "expo-camera",
+    "title": "Camera",
+    "description": "",
+    "platforms": [
+      "android*",
+      "ios*",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-camera",
+    "importStatement": "import { CameraView } from 'expo-camera';",
+    "usage": "import { CameraView, CameraType, useCameraPermissions } from 'expo-camera';\nimport { useState } from 'react';\nimport { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';\n\nexport default function App() {\n  const [facing, setFacing] = useState<CameraType>('back');\n  const [permission, requestPermission] = useCameraPermissions();\n\n  if (!permission) {\n    // Camera permissions are still loading.\n    return <View />;\n  }\n\n  if (!permission.granted) {\n    // Camera permissions are not granted yet.\n    return (\n      <View style={styles.container}>\n        <Text style={styles.message}>We need your permission to show the camera</Text>\n        <Button onPress={requestPermission} title=\"grant permission\" />\n      </View>\n    );\n  }\n\n  function toggleCameraFacing() {\n    setFacing(current => (current === 'back' ? 'front' : 'back'));\n  }\n\n  return (\n    <View style={styles.container}>\n      <CameraView style={styles.camera} facing={facing} />\n      <View style={styles.buttonContainer}>\n        <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>\n          <Text style={styles.text}>Flip Camera</Text>\n        </TouchableOpacity>\n      </View>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n  },\n  message: {\n    textAlign: 'center',\n    paddingBottom: 10,\n  },\n  camera: {\n    flex: 1,\n  },\n  buttonContainer: {\n    position: 'absolute',\n    bottom: 64,\n    flexDirection: 'row',\n    backgroundColor: 'transparent',\n    width: '100%',\n    paddingHorizontal: 64,\n  },\n  button: {\n    flex: 1,\n    alignItems: 'center',\n  },\n  text: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: 'white',\n  },\n});",
+    "permissions": {
+      "android": [
+        "CAMERA",
+        "RECORD_AUDIO"
+      ],
+      "ios": [
+        "NSCameraUsageDescription",
+        "NSMicrophoneUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-camera",
+              {
+                "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
+                "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
+                "recordAudioAndroid": true
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "cameraPermission",
+          "description": "A string to set the [`NSCameraUsageDescription`](#ios) permission message."
+        },
+        {
+          "name": "microphonePermission",
+          "description": "A string to set the [`NSMicrophoneUsageDescription`](#ios) permission message."
+        },
+        {
+          "name": "recordAudioAndroid",
+          "description": "A boolean that determines whether to enable the `RECORD_AUDIO` permission on Android."
+        }
+      ]
+    }
+  },
+  "react-native-view-shot": {
+    "packageName": "react-native-view-shot",
+    "title": "react-native-view-shot",
+    "description": "A library that allows you to capture a React Native view and save it as an image.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/gre/react-native-view-shot",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-cellular": {
+    "packageName": "expo-cellular",
+    "title": "Cellular",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-cellular",
+    "importStatement": "import * as Cellular from 'expo-cellular';",
+    "usage": null,
+    "permissions": {
+      "android": [
+        "READ_PHONE_STATE"
+      ]
+    }
+  },
+  "expo-checkbox": {
+    "packageName": "expo-checkbox",
+    "title": "Checkbox",
+    "description": "A universal React component that provides basic checkbox functionality.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-checkbox",
+    "importStatement": "import { Checkbox } from 'expo-checkbox';",
+    "usage": "import { Checkbox } from 'expo-checkbox';\nimport { useState } from 'react';\nimport { StyleSheet, Text, View } from 'react-native';\n\nexport default function App() {\n  const [isChecked, setChecked] = useState(false);\n\n  return (\n    <View style={styles.container}>\n      <View style={styles.section}>\n        <Checkbox style={styles.checkbox} value={isChecked} onValueChange={setChecked} />\n        <Text style={styles.paragraph}>Normal checkbox</Text>\n      </View>\n      <View style={styles.section}>\n        <Checkbox\n          style={styles.checkbox}\n          value={isChecked}\n          onValueChange={setChecked}\n          color={isChecked ? '#4630EB' : undefined}\n        />\n        <Text style={styles.paragraph}>Custom colored checkbox</Text>\n      </View>\n      <View style={styles.section}>\n        <Checkbox style={styles.checkbox} disabled value={isChecked} onValueChange={setChecked} />\n        <Text style={styles.paragraph}>Disabled checkbox</Text>\n      </View>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    marginHorizontal: 16,\n    marginVertical: 32,\n  },\n  section: {\n    flexDirection: 'row',\n    alignItems: 'center',\n  },\n  paragraph: {\n    fontSize: 15,\n  },\n  checkbox: {\n    margin: 8,\n  },\n});"
+  },
+  "expo-clipboard": {
+    "packageName": "expo-clipboard",
+    "title": "Clipboard",
+    "description": "A universal library that allows getting and setting Clipboard content.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-clipboard",
+    "importStatement": "import * as Clipboard from 'expo-clipboard';",
+    "usage": "import { useState } from 'react';\nimport { View, Text, Button, StyleSheet } from 'react-native';\nimport * as Clipboard from 'expo-clipboard';\n\nexport default function App() {\n  const [copiedText, setCopiedText] = useState('');\n\n  const copyToClipboard = async () => {\n    /* @info Copy the text to the clipboard */\n    await Clipboard.setStringAsync('hello world');\n    /* @end */\n  };\n\n  const fetchCopiedText = async () => {\n    const text = /* @info Paste the text from the clipboard */ await Clipboard.getStringAsync();\n    /* @end */\n    setCopiedText(text);\n  };\n\n  return (\n    <View style={styles.container}>\n      <Button title=\"Click here to copy to Clipboard\" onPress={copyToClipboard} />\n      <Button title=\"View copied text\" onPress={fetchCopiedText} />\n      <Text style={styles.copiedText}>{copiedText}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n  copiedText: {\n    marginTop: 10,\n    color: 'red',\n  },\n});"
+  },
+  "expo-constants": {
+    "packageName": "expo-constants",
+    "title": "Constants",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-constants",
+    "importStatement": "import Constants from 'expo-constants';",
+    "usage": null
+  },
+  "expo-contacts": {
+    "packageName": "expo-contacts",
+    "title": "Contacts",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-contacts",
+    "importStatement": "import * as Contacts from 'expo-contacts';",
+    "usage": "import { useEffect } from 'react';\nimport { StyleSheet, View, Text } from 'react-native';\nimport * as Contacts from 'expo-contacts';\n\nexport default function App() {\n  useEffect(() => {\n    (async () => {\n      const { status } = await Contacts.requestPermissionsAsync();\n      if (status === 'granted') {\n        const { data } = await Contacts.getContactsAsync({\n          fields: [Contacts.Fields.Emails],\n        });\n\n        if (data.length > 0) {\n          const contact = data[0];\n          console.log(contact);\n        }\n      }\n    })();\n  }, []);\n\n  return (\n    <View style={styles.container}>\n      <Text>Contacts Module Example</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#fff',\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n});",
+    "permissions": {
+      "android": [
+        "READ_CONTACTS",
+        "WRITE_CONTACTS"
+      ],
+      "ios": [
+        "NSContactsUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-contacts",
+              {
+                "contactsPermission": "Allow $(PRODUCT_NAME) to access your contacts."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "contactsPermission",
+          "description": "A string to set the [`NSContactsUsageDescription`](#ios) permission message."
+        }
+      ]
+    }
+  },
+  "expo-crypto": {
+    "packageName": "expo-crypto",
+    "title": "Crypto",
+    "description": "A universal library for crypto operations.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-crypto",
+    "importStatement": "import * as Crypto from 'expo-crypto';",
+    "usage": "import { useEffect } from 'react';\nimport { StyleSheet, View, Text } from 'react-native';\nimport * as Crypto from 'expo-crypto';\n\nexport default function App() {\n  useEffect(() => {\n    (async () => {\n      const digest = await Crypto.digestStringAsync(\n        Crypto.CryptoDigestAlgorithm.SHA256,\n        'GitHub stars are neat 🌟'\n      );\n      console.log('Digest: ', digest);\n      /* Some crypto operation... */\n    })();\n  }, []);\n\n  return (\n    <View style={styles.container}>\n      <Text>Crypto Module Example</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#fff',\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n});"
+  },
+  "@react-native-community/datetimepicker": {
+    "packageName": "@react-native-community/datetimepicker",
+    "title": "@react-native-community/datetimepicker",
+    "description": "A component that provides access to the system UI for date and time selection.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-community/react-native-datetimepicker",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-dev-client": {
+    "packageName": "expo-dev-client",
+    "title": "DevClient",
+    "description": "A library that allows creating a development build and includes useful development tools.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-dev-client",
+    "importStatement": "import * as DevClient from 'expo-dev-client';",
+    "usage": null,
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-dev-client",
+              {
+                "launchMode": "most-recent"
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "expo-device": {
+    "packageName": "expo-device",
+    "title": "Device",
+    "description": "A universal library provides access to system information about the physical device.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-device",
+    "importStatement": "import * as Device from 'expo-device';",
+    "usage": "import { Text, View } from 'react-native';\nimport * as Device from 'expo-device';\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Text>\n        {Device.manufacturer}: {Device.modelName}\n      </Text>\n    </View>\n  );\n}"
+  },
+  "expo-document-picker": {
+    "packageName": "expo-document-picker",
+    "title": "DocumentPicker",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-document-picker",
+    "importStatement": "import * as DocumentPicker from 'expo-document-picker';",
+    "usage": null,
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-document-picker",
+              {
+                "iCloudContainerEnvironment": "Production"
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "iCloudContainerEnvironment",
+          "description": "Sets the iOS `com.apple.developer.icloud-container-environment` entitlement used for AdHoc iOS builds. Possible values: `Development`, `Production`. [Learn more](https://github.com/expo/eas-cli/issues"
+        },
+        {
+          "name": "kvStoreIdentifier",
+          "description": "Overrides the default iOS `com.apple.developer.ubiquity-kvstore-identifier` entitlement, which uses your Apple Team ID and bundle identifier. This may be needed if your app was transferred to another "
+        }
+      ]
+    }
+  },
+  "expo": {
+    "packageName": "expo",
+    "title": "Expo",
+    "description": "Set of common methods and types for Expo and related packages.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo",
+    "importStatement": "import * as Expo from 'expo';",
+    "usage": null
+  },
+  "expo-file-system": {
+    "packageName": "expo-file-system",
+    "title": "FileSystem",
+    "description": "A library that provides access to the local file system on the device.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-file-system",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": "import { File, Directory, Paths } from 'expo-file-system';"
+  },
+  "@expo/fingerprint": {
+    "packageName": "@expo/fingerprint",
+    "title": "Expo Fingerprint",
+    "description": "A library to generate a fingerprint from a React Native project.",
+    "platforms": [
+      "node"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/@expo/fingerprint",
+    "importStatement": "import * as Fingerprint from '@expo/fingerprint';",
+    "usage": null
+  },
+  "@shopify/flash-list": {
+    "packageName": "@shopify/flash-list",
+    "title": "@shopify/flash-list",
+    "description": "A React Native component that provides a fast and performant way to render lists.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/shopify/flash-list",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-font": {
+    "packageName": "expo-font",
+    "title": "Font",
+    "description": "A library that allows loading fonts at runtime and using them in React Native components.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-font",
+    "importStatement": "import * as Font from 'expo-font';",
+    "usage": "/* @info Import useFonts hook from 'expo-font'. */ import { useFonts } from 'expo-font'; /* @end */\n/* @info Also, import SplashScreen so that when the fonts are not loaded, we can continue to show SplashScreen. */ import * as SplashScreen from 'expo-splash-screen'; /* @end */\nimport { useEffect } from 'react';\nimport { Text, View, StyleSheet } from 'react-native';\n\n/* @info This prevents SplashScreen from auto hiding while the fonts are loaded. */\nSplashScreen.preventAutoHideAsync();\n/* @end */\n\nexport default function App() {\n  // Use `useFonts` only if you can't use the config plugin.\n  const [loaded, error] = useFonts({\n    'Inter-Black': require('./assets/fonts/Inter-Black.otf'),\n  });\n\n  useEffect(() => {\n    if (loaded || error) {\n      /* @info After the custom fonts have loaded, we can hide the splash screen and display the app screen. */\n      SplashScreen.hideAsync();\n      /* @end */\n    }\n  }, [loaded, error]);\n\n  if (!loaded && !error) {\n    return null;\n  }\n\n  return (\n    <View style={styles.container}>\n      <Text style={{ fontFamily: 'Inter-Black', fontSize: 30 }}>Inter Black</Text>\n      <Text style={{ fontSize: 30 }}>Platform Default</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n});",
+    "configPlugin": {
+      "example": "{\n  \"expo\": {\n    \"plugins\": [\n      [\n        \"expo-font\",\n        {\n          /* @info The path to the font file is relative to the project's root. */\n          \"fonts\": [\"./path/to/file.ttf\"],\n          /* @end */\n          \"android\": {\n            \"fonts\": [\n              {\n                \"fontFamily\": \"Source Serif 4\",\n                \"fontDefinitions\": [\n                  {\n                    \"path\": \"./path/to/SourceSerif4-ExtraBold.ttf\",\n                    \"weight\": 800\n                  }\n                ]\n              }\n            ]\n          }\n        }\n      ]\n    ]\n  }\n}",
+      "properties": [
+        {
+          "name": "fonts",
+          "description": "An array of font definitions to link to the native project. The paths should be relative to the project root. On Android, the file name becomes the font family name. On iOS, the font family name is al"
+        },
+        {
+          "name": "android",
+          "description": "An array of font definitions to link to the native project on Android. Use the object syntax to embed [xml fonts](https://developer.android.com/develop/ui/views/text-and-emoji/fonts-in-xml) with custo"
+        },
+        {
+          "name": "ios",
+          "description": "An array of font file paths to link to the native project on iOS. The font family name is taken directly from the font file."
+        }
+      ]
+    }
+  },
+  "react-native-gesture-handler": {
+    "packageName": "react-native-gesture-handler",
+    "title": "react-native-gesture-handler",
+    "description": "A library that provides an API for handling complex gestures.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/software-mansion/react-native-gesture-handler",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-gl": {
+    "packageName": "expo-gl",
+    "title": "GLView",
+    "description": "A library that provides GLView that acts as an OpenGL ES render target and provides GLContext. Useful for rendering 2D and 3D graphics.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-gl",
+    "importStatement": "import { GLView } from 'expo-gl';",
+    "usage": "import { View } from 'react-native';\nimport { GLView } from 'expo-gl';\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <GLView style={{ width: 300, height: 300 }} onContextCreate={onContextCreate} />\n    </View>\n  );\n}\n\nfunction onContextCreate(gl) {\n  gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);\n  gl.clearColor(0, 1, 1, 1);\n\n  // Create vertex shader (shape & position)\n  const vert = gl.createShader(gl.VERTEX_SHADER);\n  gl.shaderSource(\n    vert,\n    `\n    void main(void) {\n      gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n      gl_PointSize = 150.0;\n    }\n  `\n  );\n  gl.compileShader(vert);\n\n  // Create fragment shader (color)\n  const frag = gl.createShader(gl.FRAGMENT_SHADER);\n  gl.shaderSource(\n    frag,\n    `\n    void main(void) {\n      gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);\n    }\n  `\n  );\n  gl.compileShader(frag);\n\n  // Link together into a program\n  const program = gl.createProgram();\n  gl.attachShader(program, vert);\n  gl.attachShader(program, frag);\n  gl.linkProgram(program);\n  gl.useProgram(program);\n\n  gl.clear(gl.COLOR_BUFFER_BIT);\n  gl.drawArrays(gl.POINTS, 0, 1);\n\n  gl.flush();\n  gl.endFrameEXP();\n}"
+  },
+  "expo-glass-effect": {
+    "packageName": "expo-glass-effect",
+    "title": "GlassEffect",
+    "description": "",
+    "platforms": [
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/main/packages/expo-glass-effect",
+    "importStatement": "import { GlassView, GlassContainer, isLiquidGlassAvailable } from 'expo-glass-effect';",
+    "usage": "import { StyleSheet, View, Image } from 'react-native';\nimport { GlassView } from 'expo-glass-effect';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <Image\n        style={styles.backgroundImage}\n        source={{\n          uri: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop',\n        }}\n      />\n\n      {/* Basic Glass View */}\n      <GlassView style={styles.glassView} />\n\n      {/* Glass View with clear style */}\n      <GlassView style={styles.tintedGlassView} glassEffectStyle=\"clear\" />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n  },\n  backgroundImage: {\n    ...StyleSheet.absoluteFill,\n    width: '100%',\n    height: '100%',\n  },\n  glassView: {\n    position: 'absolute',\n    top: 100,\n    left: 50,\n    width: 200,\n    height: 100,\n    borderRadius: 12,\n    justifyContent: 'center',\n    alignItems: 'center',\n    padding: 20,\n  },\n  tintedGlassView: {\n    position: 'absolute',\n    top: 250,\n    left: 50,\n    width: 200,\n    height: 100,\n    borderRadius: 12,\n    justifyContent: 'center',\n    alignItems: 'center',\n    padding: 20,\n  },\n  text: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#000',\n    textAlign: 'center',\n  },\n});"
+  },
+  "expo-haptics": {
+    "packageName": "expo-haptics",
+    "title": "Haptics",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-haptics",
+    "importStatement": "import * as Haptics from 'expo-haptics';",
+    "usage": "import { StyleSheet, View, Text, Button } from 'react-native';\nimport * as Haptics from 'expo-haptics';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <Text style={styles.text}>Haptics.selectionAsync</Text>\n      <View style={styles.buttonContainer}>\n        <Button title=\"Selection\" onPress={() => /* @info */ Haptics.selectionAsync() /* @end */} />\n      </View>\n      <Text style={styles.text}>Haptics.notificationAsync</Text>\n      <View style={styles.buttonContainer}>\n        <Button\n          title=\"Success\"\n          onPress={\n            () =>\n              /* @info */ Haptics.notificationAsync(\n                Haptics.NotificationFeedbackType.Success\n              ) /* @end */\n          }\n        />\n        <Button\n          title=\"Error\"\n          onPress={\n            () =>\n              /* @info */ Haptics.notificationAsync(\n                Haptics.NotificationFeedbackType.Error\n              ) /* @end */\n          }\n        />\n        <Button\n          title=\"Warning\"\n          onPress={\n            () =>\n              /* @info */ Haptics.notificationAsync(\n                Haptics.NotificationFeedbackType.Warning\n              ) /* @end */\n          }\n        />\n      </View>\n      <Text style={styles.text}>Haptics.impactAsync</Text>\n      <View style={styles.buttonContainer}>\n        <Button\n          title=\"Light\"\n          onPress={\n            () => /* @info */ Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light) /* @end */\n          }\n        />\n        <Button\n          title=\"Medium\"\n          onPress={\n            () => /* @info */ Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium) /* @end */\n          }\n        />\n        <Button\n          title=\"Heavy\"\n          onPress={\n            () => /* @info */ Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy) /* @end */\n          }\n        />\n        <Button\n          title=\"Rigid\"\n          onPress={\n            () => /* @info */ Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid) /* @end */\n          }\n        />\n        <Button\n          title=\"Soft\"\n          onPress={\n            () => /* @info */ Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft) /* @end */\n          }\n        />\n      </View>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    paddingHorizontal: 16,\n  },\n  buttonContainer: {\n    flexDirection: 'row',\n    alignItems: 'stretch',\n    marginTop: 10,\n    marginBottom: 30,\n    justifyContent: 'space-between',\n  },\n});"
+  },
+  "expo-image": {
+    "packageName": "expo-image",
+    "title": "Image",
+    "description": "A cross-platform and performant React component that loads and renders images.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-image",
+    "importStatement": "import { Image } from 'expo-image';",
+    "usage": "import { Image } from 'expo-image';\nimport { StyleSheet, View } from 'react-native';\n\nconst blurhash =\n  '|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj[';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <Image\n        style={styles.image}\n        source=\"https://picsum.photos/seed/696/3000/2000\"\n        placeholder={{ blurhash }}\n        contentFit=\"cover\"\n        transition={1000}\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#fff',\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  image: {\n    flex: 1,\n    width: '100%',\n    backgroundColor: '#0553',\n  },\n});"
+  },
+  "expo-image-manipulator": {
+    "packageName": "expo-image-manipulator",
+    "title": "ImageManipulator",
+    "description": "A library that provides an API for image manipulation on the local file system.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-image-manipulator",
+    "importStatement": "import * as ImageManipulator from 'expo-image-manipulator';",
+    "usage": "import { useState } from 'react';\nimport { Button, Image, StyleSheet, View } from 'react-native';\nimport { Asset } from 'expo-asset';\nimport { FlipType, SaveFormat, useImageManipulator } from 'expo-image-manipulator';\n\nconst IMAGE = Asset.fromModule(require('./assets/snack-icon.png'));\n\nexport default function App() {\n  const [image, setImage] = useState(IMAGE);\n  const context = useImageManipulator(IMAGE.uri);\n\n  const rotate90andFlip = async () => {\n    context.rotate(90).flip(FlipType.Vertical);\n    const image = await context.renderAsync();\n    const result = await image.saveAsync({\n      format: SaveFormat.PNG,\n    });\n\n    setImage(result);\n  };\n\n  return (\n    <View style={styles.container}>\n      <View style={styles.imageContainer}>\n        <Image source={{ uri: image.localUri || image.uri }} style={styles.image} />\n      </View>\n      <Button title=\"Rotate and Flip\" onPress={rotate90andFlip} />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n  },\n  imageContainer: {\n    marginVertical: 20,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  image: {\n    width: 300,\n    height: 300,\n    resizeMode: 'contain',\n  },\n});"
+  },
+  "expo-image-picker": {
+    "packageName": "expo-image-picker",
+    "title": "ImagePicker",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-image-picker",
+    "importStatement": "import * as ImagePicker from 'expo-image-picker';",
+    "usage": "import { useState } from 'react';\nimport { Alert, Button, Image, View, StyleSheet } from 'react-native';\nimport * as ImagePicker from 'expo-image-picker';\n\nexport default function ImagePickerExample() {\n  const [image, setImage] = useState<string | null>(null);\n\n  const pickImage = async () => {\n    // No permissions request is necessary for launching the image library.\n    // Manually request permissions for videos on iOS when `allowsEditing` is set to `false`\n    // and `videoExportPreset` is `'Passthrough'` (the default), ideally before launching the picker\n    // so the app users aren't surprised by a system dialog after picking a video.\n    // See \"Invoke permissions for videos\" sub section for more details.\n    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();\n\n    if (!permissionResult.granted) {\n      Alert.alert('Permission required', 'Permission to access the media library is required.');\n      return;\n    }\n\n    let result = await ImagePicker.launchImageLibraryAsync({\n      mediaTypes: ['images', 'videos'],\n      allowsEditing: true,\n      aspect: [4, 3],\n      quality: 1,\n    });\n\n    console.log(result);\n\n    if (!result.canceled) {\n      setImage(result.assets[0].uri);\n    }\n  };\n\n  return (\n    <View style={styles.container}>\n      <Button title=\"Pick an image from camera roll\" onPress={pickImage} />\n      {image && <Image source={{ uri: image }} style={styles.image} />}\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  image: {\n    width: 200,\n    height: 200,\n  },\n});",
+    "permissions": {
+      "android": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "ios": [
+        "NSMicrophoneUsageDescription",
+        "NSPhotoLibraryUsageDescription",
+        "NSCameraUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-image-picker",
+              {
+                "photosPermission": "The app accesses your photos to let you share them with your friends."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "photosPermission",
+          "description": "A string to set the `NSPhotoLibraryUsageDescription` permission message."
+        },
+        {
+          "name": "cameraPermission",
+          "description": "A string to set the `NSCameraUsageDescription` permission message."
+        },
+        {
+          "name": "microphonePermission",
+          "description": "A string to set the `NSMicrophoneUsageDescription` permission message."
+        }
+      ]
+    }
+  },
+  "expo-intent-launcher": {
+    "packageName": "expo-intent-launcher",
+    "title": "IntentLauncher",
+    "description": "A library that provides an API to launch Android intents.",
+    "platforms": [
+      "android"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-intent-launcher",
+    "importStatement": "import * as IntentLauncher from 'expo-intent-launcher';",
+    "usage": "import { startActivityAsync, ActivityAction } from 'expo-intent-launcher';\n\n// Open location settings\nstartActivityAsync(ActivityAction.LOCATION_SOURCE_SETTINGS);"
+  },
+  "expo-keep-awake": {
+    "packageName": "expo-keep-awake",
+    "title": "KeepAwake",
+    "description": "A React component that prevents the screen from sleeping when rendered.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-keep-awake",
+    "importStatement": "import * as KeepAwake from 'expo-keep-awake';",
+    "usage": "import { useKeepAwake } from 'expo-keep-awake';\nimport React from 'react';\nimport { Text, View } from 'react-native';\n\nexport default function KeepAwakeExample() {\n  /* @info As long as this component is mounted, the screen will not turn off from being idle. */\n  useKeepAwake();\n  /* @end */\n  return (\n    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>\n      <Text>This screen will never sleep!</Text>\n    </View>\n  );\n}"
+  },
+  "react-native-keyboard-controller": {
+    "packageName": "react-native-keyboard-controller",
+    "title": "react-native-keyboard-controller",
+    "description": "A library that provides a Keyboard manager that works in an identical way on Android and iOS",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": "import { TextInput, View, StyleSheet } from 'react-native';\nimport { KeyboardAwareScrollView, KeyboardToolbar } from 'react-native-keyboard-controller';\n\nexport default function FormScreen() {\n  return (\n    <>\n      <KeyboardAwareScrollView bottomOffset={62} contentContainerStyle={styles.container}>\n        <View>\n          <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n          <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n        </View>\n        <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n        <View>\n          <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n          <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n          <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n        </View>\n        <TextInput placeholder=\"Type a message...\" style={styles.textInput} />\n      </KeyboardAwareScrollView>\n      <KeyboardToolbar />\n    </>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    gap: 16,\n    padding: 16,\n  },\n  listStyle: {\n    padding: 16,\n    gap: 16,\n  },\n  textInput: {\n    width: 'auto',\n    flexGrow: 1,\n    flexShrink: 1,\n    height: 45,\n    borderWidth: 1,\n    borderRadius: 8,\n    borderColor: '#d8d8d8',\n    backgroundColor: '#fff',\n    padding: 8,\n    marginBottom: 8,\n  },\n});"
+  },
+  "expo-linear-gradient": {
+    "packageName": "expo-linear-gradient",
+    "title": "LinearGradient",
+    "description": "A universal React component that renders a gradient view.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-linear-gradient",
+    "importStatement": "import { LinearGradient } from 'expo-linear-gradient';",
+    "usage": "import { StyleSheet, Text, View } from 'react-native';\nimport { LinearGradient } from 'expo-linear-gradient';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <LinearGradient\n        // Background Linear Gradient\n        colors={['rgba(0,0,0,0.8)', 'transparent']}\n        style={styles.background}\n      />\n      <LinearGradient\n        // Button Linear Gradient\n        colors={['#4c669f', '#3b5998', '#192f6a']}\n        style={styles.button}>\n        <Text style={styles.text}>Sign in with Facebook</Text>\n      </LinearGradient>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n    backgroundColor: 'orange',\n  },\n  background: {\n    position: 'absolute',\n    left: 0,\n    right: 0,\n    top: 0,\n    height: 300,\n  },\n  button: {\n    padding: 15,\n    alignItems: 'center',\n    borderRadius: 5,\n  },\n  text: {\n    backgroundColor: 'transparent',\n    fontSize: 15,\n    color: '#fff',\n  },\n});"
+  },
+  "expo-linking": {
+    "packageName": "expo-linking",
+    "title": "Linking",
+    "description": "An API that provides methods to create and open deep links universally.",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-linking",
+    "importStatement": "import * as Linking from 'expo-linking';",
+    "usage": null
+  },
+  "expo-live-photo": {
+    "packageName": "expo-live-photo",
+    "title": "LivePhoto",
+    "description": "A library that allows displaying Live Photos on iOS.",
+    "platforms": [
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-live-photo",
+    "importStatement": "import { LivePhotoView } from 'expo-live-photo';",
+    "usage": "import * as ImagePicker from 'expo-image-picker';\nimport { LivePhotoAsset, LivePhotoView, LivePhotoViewType } from 'expo-live-photo';\nimport { useRef, useState } from 'react';\nimport { View, StyleSheet, Text, Button } from 'react-native';\n\nexport default function LivePhotoScreen() {\n  const viewRef = useRef<LivePhotoViewType>(null);\n  const [livePhoto, setLivePhoto] = useState<LivePhotoAsset | null>(null);\n\n  const pickImage = async () => {\n    const result = await ImagePicker.launchImageLibraryAsync({\n      mediaTypes: ['livePhotos'],\n    });\n\n    if (!result.canceled && result.assets[0].pairedVideoAsset?.uri) {\n      setLivePhoto({\n        photoUri: result.assets[0].uri,\n        pairedVideoUri: result.assets[0].pairedVideoAsset.uri,\n      });\n    } else {\n      console.error('Failed to pick a live photo');\n    }\n  };\n\n  if (!LivePhotoView.isAvailable()) {\n    return (\n      <View style={styles.container}>\n        <Text>expo-live-photo is not available on this platform 😕</Text>\n      </View>\n    );\n  }\n\n  return (\n    <View style={styles.container}>\n      <LivePhotoView\n        ref={viewRef}\n        source={livePhoto}\n        style={[styles.livePhotoView, { display: livePhoto ? 'flex' : 'none' }]}\n        onLoadComplete={() => {\n          console.log('Live photo loaded successfully!');\n        }}\n        onLoadError={error => {\n          console.error('Failed to load the live photo: ', error.message);\n        }}\n      />\n      <View style={livePhoto ? styles.pickImageCollapsed : styles.pickImageExpanded}>\n        <Button title={livePhoto ? 'Change Image' : 'Pick an image'} onPress={pickImage} />\n      </View>\n      <Button title=\"Start Playback Hint\" onPress={() => viewRef.current?.startPlayback('hint')} />\n      <Button title=\"Start Playback\" onPress={() => viewRef.current?.startPlayback('full')} />\n      <Button title=\"Stop Playback\" onPress={() => viewRef.current?.stopPlayback()} />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    paddingVertical: 20,\n    paddingHorizontal: 40,\n  },\n  livePhotoView: {\n    alignSelf: 'stretch',\n    height: 300,\n  },\n  pickImageExpanded: {\n    alignSelf: 'stretch',\n    height: 300,\n    justifyContent: 'center',\n  },\n  pickImageCollapsed: {\n    marginVertical: 10,\n  },\n  button: {\n    marginVertical: 10,\n  },\n});"
+  },
+  "expo-local-authentication": {
+    "packageName": "expo-local-authentication",
+    "title": "LocalAuthentication",
+    "description": "A library that provides functionality for implementing the Fingerprint API (Android) or FaceID and TouchID (iOS) to authenticate the user with a face or fingerprint scan.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-local-authentication",
+    "importStatement": "import * as LocalAuthentication from 'expo-local-authentication';",
+    "usage": null,
+    "permissions": {
+      "android": [
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
+      "ios": [
+        "NSFaceIDUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-local-authentication",
+              {
+                "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "faceIDPermission",
+          "description": "A string to set the [`NSFaceIDUsageDescription`](#permission-nsfaceidusagedescription) permission message."
+        }
+      ]
+    }
+  },
+  "expo-localization": {
+    "packageName": "expo-localization",
+    "title": "Localization",
+    "description": "A library that provides an interface for native user localization information.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-localization",
+    "importStatement": "import { getLocales, getCalendars } from 'expo-localization';",
+    "usage": "import { getLocales, getCalendars } from 'expo-localization';",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            "expo-localization"
+          ]
+        }
+      }
+    }
+  },
+  "expo-location": {
+    "packageName": "expo-location",
+    "title": "Location",
+    "description": "A library that provides access to reading geolocation information, polling current location or subscribing location update events from the device.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-location",
+    "importStatement": "import * as Location from 'expo-location';",
+    "usage": "import { useState, useEffect } from 'react';\nimport { Platform, Text, View, StyleSheet } from 'react-native';\n/* @hide */\nimport * as Device from 'expo-device';\n/* @end */\nimport * as Location from 'expo-location';\n\nexport default function App() {\n  const [location, setLocation] = useState<Location.LocationObject | null>(null);\n  const [errorMsg, setErrorMsg] = useState<string | null>(null);\n\n  useEffect(() => {\n    async function getCurrentLocation() {\n      /* @hide */\n      if (Platform.OS === 'android' && !Device.isDevice) {\n        setErrorMsg(\n          'Oops, this will not work on Snack in an Android Emulator. Try it on your device!'\n        );\n        return;\n      }\n      /* @end */\n      let { status } = await Location.requestForegroundPermissionsAsync();\n      if (status !== 'granted') {\n        setErrorMsg('Permission to access location was denied');\n        return;\n      }\n\n      let location = await Location.getCurrentPositionAsync({});\n      setLocation(location);\n    }\n\n    getCurrentLocation();\n  }, []);\n\n  let text = 'Waiting...';\n  if (errorMsg) {\n    text = errorMsg;\n  } else if (location) {\n    text = JSON.stringify(location);\n  }\n\n  return (\n    <View style={styles.container}>\n      <Text style={styles.paragraph}>{text}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n    padding: 20,\n  },\n  paragraph: {\n    fontSize: 18,\n    textAlign: 'center',\n  },\n});",
+    "permissions": {
+      "android": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "ios": [
+        "NSLocationAlwaysAndWhenInUseUsageDescription",
+        "NSLocationAlwaysUsageDescription",
+        "NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-location",
+              {
+                "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "locationAlwaysAndWhenInUsePermission",
+          "description": "A string to set the [`NSLocationAlwaysAndWhenInUseUsageDescription`](#permission-nslocationalwaysandwheninuseusagedescription) permission message."
+        },
+        {
+          "name": "locationAlwaysPermission",
+          "description": "A string to set the [`NSLocationAlwaysUsageDescription`](#permission-nslocationalwaysusagedescription) permission message."
+        },
+        {
+          "name": "locationWhenInUsePermission",
+          "description": "A string to set the [`NSLocationWhenInUseUsageDescription`](#permission-nslocationwheninuseusagedescription) permission message."
+        },
+        {
+          "name": "isIosBackgroundLocationEnabled",
+          "description": "A boolean to enable `location` in the `UIBackgroundModes` in **Info.plist**."
+        },
+        {
+          "name": "isAndroidBackgroundLocationEnabled",
+          "description": "A boolean to enable the [`ACCESS_BACKGROUND_LOCATION`](#permission-access_background_location) permission."
+        },
+        {
+          "name": "isAndroidForegroundServiceEnabled",
+          "description": "A boolean to enable the [`FOREGROUND_SERVICE`](#permission-foreground_service) permission and [`FOREGROUND_SERVICE_LOCATION`](#permission-foreground_service_location). Defaults to `true` if `isAndroid"
+        }
+      ]
+    }
+  },
+  "expo-mail-composer": {
+    "packageName": "expo-mail-composer",
+    "title": "MailComposer",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios*",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-mail-composer",
+    "importStatement": "import * as MailComposer from 'expo-mail-composer';",
+    "usage": null
+  },
+  "expo-manifests": {
+    "packageName": "expo-manifests",
+    "title": "Manifests",
+    "description": "A library that provides types for Expo Manifests.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-manifests",
+    "importStatement": "import * as Manifests from 'expo-manifests';",
+    "usage": null
+  },
+  "react-native-maps": {
+    "packageName": "react-native-maps",
+    "title": "react-native-maps",
+    "description": "A library that provides a Map component that uses Google Maps on Android and Apple Maps or Google Maps on iOS.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-maps/react-native-maps",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": "import React from 'react';\nimport MapView from 'react-native-maps';\nimport { StyleSheet, View } from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={styles.container}>\n      <MapView style={styles.map} />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n  },\n  map: {\n    width: '100%',\n    height: '100%',\n  },\n});"
+  },
+  "expo-maps": {
+    "packageName": "expo-maps",
+    "title": "Maps",
+    "description": "A library that provides access to Google Maps on Android and Apple Maps on iOS.",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-maps",
+    "importStatement": "import { AppleMaps, GoogleMaps } from 'expo-maps';",
+    "usage": "import { AppleMaps, GoogleMaps } from 'expo-maps';\nimport { Platform, Text } from 'react-native';\n\nexport default function App() {\n  if (Platform.OS === 'ios') {\n    return <AppleMaps.View style={{ flex: 1 }} />;\n  } else if (Platform.OS === 'android') {\n    return <GoogleMaps.View style={{ flex: 1 }} />;\n  } else {\n    return <Text>Maps are only available on Android and iOS</Text>;\n  }\n}",
+    "permissions": {
+      "android": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "ios": [
+        "NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-maps",
+              {
+                "requestLocationPermission": true,
+                "locationPermission": "Allow $(PRODUCT_NAME) to use your location"
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "requestLocationPermission",
+          "description": "A boolean to add permissions to **AndroidManifest.xml** and **Info.plist**."
+        },
+        {
+          "name": "locationPermission",
+          "description": "A string to set the [`NSLocationWhenInUseUsageDescription`](#permission-nslocationwheninuseusagedescription) permission message."
+        }
+      ]
+    }
+  },
+  "@react-native-masked-view/masked-view": {
+    "packageName": "@react-native-masked-view/masked-view",
+    "title": "@react-native-masked-view/masked-view",
+    "description": "A library that provides a masked view.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-masked-view/masked-view",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-media-library": {
+    "packageName": "expo-media-library",
+    "title": "MediaLibrary",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-media-library",
+    "importStatement": "import * as MediaLibrary from 'expo-media-library';",
+    "usage": "import { useState, useEffect } from 'react';\nimport { Button, Text, ScrollView, StyleSheet, Image, View, Platform } from 'react-native';\nimport * as MediaLibrary from 'expo-media-library';\n\nexport default function App() {\n  const [albums, setAlbums] = useState(null);\n  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();\n\n  async function getAlbums() {\n    if (permissionResponse.status !== 'granted') {\n      await requestPermission();\n    }\n    const fetchedAlbums = await MediaLibrary.getAlbumsAsync({\n      includeSmartAlbums: true,\n    });\n    setAlbums(fetchedAlbums);\n  }\n\n  return (\n    <View style={styles.container}>\n      <Button onPress={getAlbums} title=\"Get albums\" />\n      <ScrollView>\n        {albums && albums.map((album) => <AlbumEntry album={album} />)}\n      </ScrollView>\n    </View>\n  );\n}\n\nfunction AlbumEntry({ album }) {\n  const [assets, setAssets] = useState([]);\n\n  useEffect(() => {\n    async function getAlbumAssets() {\n      const albumAssets = await MediaLibrary.getAssetsAsync({ album });\n      setAssets(albumAssets.assets);\n    }\n    getAlbumAssets();\n  }, [album]);\n\n  return (\n    <View key={album.id} style={styles.albumContainer}>\n      <Text>\n        {album.title} - {album.assetCount ?? 'no'} assets\n      </Text>\n      <View style={styles.albumAssetsContainer}>\n        {assets && assets.map((asset) => (\n          <Image source={{ uri: asset.uri }} width={50} height={50} />\n        ))}\n      </View>\n    </View>\n  );\n}\n\n/* @hide const styles = StyleSheet.create({ ... }); */\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    gap: 8,\n    justifyContent: 'center',\n  },\n  albumContainer: {\n    paddingHorizontal: 20,\n    marginBottom: 12,\n    gap: 4,\n  },\n  albumAssetsContainer: {\n    flexDirection: 'row',\n    flexWrap: 'wrap',\n  },\n});\n/* @end */",
+    "permissions": {
+      "android": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO",
+        "READ_MEDIA_AUDIO",
+        "READ_MEDIA_VISUAL_USER_SELECTED"
+      ],
+      "ios": [
+        "NSPhotoLibraryUsageDescription",
+        "NSPhotoLibraryAddUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-media-library",
+              {
+                "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+                "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
+                "isAccessMediaLocationEnabled": true,
+                "granularPermissions": [
+                  "audio",
+                  "photo"
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "photosPermission",
+          "description": "Sets the iOS `NSPhotoLibraryUsageDescription` permission message in **Info.plist**."
+        },
+        {
+          "name": "savePhotosPermission",
+          "description": "Sets the iOS `NSPhotoLibraryAddUsageDescription` permission message in **Info.plist**."
+        },
+        {
+          "name": "preventAutomaticLimitedAccessAlert",
+          "description": "Prevents the automatic limited access alert from being shown when the user has limited access to the photo library. Useful for apps that want to access only the limited photo library without having iO"
+        },
+        {
+          "name": "isAccessMediaLocationEnabled",
+          "description": "Sets whether or not to request the `ACCESS_MEDIA_LOCATION` permission on Android."
+        },
+        {
+          "name": "granularPermissions",
+          "description": "Sets which [`GranularPermission`](#granularpermission) values to include, determining which media permissions (`READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO`) will be added to the Android"
+        }
+      ]
+    }
+  },
+  "expo-mesh-gradient": {
+    "packageName": "expo-mesh-gradient",
+    "title": "MeshGradient",
+    "description": "A module that exposes MeshGradient view from SwiftUI to React Native.",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-mesh-gradient",
+    "importStatement": "import { MeshGradientView } from 'expo-mesh-gradient';",
+    "usage": null
+  },
+  "expo-navigation-bar": {
+    "packageName": "expo-navigation-bar",
+    "title": "NavigationBar",
+    "description": "A library that provides access to various interactions with the native navigation bar on Android.",
+    "platforms": [
+      "android"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-navigation-bar",
+    "importStatement": "import * as NavigationBar from 'expo-navigation-bar';",
+    "usage": null,
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-navigation-bar",
+              {
+                "backgroundColor": "#0f172a",
+                "barStyle": "light",
+                "borderColor": "#1f2937",
+                "visibility": "visible",
+                "behavior": "inset-swipe",
+                "position": "relative"
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "backgroundColor",
+          "description": "Sets the navigation bar background color. Accepts color string supported by React Native. For example, `\"#0f172a\"`."
+        },
+        {
+          "name": "barStyle",
+          "description": "Controls whether Android renders light or dark navigation bar buttons. Accepts `light` and `dark` as values."
+        },
+        {
+          "name": "borderColor",
+          "description": "Sets the divider color above the navigation bar."
+        },
+        {
+          "name": "visibility",
+          "description": "Determines whether the navigation bar starts visible or hidden. Accepts `visible` to show the bar immediately and `hidden` to hide it until the user reveals it with a system gesture."
+        },
+        {
+          "name": "behavior",
+          "description": "Controls how hidden system bars behave when revealed. Accepts `overlay-swipe`, `inset-swipe`, or `inset-touch` as values."
+        },
+        {
+          "name": "position",
+          "description": "Sets whether your layout is inset for the navigation bar. Accepts `relative` to keep the navigation bar outside the content and `absolute` to draw the content edge-to-edge under the bar."
+        },
+        {
+          "name": "legacyVisible",
+          "description": "Legacy equivalent of `androidNavigationBar.visible`. Accepts `leanback`, `immersive`, or `sticky-immersive` as values."
+        }
+      ]
+    }
+  },
+  "@react-native-community/netinfo": {
+    "packageName": "@react-native-community/netinfo",
+    "title": "@react-native-community/netinfo",
+    "description": "A cross-platform API that provides access to network information.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-community/react-native-netinfo",
+    "importStatement": "import NetInfo from '@react-native-community/netinfo';",
+    "usage": null
+  },
+  "expo-network": {
+    "packageName": "expo-network",
+    "title": "Network",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-network",
+    "importStatement": "import * as Network from 'expo-network';",
+    "usage": null
+  },
+  "expo-notifications": {
+    "packageName": "expo-notifications",
+    "title": "Notifications",
+    "description": "A library that provides an API to fetch push notification tokens and to present, schedule, receive and respond to notifications.",
+    "platforms": [
+      "android*",
+      "ios*"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-notifications",
+    "importStatement": "import * as Notifications from 'expo-notifications';",
+    "usage": "import { useState, useEffect, useRef } from 'react';\nimport { Text, View, Button, Platform } from 'react-native';\nimport * as Device from 'expo-device';\nimport * as Notifications from 'expo-notifications';\nimport Constants from 'expo-constants';\n\nNotifications.setNotificationHandler({\n  handleNotification: async () => ({\n    shouldPlaySound: false,\n    shouldSetBadge: false,\n    shouldShowBanner: true,\n    shouldShowList: true,\n  }),\n});\n\nexport default function App() {\n  const [expoPushToken, setExpoPushToken] = useState('');\n  const [channels, setChannels] = useState<Notifications.NotificationChannel[]>([]);\n  const [notification, setNotification] = useState<Notifications.Notification | undefined>(\n    undefined\n  );\n\n  useEffect(() => {\n    registerForPushNotificationsAsync().then(token => token && setExpoPushToken(token));\n\n    if (Platform.OS === 'android') {\n      Notifications.getNotificationChannelsAsync().then(value => setChannels(value ?? []));\n    }\n    const notificationListener = Notifications.addNotificationReceivedListener(notification => {\n      setNotification(notification);\n    });\n\n    const responseListener = Notifications.addNotificationResponseReceivedListener(response => {\n      console.log(response);\n    });\n\n    return () => {\n      notificationListener.remove();\n      responseListener.remove();\n    };\n  }, []);\n\n  return (\n    <View\n      style={{\n        flex: 1,\n        alignItems: 'center',\n        justifyContent: 'space-around',\n      }}>\n      <Text>Your expo push token: {expoPushToken}</Text>\n      <Text>{`Channels: ${JSON.stringify(\n        channels.map(c => c.id),\n        null,\n        2\n      )}`}</Text>\n      <View style={{ alignItems: 'center', justifyContent: 'center' }}>\n        <Text>Title: {notification && notification.request.content.title} </Text>\n        <Text>Body: {notification && notification.request.content.body}</Text>\n        <Text>Data: {notification && JSON.stringify(notification.request.content.data)}</Text>\n      </View>\n      <Button\n        title=\"Press to schedule a notification\"\n        onPress={async () => {\n          await schedulePushNotification();\n        }}\n      />\n    </View>\n  );\n}\n\nasync function schedulePushNotification() {\n  await Notifications.scheduleNotificationAsync({\n    content: {\n      title: \"You've got mail! 📬\",\n      body: 'Here is the notification body',\n      data: { data: 'goes here', test: { test1: 'more data' } },\n    },\n    trigger: {\n      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,\n      seconds: 2,\n    },\n  });\n}\n\nasync function registerForPushNotificationsAsync() {\n  let token;\n\n  if (Platform.OS === 'android') {\n    await Notifications.setNotificationChannelAsync('myNotificationChannel', {\n      name: 'A channel is needed for the permissions prompt to appear',\n      importance: Notifications.AndroidImportance.MAX,\n      vibrationPattern: [0, 250, 250, 250],\n      lightColor: '#FF231F7C',\n    });\n  }\n\n  if (Device.isDevice) {\n    const { status: existingStatus } = await Notifications.getPermissionsAsync();\n    let finalStatus = existingStatus;\n    if (existingStatus !== 'granted') {",
+    "permissions": {
+      "android": [
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM"
+      ]
+    },
+    "configPlugin": {
+      "properties": [
+        {
+          "name": "icon",
+          "description": "Local path to an image to use as the icon for push notifications. 96x96 all-white png with transparency."
+        },
+        {
+          "name": "color",
+          "description": "Tint color for the push notification image when it appears in the notification tray."
+        },
+        {
+          "name": "defaultChannel",
+          "description": "Default channel for FCMv1 notifications."
+        },
+        {
+          "name": "sounds",
+          "description": "Array of local paths to sound files (.wav recommended) that can be used as custom notification sounds. Sound will not be played when focus mode does not permit it or silent mode is on."
+        },
+        {
+          "name": "enableBackgroundRemoteNotifications",
+          "description": "Whether to enable background remote notifications, as described in [Apple documentation](https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app). This updat"
+        }
+      ]
+    }
+  },
+  "@react-native-picker/picker": {
+    "packageName": "@react-native-picker/picker",
+    "title": "@react-native-picker/picker",
+    "description": "A cross-platform component that provides access to the system UI for picking between several options.",
+    "platforms": [
+      "android",
+      "ios",
+      "macos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-picker/picker",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-print": {
+    "packageName": "expo-print",
+    "title": "Print",
+    "description": "A library that provides printing functionality for Android and iOS (AirPrint).",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-print",
+    "importStatement": "import * as Print from 'expo-print';",
+    "usage": "import { useState } from 'react';\nimport { View, StyleSheet, Button, Platform, Text } from 'react-native';\nimport * as Print from 'expo-print';\nimport { shareAsync } from 'expo-sharing';\n\nconst html = `\n<html>\n  <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no\" />\n  </head>\n  <body style=\"text-align: center;\">\n    <h1 style=\"font-size: 50px; font-family: Helvetica Neue; font-weight: normal;\">\n      Hello Expo!\n    </h1>\n    <img\n      src=\"https://d30j33t1r58ioz.cloudfront.net/static/guides/sdk.png\"\n      style=\"width: 90vw;\" />\n  </body>\n</html>\n`;\n\nexport default function App() {\n  const [selectedPrinter, setSelectedPrinter] = useState();\n\n  const print = async () => {\n    // On iOS/android prints the given html. On web prints the HTML from the current page.\n    /* @info */ await Print.printAsync({\n      html,\n      printerUrl: selectedPrinter?.url, // iOS only\n    }); /* @end */\n  };\n\n  const printToFile = async () => {\n    // On iOS/android prints the given html. On web prints the HTML from the current page.\n    /* @info */ const { uri } = await Print.printToFileAsync({ html }); /* @end */\n    console.log('File has been saved to:', uri);\n    await shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });\n  };\n\n  const selectPrinter = async () => {\n    /* @info */ const printer = await Print.selectPrinterAsync(); // iOS only\n    /* @end */\n    setSelectedPrinter(printer);\n  };\n\n  return (\n    <View style={styles.container}>\n      <Button title=\"Print\" onPress={print} />\n      <View style={styles.spacer} />\n      <Button title=\"Print to PDF file\" onPress={printToFile} />\n      {Platform.OS === 'ios' && (\n        <>\n          <View style={styles.spacer} />\n          <Button title=\"Select printer\" onPress={selectPrinter} />\n          <View style={styles.spacer} />\n          {selectedPrinter ? (\n            <Text style={styles.printer}>{`Selected printer: ${selectedPrinter.name}`}</Text>\n          ) : undefined}\n        </>\n      )}\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    backgroundColor: '#ecf0f1',\n    flexDirection: 'column',\n    padding: 8,\n  },\n  spacer: {\n    height: 8,\n  },\n  printer: {\n    textAlign: 'center',\n  },\n});"
+  },
+  "react-native-reanimated": {
+    "packageName": "react-native-reanimated",
+    "title": "react-native-reanimated",
+    "description": "A library that provides an API that greatly simplifies the process of creating smooth, powerful, and maintainable animations.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/software-mansion/react-native-reanimated",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": "import Animated, {\n  useSharedValue,\n  withTiming,\n  useAnimatedStyle,\n  Easing,\n} from 'react-native-reanimated';\nimport { View, Button, StyleSheet } from 'react-native';\n\nexport default function AnimatedStyleUpdateExample() {\n  const randomWidth = useSharedValue(10);\n\n  const config = {\n    duration: 500,\n    easing: Easing.bezier(0.5, 0.01, 0, 1),\n  };\n\n  const style = useAnimatedStyle(() => {\n    return {\n      width: withTiming(randomWidth.value, config),\n    };\n  });\n\n  return (\n    <View style={styles.container}>\n      <Animated.View style={[styles.box, style]} />\n      <Button\n        title=\"toggle\"\n        onPress={() => {\n          randomWidth.value = Math.random() * 350;\n        }}\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n  box: {\n    width: 100,\n    height: 80,\n    backgroundColor: 'black',\n    margin: 30,\n  },\n});"
+  },
+  "expo-router": {
+    "packageName": "expo-router",
+    "title": "Router",
+    "description": "A file-based routing library for React Native and web applications.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-router",
+    "importStatement": "import { Stack, Tabs, Link } from 'expo-router';",
+    "usage": "import { Stack, Tabs, Link } from 'expo-router';",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            "expo-router"
+          ]
+        }
+      }
+    }
+  },
+  "react-native-safe-area-context": {
+    "packageName": "react-native-safe-area-context",
+    "title": "react-native-safe-area-context",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/AppAndFlow/react-native-safe-area-context",
+    "importStatement": "import {",
+    "usage": null
+  },
+  "expo-screen-capture": {
+    "packageName": "expo-screen-capture",
+    "title": "ScreenCapture",
+    "description": "A library that allows you to protect screens in your app from being captured or recorded.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-screen-capture",
+    "importStatement": "import * as ScreenCapture from 'expo-screen-capture';",
+    "usage": "import { usePreventScreenCapture } from 'expo-screen-capture';\nimport { Text, View } from 'react-native';\n\nexport default function ScreenCaptureExample() {\n  usePreventScreenCapture();\n\n  return (\n    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>\n      <Text>As long as this component is mounted, this screen is unrecordable!</Text>\n    </View>\n  );\n}"
+  },
+  "expo-screen-orientation": {
+    "packageName": "expo-screen-orientation",
+    "title": "ScreenOrientation",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-screen-orientation",
+    "importStatement": "import * as ScreenOrientation from 'expo-screen-orientation';",
+    "usage": null,
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "ios": {
+            "requireFullScreen": true
+          },
+          "plugins": [
+            [
+              "expo-screen-orientation",
+              {
+                "initialOrientation": "DEFAULT"
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "initialOrientation",
+          "description": "Sets the iOS initial screen orientation. Possible values: `DEFAULT`, `ALL`, `PORTRAIT`, `PORTRAIT_UP`, `PORTRAIT_DOWN`, `LANDSCAPE`, `LANDSCAPE_LEFT`, `LANDSCAPE_RIGHT`"
+        }
+      ]
+    }
+  },
+  "react-native-screens": {
+    "packageName": "react-native-screens",
+    "title": "react-native-screens",
+    "description": "A library that provides native primitives to represent screens for better operating system behavior and screen optimizations.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/software-mansion/react-native-screens",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-secure-store": {
+    "packageName": "expo-secure-store",
+    "title": "SecureStore",
+    "description": "A library that provides a way to encrypt and securely store key-value pairs locally on the device.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-secure-store",
+    "importStatement": "import * as SecureStore from 'expo-secure-store';",
+    "usage": "import { useState } from 'react';\nimport { Text, View, StyleSheet, TextInput, Button } from 'react-native';\nimport * as SecureStore from 'expo-secure-store';\n\nasync function save(key, value) {\n  await SecureStore.setItemAsync(key, value);\n}\n\nasync function getValueFor(key) {\n  let result = await SecureStore.getItemAsync(key);\n  if (result) {\n    alert(\"🔐 Here's your value 🔐 \\n\" + result);\n  } else {\n    alert('No values stored under that key.');\n  }\n}\n\nexport default function App() {\n  const [key, onChangeKey] = useState('Your key here');\n  const [value, onChangeValue] = useState('Your value here');\n\n  return (\n    <View style={styles.container}>\n      <Text style={styles.paragraph}>Save an item, and grab it later!</Text>\n      {/* @hide Add some TextInput components... */}\n\n      <TextInput\n        style={styles.textInput}\n        clearTextOnFocus\n        onChangeText={text => onChangeKey(text)}\n        value={key}\n      />\n      <TextInput\n        style={styles.textInput}\n        clearTextOnFocus\n        onChangeText={text => onChangeValue(text)}\n        value={value}\n      />\n      {/* @end */}\n      <Button\n        title=\"Save this key/value pair\"\n        onPress={() => {\n          save(key, value);\n          onChangeKey('Your key here');\n          onChangeValue('Your value here');\n        }}\n      />\n      <Text style={styles.paragraph}>🔐 Enter your key 🔐</Text>\n      <TextInput\n        style={styles.textInput}\n        onSubmitEditing={event => {\n          getValueFor(event.nativeEvent.text);\n        }}\n        placeholder=\"Enter the key for the value you want to get\"\n      />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    paddingTop: 10,\n    backgroundColor: '#ecf0f1',\n    padding: 8,\n  },\n  paragraph: {\n    marginTop: 34,\n    margin: 24,\n    fontSize: 18,\n    fontWeight: 'bold',\n    textAlign: 'center',\n  },\n  textInput: {\n    height: 35,\n    borderColor: 'gray',\n    borderWidth: 0.5,\n    padding: 4,\n  },\n});",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-secure-store",
+              {
+                "configureAndroidBackup": true,
+                "faceIDPermission": "Allow $(PRODUCT_NAME) to access your Face ID biometric data."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "configureAndroidBackup",
+          "description": "A boolean indicating whether to configure automatic Android backup to work correctly with `expo-secure-store`. [Learn more](#android-auto-backup)."
+        },
+        {
+          "name": "faceIDPermission",
+          "description": "A string to set the [`NSFaceIDUsageDescription`](#ios) permission message."
+        }
+      ]
+    }
+  },
+  "@react-native-segmented-control/segmented-control": {
+    "packageName": "@react-native-segmented-control/segmented-control",
+    "title": "@react-native-segmented-control/segmented-control",
+    "description": "A React Native library that provides a component to render UISegmentedControl from iOS.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-community/segmented-control",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-server": {
+    "packageName": "expo-server",
+    "title": "Server",
+    "description": "Server-side API and runtime for Expo Router projects.",
+    "platforms": [
+      "server"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/main/packages/expo-server",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": "import { origin, environment } from 'expo-server';\n\nexport async function GET() {\n  return Response.json({\n    isProduction: environment() == null,\n    isStaging: environment() === 'staging',\n    origin: origin(),\n  });\n}"
+  },
+  "expo-sharing": {
+    "packageName": "expo-sharing",
+    "title": "Sharing",
+    "description": "A library that provides implementing sharing files.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-sharing",
+    "importStatement": "import * as Sharing from 'expo-sharing';",
+    "usage": null
+  },
+  "@shopify/react-native-skia": {
+    "packageName": "@shopify/react-native-skia",
+    "title": "@shopify/react-native-skia",
+    "description": "A React Native library for creating graphics using Skia.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/shopify/react-native-skia",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "@react-native-community/slider": {
+    "packageName": "@react-native-community/slider",
+    "title": "@react-native-community/slider",
+    "description": "A React Native component library that provides access to the system UI for a slider control.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/callstack/react-native-slider",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-sms": {
+    "packageName": "expo-sms",
+    "title": "SMS",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-sms",
+    "importStatement": "import * as SMS from 'expo-sms';",
+    "usage": null
+  },
+  "expo-speech": {
+    "packageName": "expo-speech",
+    "title": "Speech",
+    "description": "A library that provides access to text-to-speech functionality.",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-speech",
+    "importStatement": "import * as Speech from 'expo-speech';",
+    "usage": "import { View, StyleSheet, Button } from 'react-native';\nimport * as Speech from 'expo-speech';\n\nexport default function App() {\n  const speak = () => {\n    const thingToSay = '1';\n    Speech.speak(thingToSay);\n  };\n\n  return (\n    <View style={styles.container}>\n      <Button title=\"Press to hear some words\" onPress={speak} />\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    backgroundColor: '#ecf0f1',\n    padding: 8,\n  },\n});"
+  },
+  "expo-splash-screen": {
+    "packageName": "expo-splash-screen",
+    "title": "SplashScreen",
+    "description": "A library that provides access to controlling the visibility behavior of native splash screen.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-splash-screen",
+    "importStatement": "import * as SplashScreen from 'expo-splash-screen';",
+    "usage": "SplashScreen.setOptions({\n  duration: 1000,\n  fade: true,\n});",
+    "configPlugin": {
+      "example": "{\n  \"expo\": {\n    \"plugins\": [\n      [\n        \"expo-splash-screen\",\n        {\n          \"backgroundColor\": \"#232323\",\n          \"image\": \"./assets/splash-icon.png\",\n          \"dark\": {\n            \"image\": \"./assets/splash-icon-dark.png\",\n            \"backgroundColor\": \"#000000\"\n          },\n          \"imageWidth\": 200\n        }\n      ]\n    ],\n  }\n}",
+      "properties": [
+        {
+          "name": "backgroundColor",
+          "description": "A hex color string representing the background color of the splash screen."
+        },
+        {
+          "name": "image",
+          "description": "The path to the image file that will be displayed on the splash screen. This should be your app icon or logo."
+        },
+        {
+          "name": "enableFullScreenImage_legacy",
+          "description": "Enabling this property allows using a full screen image as the splashscreen. This is to help with the transition from the legacy splash screen configuration and will be removed in the future."
+        },
+        {
+          "name": "dark",
+          "description": "An object containing properties for configuring the splash screen when the device is in dark mode."
+        },
+        {
+          "name": "imageWidth",
+          "description": "The width to make the image."
+        },
+        {
+          "name": "android",
+          "description": "An object containing properties for configuring the splash screen on Android."
+        },
+        {
+          "name": "ios",
+          "description": "An object containing properties for configuring the splash screen on iOS."
+        },
+        {
+          "name": "resizeMode",
+          "description": "Determines how the image is scaled to fit the container defined by `imageWidth`. Possible values: `contain`, `cover`, or `native`."
+        }
+      ]
+    }
+  },
+  "expo-sqlite": {
+    "packageName": "expo-sqlite",
+    "title": "SQLite",
+    "description": "A library that provides access to a database that can be queried through a SQLite API.",
+    "platforms": [
+      "android",
+      "ios",
+      "macos",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-sqlite",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": "Promise.all([\n  // 1. A new transaction begins\n  db.withTransactionAsync(async () => {\n    // 2. The value \"first\" is inserted into the test table and we wait 2\n    //    seconds\n    await db.execAsync('INSERT INTO test (data) VALUES (\"first\")');\n    await sleep(2000);\n\n    // 4. Two seconds in, we read the latest data from the table\n    const row = await db.getFirstAsync<{ data: string }>('SELECT data FROM test');\n\n    // ❌ The data in the table will be \"second\" and this expectation will fail.\n    //    Additionally, this expectation will throw an error and roll back the\n    //    transaction, including the `UPDATE` query below since it ran within\n    //    the transaction.\n    expect(row.data).toBe('first');\n  }),\n  // 3. One second in, the data in the test table is updated to be \"second\".\n  //    This `UPDATE` query runs in the transaction even though its code is\n  //    outside of it because the transaction happens to be active at the time\n  //    this query runs.\n  sleep(1000).then(async () => db.execAsync('UPDATE test SET data = \"second\"')),\n]);",
+    "configPlugin": {
+      "example": "{\n  \"expo\": {\n    \"plugins\": [\n      [\n        \"expo-sqlite\",\n        {\n          \"enableFTS\": true,\n          \"useSQLCipher\": true,\n          \"android\": {\n            // Override the shared configuration for Android\n            \"enableFTS\": false,\n            \"useSQLCipher\": false\n          },\n          \"ios\": {\n            // You can also override the shared configurations for iOS\n            \"customBuildFlags\": [\"-DSQLITE_ENABLE_DBSTAT_VTAB=1 -DSQLITE_ENABLE_SNAPSHOT=1\"]\n          }\n        }\n      ]\n    ]\n  }\n}",
+      "properties": [
+        {
+          "name": "customBuildFlags",
+          "description": "Custom build flags to be passed to the SQLite build process."
+        },
+        {
+          "name": "enableFTS",
+          "description": "Whether to enable the [FTS3, FTS4](https://www.sqlite.org/fts3.html) and [FTS5](https://www.sqlite.org/fts5.html) extensions."
+        },
+        {
+          "name": "useSQLCipher",
+          "description": "Use the [SQLCipher](https://www.zetetic.net/sqlcipher/) implementations rather than the default SQLite."
+        },
+        {
+          "name": "withSQLiteVecExtension",
+          "description": "Include the [sqlite-vec](https://github.com/asg017/sqlite-vec) extension to [`bundledExtensions`](#sqlitebundledextensions)."
+        }
+      ]
+    }
+  },
+  "expo-status-bar": {
+    "packageName": "expo-status-bar",
+    "title": "StatusBar",
+    "description": "A library that provides the same interface as the React Native StatusBar API, but with slightly different defaults to work great in Expo environments.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-status-bar",
+    "importStatement": "import { StatusBar } from 'expo-status-bar';",
+    "usage": "import { StatusBar } from 'expo-status-bar';"
+  },
+  "expo-store-review": {
+    "packageName": "expo-store-review",
+    "title": "StoreReview",
+    "description": "A library that provides access to native APIs for in-app reviews.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-store-review",
+    "importStatement": "import * as StoreReview from 'expo-store-review';",
+    "usage": "import * as StoreReview from 'expo-store-review';"
+  },
+  "@stripe/stripe-react-native": {
+    "packageName": "@stripe/stripe-react-native",
+    "title": "@stripe/stripe-react-native",
+    "description": "A library that provides access to native APIs for integrating Stripe payments.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/stripe/stripe-react-native",
+    "importStatement": "import { APIInstallSection } from '~/components/plugins/InstallSection'",
+    "usage": "import * as Linking from 'expo-linking';\nimport Constants from 'expo-constants';\n\nurlScheme:\n  Constants.appOwnership === 'expo'\n    ? Linking.createURL('/--/')\n    : Linking.createURL(''),"
+  },
+  "react-native-svg": {
+    "packageName": "react-native-svg",
+    "title": "react-native-svg",
+    "description": "A library that allows using SVGs in your app.",
+    "platforms": [
+      "android",
+      "ios",
+      "macos",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-community/react-native-svg",
+    "importStatement": "import * as Svg from 'react-native-svg';",
+    "usage": null
+  },
+  "expo-symbols": {
+    "packageName": "expo-symbols",
+    "title": "Symbols",
+    "description": "A library that allows access to native symbols.",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-symbols",
+    "importStatement": "import { SymbolView } from 'expo-symbols';",
+    "usage": "import { SymbolView } from 'expo-symbols';"
+  },
+  "expo-system-ui": {
+    "packageName": "expo-system-ui",
+    "title": "SystemUI",
+    "description": "A library that allows interacting with system UI elements.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-system-ui",
+    "importStatement": "import * as SystemUI from 'expo-system-ui';",
+    "usage": null,
+    "configPlugin": {
+      "example": "{\n  \"expo\": {\n    \"backgroundColor\": \"#ffffff\",\n    \"userInterfaceStyle\": \"light\",\n    \"ios\": {\n      \"backgroundColor\": \"#ffffff\",\n    }\n    \"android\": {\n      \"userInterfaceStyle\": \"light\"\n    },\n    \"plugins\": [\"expo-system-ui\"],\n  }\n}"
+    }
+  },
+  "expo-task-manager": {
+    "packageName": "expo-task-manager",
+    "title": "TaskManager",
+    "description": "A library that provides support for tasks that can run in the background.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-task-manager",
+    "importStatement": "import * as TaskManager from 'expo-task-manager';",
+    "usage": null
+  },
+  "expo-tracking-transparency": {
+    "packageName": "expo-tracking-transparency",
+    "title": "TrackingTransparency",
+    "description": "A library for tracking app users and managing tracking permissions.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-tracking-transparency",
+    "importStatement": "import * as ExpoTrackingTransparency from 'expo-tracking-transparency';",
+    "usage": "import { useEffect } from 'react';\nimport { Text, StyleSheet, View } from 'react-native';\nimport { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';\n\nexport default function App() {\n  useEffect(() => {\n    (async () => {\n      const { status } = await requestTrackingPermissionsAsync();\n      if (status === 'granted') {\n        console.log('Yay! I have user permission to track data');\n      }\n    })();\n  }, []);\n\n  return (\n    <View style={styles.container}>\n      <Text>Tracking Transparency Module Example</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n  },\n});",
+    "permissions": {
+      "ios": [
+        "NSUserTrackingUsageDescription"
+      ]
+    },
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-tracking-transparency",
+              {
+                "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
+              }
+            ]
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "userTrackingPermission",
+          "description": "Sets the iOS `NSUserTrackingUsageDescription` permission message in **Info.plist**."
+        }
+      ]
+    }
+  },
+  "@expo/ui": {
+    "packageName": "@expo/ui",
+    "title": "SwiftUI",
+    "description": "SwiftUI components for building native iOS interfaces with @expo/ui.",
+    "platforms": [
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/main/packages/expo-ui",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": "import { Host, Button } from '@expo/ui/swift-ui';\n\nexport function SaveButton() {\n  return (\n    <Host style={{ flex: 1 }}>\n      <Button variant=\"default\">Save changes</Button>\n    </Host>\n  );\n}"
+  },
+  "expo-updates": {
+    "packageName": "expo-updates",
+    "title": "Updates",
+    "description": "A library that enables your app to manage remote updates to your application code.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-updates",
+    "importStatement": "import * as Updates from 'expo-updates';",
+    "usage": "import * as Updates from 'expo-updates';"
+  },
+  "expo-video-thumbnails": {
+    "packageName": "expo-video-thumbnails",
+    "title": "VideoThumbnails",
+    "description": "A library that allows you to generate an image to serve as a thumbnail from a video file.",
+    "platforms": [
+      "android",
+      "ios",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-video-thumbnails",
+    "importStatement": "import * as VideoThumbnails from 'expo-video-thumbnails';",
+    "usage": "import { useState } from 'react';\nimport { StyleSheet, Button, View, Image, Text } from 'react-native';\nimport * as VideoThumbnails from 'expo-video-thumbnails';\n\nexport default function App() {\n  const [image, setImage] = useState(null);\n\n  const generateThumbnail = async () => {\n    try {\n      const { uri } = await VideoThumbnails.getThumbnailAsync(\n        'https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4',\n        {\n          time: 15000,\n        }\n      );\n      setImage(uri);\n    } catch (e) {\n      console.warn(e);\n    }\n  };\n\n  return (\n    <View style={styles.container}>\n      <Button onPress={generateThumbnail} title=\"Generate thumbnail\" />\n      {image && <Image source={{ uri: image }} style={styles.image} />}\n      <Text>{image}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n    backgroundColor: '#F5FCFF',\n  },\n  image: {\n    width: 200,\n    height: 200,\n  },\n});"
+  },
+  "expo-video": {
+    "packageName": "expo-video",
+    "title": "Video (expo-video)",
+    "description": "A library that provides an API to implement video playback in apps.",
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "tvos"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-video",
+    "importStatement": "import { VideoView, useVideoPlayer } from 'expo-video';",
+    "usage": "import { useEvent } from 'expo';\nimport { useVideoPlayer, VideoView } from 'expo-video';\nimport { StyleSheet, View, Button } from 'react-native';\n\nconst videoSource =\n  'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';\n\nexport default function VideoScreen() {\n  const player = useVideoPlayer(videoSource, player => {\n    player.loop = true;\n    player.play();\n  });\n\n  const { isPlaying } = useEvent(player, 'playingChange', { isPlaying: player.playing });\n\n  return (\n    <View style={styles.contentContainer}>\n      <VideoView style={styles.video} player={player} allowsFullscreen allowsPictureInPicture />\n      <View style={styles.controlsContainer}>\n        <Button\n          title={isPlaying ? 'Pause' : 'Play'}\n          onPress={() => {\n            if (isPlaying) {\n              player.pause();\n            } else {\n              player.play();\n            }\n          }}\n        />\n      </View>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  contentContainer: {\n    flex: 1,\n    padding: 10,\n    alignItems: 'center',\n    justifyContent: 'center',\n    paddingHorizontal: 50,\n  },\n  video: {\n    width: 350,\n    height: 275,\n  },\n  controlsContainer: {\n    padding: 10,\n  },\n});",
+    "configPlugin": {
+      "example": "{\n  \"expo\": {\n    \"plugins\": [\n      [\n        \"expo-video\",\n        {\n          \"supportsBackgroundPlayback\": true,\n          \"supportsPictureInPicture\": true\n        }\n      ]\n    ],\n  }\n}",
+      "properties": [
+        {
+          "name": "supportsBackgroundPlayback",
+          "description": "A boolean value to enable background playback on iOS. If `true`, the `audio` key is added to the `UIBackgroundModes` array in the **Info.plist** file. If `false`, the key is removed. When `undefined`,"
+        },
+        {
+          "name": "supportsPictureInPicture",
+          "description": "A boolean value to enable Picture-in-Picture on Android and iOS. If `true`, enables the `android:supportsPictureInPicture` property on Android and adds the `audio` key to the `UIBackgroundModes` array"
+        }
+      ]
+    }
+  },
+  "react-native-pager-view": {
+    "packageName": "react-native-pager-view",
+    "title": "react-native-pager-view",
+    "description": "A component library that provides a carousel-like view to swipe through pages of content.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/callstack/react-native-pager-view",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  },
+  "expo-web-browser": {
+    "packageName": "expo-web-browser",
+    "title": "WebBrowser",
+    "description": "",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "sourceCodeUrl": "https://github.com/expo/expo/tree/sdk-54/packages/expo-web-browser",
+    "importStatement": "import * as WebBrowser from 'expo-web-browser';",
+    "usage": "import { useState } from 'react';\nimport { Button, Text, View, StyleSheet } from 'react-native';\nimport * as WebBrowser from 'expo-web-browser';\n/* @hide */\nimport Constants from 'expo-constants';\n/* @end */\n\nexport default function App() {\n  const [result, setResult] = useState(null);\n\n  const _handlePressButtonAsync = async () => {\n    let result = await WebBrowser.openBrowserAsync('https://expo.dev');\n    setResult(result);\n  };\n  return (\n    <View style={styles.container}>\n      <Button title=\"Open WebBrowser\" onPress={_handlePressButtonAsync} />\n      <Text>{result && JSON.stringify(result)}</Text>\n    </View>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: 'center',\n    justifyContent: 'center',\n    paddingTop: Constants.statusBarHeight,\n    backgroundColor: '#ecf0f1',\n  },\n});",
+    "configPlugin": {
+      "example": {
+        "expo": {
+          "plugins": [
+            [
+              "expo-web-browser",
+              {
+                "experimentalLauncherActivity": true
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "react-native-webview": {
+    "packageName": "react-native-webview",
+    "title": "react-native-webview",
+    "description": "A library that provides a WebView component.",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "sourceCodeUrl": "https://github.com/react-native-webview/react-native-webview",
+    "importStatement": "import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon'",
+    "usage": null
+  }
+}

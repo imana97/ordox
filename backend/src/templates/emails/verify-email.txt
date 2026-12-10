@@ -1,0 +1,14 @@
+Welcome, {{username}}
+
+Thanks for joining Ordox—the only AI app builder that doesn't hallucinate. You design, we generate perfect React Native code. To start building, please verify your email address.
+
+Verify your email:
+{{{link}}}
+
+This link expires in 24 hours.
+
+If you didn't create an Ordox account, you can ignore this email.
+
+--
+Ordox
+AI That Builds What You Design

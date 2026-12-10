@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light, dark --default;
+}
+
+/* ========== DARK THEME ========== */
+[data-theme="dark"] {
+  /* Base colors - Dark neutral with better contrast */
+  --color-base-100: #0a0a0a;
+  --color-base-200: #141414;
+  --color-base-300: #1f1f1f;
+  --color-base-content: #fafafa;
+  
+  /* Primary - Cyan */
+  --color-primary: #06b6d4;
+  --color-primary-content: #0a0a0a;
+  
+  /* Secondary - Purple */
+  --color-secondary: #a855f7;
+  --color-secondary-content: #fafafa;
+  
+  /* Accent - Purple */
+  --color-accent: #a855f7;
+  --color-accent-content: #fafafa;
+  
+  /* Neutral - for borders and dividers */
+  --color-neutral: #2a2a2a;
+  --color-neutral-content: #e5e5e5;
+  
+  /* Status colors */
+  --color-info: #06b6d4;
+  --color-info-content: #0a0a0a;
+  
+  --color-success: #22c55e;
+  --color-success-content: #0a0a0a;
+  
+  --color-warning: #f59e0b;
+  --color-warning-content: #0a0a0a;
+  
+  --color-error: #ef4444;
+  --color-error-content: #fafafa;
+
+  color-scheme: dark;
+}
+
+/* Dark theme - modals, dropdowns, menus */
+[data-theme="dark"] .modal-box {
+  background-color: #141414 !important;
+  border: 1px solid #2a2a2a !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="dark"] .dropdown-content,
+[data-theme="dark"] .menu,
+[data-theme="dark"] .popover-content,
+[data-theme="dark"] .tooltip-content,
+[data-theme="dark"] .select-content,
+[data-theme="dark"] [class*="dropdown"] ul,
+[data-theme="dark"] [class*="dropdown"] div {
+  background-color: #1a1a1a !important;
+  border: 1px solid #2a2a2a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dark theme - Cards with proper elevation */
+[data-theme="dark"] .card {
+  background-color: #141414 !important;
+  border: 1px solid #262626 !important;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.4),
+    0 2px 4px -2px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: #333333 !important;
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.5),
+    0 4px 6px -4px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ========== LIGHT THEME ========== */
+[data-theme="light"] {
+  /* Base colors - Clean white/gray */
+  --color-base-100: #ffffff;
+  --color-base-200: #f8f9fa;
+  --color-base-300: #e9ecef;
+  --color-base-content: #1a1a1a;
+  
+  /* Primary - Cyan (darker for contrast on light) */
+  --color-primary: #0891b2;
+  --color-primary-content: #ffffff;
+  
+  /* Secondary - Purple (darker for contrast on light) */
+  --color-secondary: #9333ea;
+  --color-secondary-content: #ffffff;
+  
+  /* Accent - Purple */
+  --color-accent: #9333ea;
+  --color-accent-content: #ffffff;
+  
+  /* Neutral - for borders and dividers */
+  --color-neutral: #374151;
+  --color-neutral-content: #ffffff;
+  
+  /* Status colors */
+  --color-info: #0891b2;
+  --color-info-content: #ffffff;
+  
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  color-scheme: light;
+}
+
+/* Light theme - modals, dropdowns, menus */
+[data-theme="light"] .modal-box {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="light"] .dropdown-content,
+[data-theme="light"] .menu,
+[data-theme="light"] .popover-content,
+[data-theme="light"] .tooltip-content,
+[data-theme="light"] .select-content,
+[data-theme="light"] [class*="dropdown"] ul,
+[data-theme="light"] [class*="dropdown"] div {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Light theme - Cards with proper elevation */
+[data-theme="light"] .card {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .card:hover {
+  border-color: #d1d5db !important;
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Fix for any remaining transparent elements */
+.modal-backdrop,
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Font utility classes */
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+/* Device Frame Styles - Keep these for visual presentation */
+.device-frame-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.device-frame {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #0d0d0d 100%);
+  /* border-radius is now set inline via device config */
+  padding: 16px;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* iPhone Side Buttons */
+.device-frame::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 90px;
+  width: 3px;
+  height: 30px;
+  background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  border-radius: 0 2px 2px 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.device-frame::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 110px;
+  width: 3px;
+  height: 60px;
+  background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.device-screen {
+  /* background-color is now set inline via theme */
+  overflow: hidden;
+  position: relative;
+  box-shadow: 
+    inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Device Content Area */
+.device-content-area {
+  position: relative;
+  overflow: auto;
+}
+
+/* Device Status Bar */
+.device-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* background-color is now set inline via theme */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 12px;
+  z-index: 100;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.status-bar-left {
+  display: flex;
+  align-items: center;
+}
+
+.status-bar-time {
+  font-weight: 600;
+  color: #000;
+}
+
+.status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-bar-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #000;
+}
+
+/* Dynamic Island */
+.dynamic-island {
+  position: absolute;
+  background: linear-gradient(135deg, #0a0a0a 0%, #000000 100%);
+  border-radius: 22px;
+  z-index: 101;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Home Indicator */
+.home-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.home-indicator-bar {
+  width: 140px;
+  height: 5px;
+  /* background-color is now set inline via theme */
+  border-radius: 100px;
+}
+
+/* Toast Animations */
+.toast-notification {
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s ease;
+  margin-bottom: 0.5rem;
+}
+
+.toast-notification.toast-show {
+  opacity: 1;
+  transform: translateX(0);
+}

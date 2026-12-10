@@ -1,0 +1,45 @@
+{
+  "defaults": {
+    "agent": "claude-haiku-4-5",
+    "text": "x-ai/grok-4-fast",
+    "image": "black-forest-labs/flux.2-flex"
+  },
+  "agent": [
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "provider": "Anthropic"
+    },
+    {
+      "id": "claude-sonnet-4-5",
+      "name": "Claude Sonnet 4.5",
+      "provider": "Anthropic"
+    },
+    {
+      "id": "claude-opus-4-5",
+      "name": "Claude Opus 4.5",
+      "provider": "Anthropic"
+    }
+  ],
+  "ordo-planner": [
+    {
+      "id": "x-ai/grok-4-fast",
+      "name": "Grok 4",
+      "provider": "X-AI"
+    }
+  ],
+  "text": [
+    {
+      "id": "x-ai/grok-4-fast",
+      "name": "Grok 4",
+      "provider": "X-AI"
+    }
+  ],
+  "image": [
+    {
+      "id": "black-forest-labs/flux.2-flex",
+      "name": "Black Forest Labs Flux 2 Flex",
+      "provider": "Black Forest Labs"
+    }
+  ]
+}

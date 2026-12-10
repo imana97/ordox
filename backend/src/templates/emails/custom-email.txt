@@ -1,0 +1,21 @@
+{{title}}
+
+Hi {{username}},
+
+{{message}}
+
+{{#ctaText}}
+{{ctaText}}: {{{ctaLink}}}
+{{/ctaText}}
+
+{{#featureTitle}}
+{{featureTitle}}
+{{featureDescription}}
+{{/featureTitle}}
+
+Happy building,
+The Ordox Team
+
+--
+Ordox
+AI That Builds What You Design
