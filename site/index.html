@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Ordox, the open-source visual builder for React Native and Expo, and see how the editor, template, and deployed apps fit together.">
+  <meta name="theme-color" content="#101a16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ordox | Build native apps visually">
+  <meta property="og:description" content="An open-source app builder for React Native and Expo. Explore the architecture and run it yourself.">
+  <meta property="og:url" content="https://imana97.github.io/ordox/">
+  <link rel="canonical" href="https://imana97.github.io/ordox/">
+  <link rel="icon" type="image/png" href="./assets/ordox-mark.png">
+  <link rel="preload" href="./assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./diagrams.css">
+  <script src="./site.js" defer></script>
+  <title>Ordox | Build native apps visually</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="mast">
+    <header class="wrap site-header">
+      <a class="wordmark" href="./" aria-label="Ordox home">
+        <img src="./assets/ordox-mark.png" width="31" height="31" alt="">
+        <span>Ordox</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#workflow">How it works</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#get-started">Get started</a>
+      </nav>
+      <a class="header-source" href="https://github.com/imana97/ordox">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+  </div>
+
+  <main id="main">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="project-label"><span></span> Open source · MIT</p>
+          <h1 id="hero-title">Build native<br> apps <em>visually.</em></h1>
+          <p class="hero-description">Design screens, themes, and app logic in Ordox. Generate React Native source and preview your project with Expo.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/imana97/ordox">Get the source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="editor-shell" aria-hidden="true">
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">Fieldnotes <span>/</span> Home</span>
+              <span class="window-mode">Preview</span>
+            </div>
+            <div class="editor-workspace">
+              <div class="editor-panel">
+                <span class="panel-label">SCREENS</span>
+                <span class="screen-item selected"><i></i> Home</span>
+                <span class="screen-item"><i></i> Trail list</span>
+                <span class="screen-item"><i></i> Trail details</span>
+                <div class="panel-rule"></div>
+                <span class="panel-label">HOME COMPONENTS</span>
+                <span class="screen-item component-item"><i></i> Heading</span>
+                <span class="screen-item component-item"><i></i> Featured trail</span>
+                <span class="screen-item component-item"><i></i> Trail list</span>
+              </div>
+              <div class="editor-stage">
+                <div class="device">
+                  <div class="device-bar"><span>9:41</span><i></i></div>
+                  <div class="device-copy">
+                    <span class="device-kicker">TRAIL JOURNAL</span>
+                    <strong>Fieldnotes</strong>
+                    <div class="trail-photo"><span>FEATURED TRAIL</span></div>
+                    <span class="device-trail">Fern Ridge Loop</span>
+                    <span class="device-details">4.2 km · Moderate</span>
+                    <span class="device-button">Browse trails <span>↗</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="hero-caption"><span>Illustrated editor and preview</span><span>React Native + Expo</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-intro two-columns">
+          <h2 id="workflow-title">How Ordox works</h2>
+          <p>The editor is where you design. The template is what runs your app. A local Ordox install can create and edit projects on its own. Add a Dokku deployment when you want a live Expo preview or a hosted web build.</p>
+        </div>
+        <div class="repo-grid">
+          <article class="repo-card">
+            <p class="card-label"><span class="card-icon builder-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Builder</p>
+            <h3>Ordox</h3>
+            <p>The React editor and its Parse API. Compose screens and themes, define MobX stores, and inspect the React Native TypeScript Ordox generates. The builder database holds project definitions and permissions.</p>
+            <a class="text-link" href="https://github.com/imana97/ordox">Builder repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="repo-card template-card">
+            <p class="card-label"><span class="card-icon template-icon" aria-hidden="true"><i></i><i></i><i></i></span> App runtime</p>
+            <h3>Ordox Template</h3>
+            <p>The Expo project and its companion Parse Server. A deployed instance receives the generated files from Ordox, serves the web app, and stores the app’s data in a separate MongoDB database.</p>
+            <a class="text-link" href="https://github.com/imana97/ordox-template">Template repository <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <header class="architecture__intro">
+          <p class="arch-kicker">Architecture</p>
+          <h2 id="architecture-title">Inside an Ordox project</h2>
+          <p>Start with a project in the browser, connect a runtime when you need a live preview, and take the generated source with you.</p>
+        </header>
+
+        <div class="architecture__figures">
+          <figure class="arch-figure">
+            <figcaption class="arch-figure__caption">
+              <h3>From canvas to project data</h3>
+              <p>When you edit a screen, the browser saves its component tree through the builder’s Parse API. The builder also stores themes, routes and data-store definitions in its own MongoDB.</p>
+            </figcaption>
+            <ol class="arch-flow arch-flow--edit" aria-label="How edits are saved">
+              <li class="arch-node arch-node--primary">
+                <span class="arch-node__tag">Browser</span>
+                <strong>Visual editor</strong>
+                <span>Arrange components, set properties and edit screens.</span>
+                <span class="arch-forward" aria-hidden="true"></span>
+              </li>
+              <li class="arch-node">
+                <span class="arch-node__tag">Ordox</span>
+                <strong>Builder API</strong>
+                <span>Receives changes at <code>/parse</code> and applies access rules.</span>
+                <span class="arch-forward" aria-hidden="true"></span>
+              </li>
+              <li class="arch-node">
+                <span class="arch-node__tag">Builder data</span>
+                <strong>MongoDB</strong>
+                <span>Keeps the project's screens, themes and store definitions.</span>
+              </li>
+            </ol>
+          </figure>
+
+          <figure class="arch-figure">
+            <figcaption class="arch-figure__caption">
+              <h3>A runtime for each deployed app</h3>
+              <p>Ordox connects to Dokku over SSH, deploys an image built from <code>ordox-template</code>, and links a dedicated MongoDB service. The builder syncs generated files through the app’s authenticated Editor API.</p>
+            </figcaption>
+            <div class="arch-deploy arch-surface">
+              <div class="arch-node arch-deploy__builder">
+                <span class="arch-node__tag">Ordox</span>
+                <strong>Builder backend</strong>
+                <span>Starts deployment and supplies the template image and settings.</span>
+              </div>
+              <div class="arch-deploy__connection" aria-hidden="true">
+                <span>SSH</span>
+                <span class="arch-line"></span>
+              </div>
+              <div class="arch-host" role="group" aria-labelledby="arch-host-label">
+                <div class="arch-host__head" id="arch-host-label">Dokku host</div>
+                <div class="arch-host__services">
+                  <div class="arch-node arch-node--dark">
+                    <span class="arch-node__tag">App container</span>
+                    <strong>Ordox Template</strong>
+                    <span>Expo web and preview, app Parse API at <code>/be/api</code>, and Editor API at <code>/be/editor</code>.</span>
+                  </div>
+                  <span class="arch-host__connection" aria-hidden="true"></span>
+                  <div class="arch-node arch-node--subtle">
+                    <span class="arch-node__tag">App data</span>
+                    <strong>MongoDB service</strong>
+                    <span>Stores data for this deployed app.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="arch-figure">
+            <figcaption class="arch-figure__caption">
+              <h3>Publish the web app or keep building in Expo</h3>
+              <p>Ordox generates TypeScript screens and related files in an Expo project. With a runtime connected, you can publish its web build or sync the frontend source to GitHub for your own Expo builds.</p>
+            </figcaption>
+            <div class="arch-export arch-surface">
+              <div class="arch-node arch-node--primary arch-export__source">
+                <span class="arch-node__tag">Generated files</span>
+                <strong>Expo project</strong>
+                <span>React Native screens, navigation, themes and stores.</span>
+              </div>
+              <div class="arch-export__outputs" role="group" aria-label="Web and source publishing options">
+                <div class="arch-node">
+                  <span class="arch-node__tag">Publish web</span>
+                  <strong>Hosted web app</strong>
+                  <span>Exports the Expo web build and serves it from the app container.</span>
+                </div>
+                <div class="arch-node">
+                  <span class="arch-node__tag">Sync to GitHub</span>
+                  <strong>Frontend source</strong>
+                  <span>Pushes to the <code>ordox</code> branch for continued development and your own native builds.</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="launch wrap" id="get-started" aria-labelledby="launch-title">
+      <div class="launch-panel">
+        <div>
+          <h2 id="launch-title">Run it yourself.</h2>
+          <p>Start with Node.js 22.13 or newer on the Node 22 line, npm 10, and MongoDB 8.0 or 7.0.16+. The setup guide covers local credentials, the first operator account, and optional integrations.</p>
+          <a class="button button-primary" href="https://github.com/imana97/ordox#run-ordox-locally">Open the setup guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar"><span>Install the builder</span><button id="copy-install" type="button" hidden>Copy commands</button></div>
+          <pre id="install-commands"><code>git clone https://github.com/imana97/ordox.git
+cd ordox
+npm ci
+npm ci --prefix backend
+npm ci --prefix frontend
+cp backend/env.example backend/.env</code></pre>
+          <p id="copy-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <a class="wordmark" href="./" aria-label="Ordox home">
+      <img src="./assets/ordox-mark.png" width="27" height="27" alt="">
+      <span>Ordox</span>
+    </a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/imana97/ordox">Builder</a>
+      <a href="https://github.com/imana97/ordox-template">Template</a>
+      <a href="https://github.com/imana97/ordox/blob/main/LICENSE">MIT license</a>
+    </nav>
+  </footer>
+</body>
+</html>

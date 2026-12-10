@@ -1,5 +1,7 @@
 # Ordox
 
+[Project site and architecture diagrams](https://imana97.github.io/ordox/)
+
 **Visual no-code platform for building professional native mobile apps with complete backend infrastructure.** Built with React, TypeScript, MobX, React Native Paper, and Parse Server.
 
 ## Features

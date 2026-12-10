@@ -1,0 +1,457 @@
+.architecture {
+  --arch-ink: #101a16;
+  --arch-muted: #52635a;
+  --arch-rule: #d6dfd3;
+  --arch-trace: #648371;
+  --arch-paper: #fcfdf9;
+  --arch-surface: #eef3ea;
+  --arch-fern: #baf36e;
+  --arch-gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(4rem, 8vw, 7.75rem);
+  color: var(--arch-ink);
+  scroll-margin-top: 4.25rem;
+}
+
+.architecture__intro {
+  max-width: 43rem;
+  margin-block-end: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.architecture__intro .arch-kicker {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .85rem;
+  color: #395448;
+  font: 700 .68rem/1.3 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.arch-kicker::before {
+  width: .47rem;
+  height: .47rem;
+  border: 1px solid #567a57;
+  border-radius: 50%;
+  background-color: var(--arch-fern);
+  content: "";
+}
+
+.architecture__intro h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: -.065em;
+  line-height: 1.02;
+}
+
+.architecture__intro > p:last-child {
+  max-width: 35rem;
+  margin: 1rem 0 0;
+  color: var(--arch-muted);
+  font-size: clamp(.98rem, 1.8vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.architecture__figures {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.arch-figure {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 3.4vw, 2.5rem);
+  border: 1px solid var(--arch-rule);
+  border-radius: 1.25rem;
+  background: var(--arch-paper);
+  box-shadow: 0 10px 28px #142c2010;
+}
+
+.arch-figure__caption {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: .7rem clamp(1rem, 5vw, 4rem);
+  margin-block-end: clamp(1.25rem, 2.7vw, 2rem);
+}
+
+.arch-figure__caption h3 {
+  margin: 0;
+  font-size: clamp(1.28rem, 2.6vw, 1.95rem);
+  letter-spacing: -.05em;
+  line-height: 1.13;
+}
+
+.arch-figure__caption p {
+  max-width: 36rem;
+  margin: .04rem 0 0;
+  color: var(--arch-muted);
+  font-size: .93rem;
+  line-height: 1.65;
+}
+
+.arch-figure code {
+  color: inherit;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+.arch-surface,
+.arch-flow {
+  border: 1px solid #dce6d9;
+  border-radius: .95rem;
+  background: radial-gradient(#b6c6b7 0.7px, transparent 0.7px) 0 0 / 14px 14px, var(--arch-surface);
+}
+
+.arch-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--arch-gap);
+  margin: 0;
+  padding: clamp(.9rem, 2.3vw, 1.65rem);
+  list-style: none;
+}
+
+.arch-node {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(.75rem, 1.8vw, 1.2rem);
+  border: 1px solid #cbd8cb;
+  border-radius: .72rem;
+  background-color: var(--arch-paper);
+  box-shadow: 0 4px 10px #193a2a0a;
+}
+
+.arch-node--primary {
+  border-color: #9cbe82;
+  background-color: #e6f6d4;
+}
+
+.arch-node--dark {
+  border-color: #294336;
+  background-color: #183127;
+  color: #f7fbf4;
+}
+
+.arch-node--subtle {
+  background-color: #f3f6ed;
+}
+
+.arch-node .arch-node__tag {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .38rem;
+  margin-block-end: .62rem;
+  color: #456552;
+  font: 700 .63rem/1.35 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.arch-node__tag::before {
+  width: .35rem;
+  height: .35rem;
+  flex: 0 0 .35rem;
+  margin-block-start: .25em;
+  border-radius: 50%;
+  background: #77a863;
+  content: "";
+}
+
+.arch-node strong {
+  margin-block-end: .3em;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.arch-node > span:not([class]) {
+  color: var(--arch-muted);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.arch-node--dark .arch-node__tag {
+  color: var(--arch-fern);
+}
+
+.arch-node--dark .arch-node__tag::before {
+  background-color: var(--arch-fern);
+}
+
+.arch-node--dark > span:not([class]) {
+  color: #d3e1d6;
+}
+
+.arch-forward,
+.arch-line,
+.arch-host__connection {
+  color: var(--arch-trace);
+}
+
+.arch-forward,
+.arch-line {
+  height: 1px;
+  background-color: currentColor;
+}
+
+.arch-forward {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .4rem);
+  width: calc(var(--arch-gap) - .8rem);
+}
+
+.arch-forward::after,
+.arch-line::after,
+.arch-host__connection::after,
+.arch-export__outputs .arch-node::after {
+  position: absolute;
+  width: .37rem;
+  height: .37rem;
+  color: var(--arch-trace);
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  content: "";
+}
+
+.arch-forward::after,
+.arch-line::after,
+.arch-host__connection::after {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.arch-deploy {
+  display: grid;
+  grid-template-columns: minmax(8.7rem, 1fr) clamp(2rem, 7vw, 4.5rem) minmax(0, 2.65fr);
+  align-items: center;
+  padding: clamp(.9rem, 2.3vw, 1.65rem);
+}
+
+.arch-deploy__connection {
+  display: grid;
+  gap: .3rem;
+  padding-inline: .4rem;
+  color: #435f4f;
+  text-align: center;
+  font: 700 .63rem/1 var(--font-mono, ui-monospace, monospace);
+}
+
+.arch-deploy__connection .arch-line {
+  position: relative;
+}
+
+.arch-host {
+  min-width: 0;
+  padding: clamp(.7rem, 1.4vw, 1.05rem);
+  border: 1px dashed #88a393;
+  border-radius: .72rem;
+  background-color: #f9fbf4;
+}
+
+.arch-host__head {
+  display: flex;
+  align-items: center;
+  gap: .46rem;
+  margin-block-end: .65rem;
+  color: #3b5847;
+  font: 700 .7rem/1.2 var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+}
+
+.arch-host__head::before {
+  width: .59rem;
+  height: .59rem;
+  border: 1px solid #648371;
+  border-radius: .16rem;
+  content: "";
+}
+
+.arch-host__services {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) clamp(1rem, 3vw, 2.25rem) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.arch-host__connection {
+  position: relative;
+  height: 1px;
+  align-self: center;
+  margin-inline: .26rem;
+  border-top: 1px solid currentColor;
+}
+
+.arch-export {
+  --arch-branch: 2.15rem;
+  display: grid;
+  justify-items: center;
+  gap: var(--arch-branch);
+  padding: clamp(.95rem, 2.6vw, 1.9rem);
+}
+
+.arch-export__source {
+  width: min(100%, 22rem);
+}
+
+.arch-export__source::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--arch-branch) / 2);
+  background: var(--arch-trace);
+  content: "";
+}
+
+.arch-export__outputs {
+  position: relative;
+  display: grid;
+  width: min(100%, 44rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 3vw, 2.15rem);
+}
+
+.arch-export__outputs::before {
+  position: absolute;
+  top: calc(var(--arch-branch) / -2);
+  right: calc((100% - clamp(.9rem, 3vw, 2.15rem)) / 4);
+  left: calc((100% - clamp(.9rem, 3vw, 2.15rem)) / 4);
+  height: 1px;
+  background-color: var(--arch-trace);
+  content: "";
+}
+
+.arch-export__outputs .arch-node::before {
+  position: absolute;
+  top: calc(var(--arch-branch) / -2);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--arch-branch) / 2 - 4px);
+  background-color: var(--arch-trace);
+  content: "";
+}
+
+.arch-export__outputs .arch-node::after {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-49%) rotate(135deg);
+}
+
+@media (max-width: 760px) {
+  .arch-figure__caption {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-flow {
+    --arch-gap: 1.6rem;
+    grid-template-columns: 1fr;
+  }
+
+  .arch-forward {
+    top: calc(100% + .25rem);
+    left: 50%;
+    width: 1px;
+    height: calc(var(--arch-gap) - .5rem);
+  }
+
+  .arch-forward::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .arch-deploy {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-deploy__connection {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: .34rem;
+    min-height: 1.8rem;
+    padding: .18rem 0;
+    transform: translateX(.75rem);
+  }
+
+  .arch-deploy__connection .arch-line {
+    width: 1px;
+    height: 1.1rem;
+  }
+
+  .arch-deploy__connection .arch-line::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .arch-host__services {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-host__connection {
+    width: 1px;
+    height: 1rem;
+    justify-self: center;
+    margin-block: .2rem;
+    border-inline-start: 1px solid currentColor;
+  }
+
+  .arch-host__connection::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .arch-export {
+    --arch-branch: 1.25rem;
+  }
+
+  .arch-export__source {
+    width: 100%;
+  }
+
+  .arch-export__source::after {
+    left: .45rem;
+    height: var(--arch-branch);
+  }
+
+  .arch-export__outputs {
+    grid-template-columns: 1fr;
+    padding-inline-start: 1.35rem;
+  }
+
+  .arch-export__outputs::before {
+    inset: 0 auto 12% .45rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .arch-export__outputs .arch-node::before {
+    top: 50%;
+    left: -.9rem;
+    width: .65rem;
+    height: 1px;
+  }
+
+  .arch-export__outputs .arch-node::after {
+    top: 50%;
+    left: -.63rem;
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
